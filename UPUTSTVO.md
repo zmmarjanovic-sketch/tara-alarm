@@ -1,0 +1,84 @@
+# Tara Alarm — postavljanje sa serverskim kešom
+
+Prognoza se sada povlači na serveru jednom na sat i čuva, a svi posetioci čitaju tu kopiju.
+Za to Netlify mora da pokreće funkcije, a one ne rade kad se sajt postavlja prevlačenjem
+foldera. Zato sajt ide preko GitHub-a. Sve se radi u pregledaču, bez instaliranja.
+
+## Šta je u folderu
+
+- `public/index.html` — sajt
+- `netlify/functions/refresh.mjs` — radi svakog sata: povuče prognozu i sačuva je
+- `netlify/functions/data.mjs` — adresa `/api/data` sa koje sajt čita sačuvanu prognozu
+- `lib/core.mjs` — preuzimanje podataka i model rizika
+- `scripts/build-data.mjs` — pri postavljanju pravi detaljne reke i vegetaciju iz OpenStreetMap-a (`public/data/osm.json`)
+- `netlify.toml`, `package.json` — podešavanja za Netlify
+
+## 1. GitHub
+
+1. Napravi nalog na github.com ako ga nemaš.
+2. Gore desno + → **New repository**. Ime `tara-alarm`, može Private → **Create repository**.
+3. Na praznoj stranici klikni **uploading an existing file**.
+4. Raspakuj ZIP i prevuci **sadržaj** foldera (folderi `public`, `netlify`, `lib` i fajlovi
+   `netlify.toml`, `package.json`, `UPUTSTVO.md`), ne sam folder.
+5. **Commit changes**.
+
+## 2. Netlify
+
+1. app.netlify.com → **Add new project → Import an existing project → GitHub** → izaberi `tara-alarm`.
+2. Podešavanja ostavi kako jesu (čita ih iz `netlify.toml`) → **Deploy**.
+3. Kad završi, otvori `https://TVOJ-SAJT.netlify.app/api/data`. Treba da vidiš JSON sa prognozom.
+4. Na sajtu ispod naslova treba da piše „Podaci uživo · osveženo … · server“.
+
+Stari sajt postavljen prevlačenjem možeš da obrišeš, ili da ga povežeš sa repozitorijumom:
+Project configuration → Build & deploy → Link repository.
+
+## Detaljne reke i vegetacija
+
+Pri svakom postavljanju Netlify pokreće `scripts/build-data.mjs`. Ako objavljeni sajt već ima
+podatke mlađe od 30 dana, skripta ih samo prepiše. U suprotnom ih povlači iz OpenStreetMap-a
+(Overpass), što može da traje nekoliko minuta. Ako Overpass ne odgovori, postavljanje se ne
+prekida i sajt koristi ugrađene, grublje podatke. U logu izgradnje redovi počinju sa `[osm]`.
+
+Da se podaci osveže pre isteka 30 dana: Environment variables → `OSM_REFRESH` = `1`, pa
+Deploys → Trigger deploy. Posle toga promenljivu obriši.
+
+## Izmene ubuduće
+
+Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam ponovo objavi sajt.
+
+## Ako nešto ne radi
+
+- `/api/data` vraća grešku 503: Open-Meteo trenutno ne odgovara. Sajt tada sam prelazi na
+  direktno učitavanje, a ako ni to ne uspe, na ugrađeni snimak.
+- Netlify → **Logs → Functions → refresh** pokazuje svako satno osvežavanje.
+
+
+## Novo: službe, vodostaji, klizišta
+
+- Pri svakoj izgradnji `scripts/build-data.mjs` dopunjuje `public/data/osm.json` službama iz OpenStreetMap-a (vatrogasci, zdravstvo, policija, opština) i registrom klizišta i kartom osetljivosti projekta BEWARE sa geoliss.mre.gov.rs. U logu izgradnje traži redove `[osm] službe:` i `[osm] BEWARE`.
+- Serverska funkcija svaki sat preuzima vodostaje RHMZ-a (Drina kod Radalja, Lim kod Priboja). Ako RHMZ ne odgovori, sajt prikazuje poslednji snimak.
+
+## Novo: istorija, pragovi za Drinu, talas uzvodno
+
+- Pragovi za Drinu su 650 / 950 / 1.300 / 1.650 m³/s (GloFAS), podešeni na talase od 1999. do 2026. Sajt uz model prikazuje i procenu stvarnog vrha na brani (model × 1,6).
+- Server i sajt sada preuzimaju i GloFAS za Drinu uzvodno od Perućca (43,72 N, 19,21 E). Iznad 800 m³/s sajt najavljuje veće ispuštanje na brani, iznad 1.000 m³/s jak talas.
+- Sekcija „Istorija“ i tabela u „Provera“ koriste ugrađene istorijske podatke (ERA5, GloFAS) za 16 događaja; ne zavise od servera.
+
+## Prijave sa terena (Netlify Forms)
+
+- Obrazac „prijava“ u sekciji Pomoć koristi Netlify Forms. Posle prve objave proveri u Netlify-ju: Site configuration → Forms, da je obrazac „prijava“ prepoznat (ako nije, uključi Form detection i objavi ponovo).
+- Obaveštenja: Site configuration → Forms → Form notifications → dodaj e-poštu (tvoju ili opštinsku) na koju stižu nove prijave. Fotografije do 8 MB stižu kao prilog.
+- Besplatni plan prima ograničen broj prijava mesečno; zaštita od spama je uključena (honeypot polje).
+
+## Pregled linka (WhatsApp, Viber, Fejsbuk)
+- Naslov, opis i slika (`public/og.jpg`, 1200×630) su u `<head>` stranice.
+- Pri svakoj objavi skripta upiše punu adresu sajta iz Netlify promenljive `URL`. Kad povežeš domen i označiš ga kao glavni (Primary domain), pokreni **Trigger deploy** jednom, da link pokazuje na novi domen.
+- Ako WhatsApp/Fejsbuk i dalje pokazuje staru sliku: Fejsbuk ima alat Sharing Debugger (developers.facebook.com/tools/debug) gde klikneš „Scrape again“; WhatsApp osveži karticu posle nekog vremena.
+
+## Zemljotresi
+- Server svakog sata uz prognozu povuče potrese iz poslednjih 30 dana u krugu od ~170 km: EMSC (seismicportal.eu), a ako on ne radi, USGS. Ključ `eq` u `/api/data`.
+- Istorijski potresi (katalog USGS, 1922–2019) su ugrađeni u stranicu, u nizu `EQHIST`.
+- Osećaj u opštini je gruba procena (stepeni MCS) iz jačine i udaljenosti. Nivo opasnosti se diže samo 72 sata posle osetnog potresa (procena III–IV i više). Zemljotresi se ne prognoziraju.
+- Uživo: dok je sajt otvoren, pregledač je povezan na EMSC (wss://www.seismicportal.eu/standing_order/websocket). Novi potres u krugu od 300 km stiže za minut-dva. Ako je osetan, iskače baner na vrhu. Ako veza ne radi, sajt na svakih 5 minuta sam proverava listu.
+- Zvanična karta hazarda (RSZ 2018, SH_2018_WGS84UTM34.zip) obrađuje se pri objavi (`scripts/seismic.mjs`). U build logu traži redove `[osm] [hazard] sloj …` (koja polja i vrednosti su pročitani) i `karta seizmičkog hazarda: …`. Ako tamo piše „preskočena“, sajt radi bez nje, a tabela pokazuje napomenu.
+- Simulacija „Šta ako se zatrese?“ koristi istu procenu osećaja kao lista potresa.

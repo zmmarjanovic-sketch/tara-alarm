@@ -1,0 +1,5 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  # pre izgradnje: detaljne reke i vegetacija iz OpenStreetMap-a (ako ne uspe, sajt koristi ugrađene podatke)
+  command = "node scripts/build-data.mjs || echo 'OSM podaci preskočeni'"

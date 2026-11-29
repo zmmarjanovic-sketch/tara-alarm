@@ -122,7 +122,8 @@ h1 em,h2 em{font-style:normal;color:var(--dim)}
 #map.drag{cursor:grabbing}
 .layers{position:absolute;left:max(3vw,16px);top:calc(84px + var(--eqh,0px))}
 .eqalert{position:absolute;top:78px;left:50%;transform:translateX(-50%);z-index:70;width:min(920px,calc(100vw - 24px));display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 14px 12px 16px;background:rgba(14,8,8,.96);border:1px solid var(--c,#e98b3a);border-left-width:5px;border-radius:10px;font-size:14px;line-height:1.45;box-shadow:0 12px 40px rgba(0,0,0,.6)}
-.eqalert[hidden]{display:none}.eqalert i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:eqp 1.6s infinite}.eqalert #eqAlertT{flex:1 1 380px}.eqalert .eqa-b{display:flex;gap:6px}.eqalert .eqa-b .btn{height:32px;font-size:10px}.eqalert .eqa-t{flex-basis:100%;font:500 11px var(--mono);letter-spacing:.04em;color:rgba(255,255,255,.75)}
+.eqalert[hidden]{display:none}
+@media (min-width:761px) and (max-height:980px){body.eqon #legend.mini{display:none}}.eqalert i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:eqp 1.6s infinite}.eqalert #eqAlertT{flex:1 1 380px}.eqalert .eqa-b{display:flex;gap:6px}.eqalert .eqa-b .btn{height:32px;font-size:10px}.eqalert .eqa-t{flex-basis:100%;font:500 11px var(--mono);letter-spacing:.04em;color:rgba(255,255,255,.75)}
 @keyframes eqp{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @media (max-width:760px){.eqalert{top:64px;font-size:13px;padding:10px 12px}.eqalert .eqa-t{display:none}.eqalert #eqAlertT{flex-basis:100%}}
 .eqsim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:16px}@media (max-width:860px){.eqsim{grid-template-columns:1fr}}
@@ -286,6 +287,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
  .tabbar a.sos{background:#fff;color:#000;font-weight:600}
  body{padding-bottom:58px}
  body.sheet-open .tabbar{display:none}
+ /* na besplatnom Netlify planu dole desno stoji značka „Powered by Netlify“: traku dižemo iznad nje */
+ body.nlb .tabbar{left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;padding-bottom:0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+ body.nlb{padding-bottom:140px}
+ body.nlb .hero.simmode .panel{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ html:has(body.nlb){scroll-padding-bottom:150px}
  .zoom [data-zoom=in],.zoom [data-zoom=out]{display:none}
  .zoom .seg.vert:first-child{display:none}
  .legend2{max-width:none;font-size:11px}
@@ -890,7 +896,8 @@ function fit(){
   const wide=r.width>760;
   const box=wide?{x:r.width*0.30,y:56,w:Math.max(300,r.width*0.70-380),h:r.height*0.62-56}:{x:6,y:96,w:r.width-12,h:r.height-110};
   const fx0=110,fx1=840,fy0=150,fy1=600;
-  const s0=Math.min(box.w/(fx1-fx0),box.h/(fy1-fy0));
+  box.w=Math.max(120,box.w);box.h=Math.max(90,box.h);
+  const s0=Math.max(.05,Math.min(box.w/(fx1-fx0),box.h/(fy1-fy0)));
   view.s0=s0;view.bx=box.x+box.w/2;view.by=box.y+box.h/2;view.dpr=dpr;view.W=r.width;view.H=r.height;
   view.zmin=.3;view.zmax=4.5;
   if(!cam)cam={x:(fx0+fx1)/2,y:(fy0+fy1)/2,z:1};applyCam();
@@ -906,7 +913,7 @@ let raf=0;function redraw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;d
 function explore(on){$('mapa').classList.toggle('exploring',on)}
 function simMode(on,enter){const h=$('mapa');h.classList.toggle('simmode',on);if(!on)h.classList.remove('collapsed');document.body.classList.toggle('sheet-open',on&&innerWidth<=760);
   if(on&&enter&&innerWidth<=760){h.classList.remove('collapsed');$('sheetLbl').textContent='SAKRIJ ▾';scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{fit();cam=fitAll();applyCam();draw();placeMarkers()},120)}}
-function freeRect(){const W=view.W,H=view.H;return W>760?{x:20,y:70,w:W-20-390,h:H-90}:{x:8,y:100,w:W-16,h:H-170}}
+function freeRect(){const W=view.W,H=view.H,r=W>760?{x:20,y:70,w:W-20-390,h:H-90}:{x:8,y:100,w:W-16,h:H-170};r.w=Math.max(120,r.w);r.h=Math.max(90,r.h);return r}
 function fitAll(){const R=freeRect();const s=Math.min(R.w/(OB.x1-OB.x0),R.h/(OB.y1-OB.y0));const z=s/view.s0;
   return {z,x:(OB.x0+OB.x1)/2-(R.x+R.w/2-view.bx)/s,y:(OB.y0+OB.y1)/2-(R.y+R.h/2-view.by)/s}}
 function zoomAt(f,px,py){explore(true);const mx=(px-view.tx)/view.s,my=(py-view.ty)/view.s;cam.z*=f;cam.z=Math.max(view.zmin,Math.min(view.zmax,cam.z));const s=view.s0*cam.z;
@@ -1027,7 +1034,7 @@ const PRE={
 
 let riskC=null;
 function draw(){
-  if(!relief)return;const {s,tx,ty,dpr}=view;
+  if(!relief)return;const {s,tx,ty,dpr}=view;if(!(s>0)||!cv.width||!cv.height)return;
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.setTransform(s*dpr,0,0,s*dpr,tx*dpr,ty*dpr);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
@@ -1462,9 +1469,10 @@ function eqBanner(){const b=$('eqAlert');if(!b)return;const N=eqNow(),e=N.top;le
   b.hidden=false;b.dataset.k=key;b.style.setProperty('--c',EQC[Math.max(2,e.l)]);
   $('eqAlertT').innerHTML='<b>ZEMLJOTRES M'+fmtM(e.m)+'</b> · '+esc(eqAgo(e.t))+' · '+esc(eqPlace(e.la,e.lo))+' · kod nas procena <b>'+eqRom(e.I)+'</b>, '+esc(eqFelt(e.I));
   document.title='⚠ Zemljotres M'+fmtM(e.m)+' · Tara Alarm';requestAnimationFrame(eqH0)}
-function eqH0(){const b=$('eqAlert');document.documentElement.style.setProperty('--eqh',b&&!b.hidden?(b.offsetHeight+10)+'px':'0px')}
+function eqH0(){const b=$('eqAlert'),on=!!(b&&!b.hidden);document.documentElement.style.setProperty('--eqh',on?(b.offsetHeight+10)+'px':'0px');document.body.classList.toggle('eqon',on)}
 addEventListener('resize',()=>eqH0());
 function eqBannerClose(){const b=$('eqAlert');try{localStorage.setItem('ta.eqx',b.dataset.k||'')}catch(x){}b.hidden=true;eqH0();document.title=document.title.replace(/^⚠[^·]*· /,'')}
+(function nlBadge(){const on=()=>{const f=document.getElementById('nl-badge-frame');document.body.classList.toggle('nlb',!!f&&f.getBoundingClientRect().height>0)};on();try{const mo=new MutationObserver(on);mo.observe(document.body,{childList:true});setTimeout(()=>{on();mo.disconnect()},20000)}catch(e){}})();
 function stackLabels(){document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent.replace(/\s+/g,' ').trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(h[i]&&!td.dataset.l)td.dataset.l=h[i]}))})}
 function updateAll(){compute();panel();heroText();youUI();fireCards();drinaChart();drinaFacts();rhUI();rainTable();matrix();seasonUI();helpUI();histUI();safe('zemljotresi',eqUI);advUI();render();stackLabels()}
 // ---------- šta da radim ----------

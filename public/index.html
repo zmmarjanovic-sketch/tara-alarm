@@ -1133,6 +1133,7 @@ function selCard(){const back='<button class="btn" data-unsel style="margin-top:
     row('PREPORUKA','',pre[0].toUpperCase()+pre.slice(1))+(S.me?row('OD TEBE',kmTxt(dist(S.me,{lat:b[1],lon:b[0]})),''):'')+
     '</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+(b[8]?'<a class="btn" style="margin-top:10px;height:32px;font-size:10px" target="_blank" rel="noopener" href="https://geoliss.mre.gov.rs/beware/form/detalji_klizista.php?id='+b[8]+'">GEOLISS ›</a>':'')+back+'</div>'}
 function panel(){
+  if(!S.res&&S.layer!=='sim')return;
   const sim=S.layer==='sim';$('simBox').hidden=!sim;$('days').hidden=sim;$('pRows').hidden=sim;$('playBtn').hidden=sim||!!S.sel;$('todo').hidden=sim||!!S.sel;
   legendUI();syncHash();$('scenBtn').textContent=(S.scen==='real'?'STVARNO':S.scen==='heat'?'PRIMER: SUŠA':S.scen==='rain'?'PRIMER: KIŠA':'ISTORIJA '+S.scen.slice(2,6))+' ▾';
   if(sim){$('pName').textContent='Simulacija poplave';$('pSub').textContent='Podesi kišu, sneg i Drinu. Mapa pokazuje šta bi se izlilo.';simUI();return}
@@ -1168,6 +1169,7 @@ function panel(){
 const fmt1=n=>(Math.round(n*10)/10).toLocaleString('sr-RS');
 const row=(k,v,t)=>'<div class="row"><span class="k">'+k+'</span><span class="v">'+v+'</span><span class="t">'+esc(t)+'</span></div>';
 function heroText(){
+  if(!S.res)return;
   const r=S.res,k0=r.hist?S.day:0,a=agg(k0),f=a.fire.days[k0],dr=r.drina[k0],w=a.rain.days[k0];
   const worst=Math.max(...r.zones.map(Z=>Math.max(...Z.days.map(x=>x.max))));
   const parts=['Opasnost od požara je '+FIRE[f.fc].toLowerCase(),
@@ -1797,14 +1799,15 @@ const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 (async()=>{
   safe('podaci mape',()=>{lcDecode();ahpDecode();buildFuel();ZONES.forEach(z=>z.mix=lcMix(z.p,50))});
   safe('reljef',()=>{buildRelief();fit();draw();placeMarkers();ro.observe(cv);ro.observe($('drinaFig'))});
+  const airP=within(loadAir().catch(()=>{}),12000);
   await within(load().catch(()=>{}),16000);if(!S.data){S.data=SNAP;S.live=false}
   await within(loadSeasonal().catch(()=>{}),12000);if(!S.seas)S.seas=SEASNAP;
   await within(loadEq().catch(()=>{}),9000);if(!S.eq)S.eq=EQSNAP;
-  await within(loadAir().catch(()=>{}),10000);if(!S.air)S.air={...AIRSNAP};safe('vazduh uživo',airLive);
   safe('zemljotresi uživo',()=>{eqBanner();eqLive();
     document.addEventListener('click',e=>{const b=e.target.closest('[data-eqpre],[data-eqx]');if(!b)return;if(b.dataset.eqx!=null)return eqBannerClose();const q=EQPRE[b.dataset.eqpre];Object.assign(EQS,{m:q.m,la:q.la,lo:q.lo,h:q.h,pre:b.dataset.eqpre});eqSimUI()});
     $('eqM').addEventListener('input',e=>{EQS.m=+e.target.value;eqSimUI()});$('eqH').addEventListener('input',e=>{EQS.h=+e.target.value;eqSimUI()});$('eqSimMap').addEventListener('click',eqSimTap)});
   safe('prikaz',()=>updateAll());
+  airP.then(()=>{if(!S.air)S.air={...AIRSNAP};safe('vazduh',()=>{updateAll();airLive()})});
   safe('kontrole',()=>{document.addEventListener('change',e=>{if(e.target.id==='youSel')setMyZone(e.target.value)});$('report').addEventListener('submit',sendReport);
     if(innerWidth<=760)$('legend').classList.add('closed');readHash()});safe('grafik',()=>{ro.observe($('seFig'));reliefNote()});
   loadHD().catch(()=>reliefNote());loadOSM().catch(()=>{});

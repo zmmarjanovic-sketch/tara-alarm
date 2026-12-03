@@ -333,33 +333,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 /* Srbija: mapa opština levo, panel desno */
 .srtag{font:500 10px var(--mono);letter-spacing:.1em;padding:3px 6px;border:1px solid rgba(255,255,255,.3);border-radius:4px;margin-left:4px}
-.srhero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;padding:84px max(3vw,16px) 40px;min-height:100vh;align-items:start}
-.srleft h1{font-size:clamp(30px,3.4vw,46px);margin-bottom:10px}.srleft h1 span{color:var(--dim)}
-.srleft .lede{max-width:46em;margin-bottom:16px}
-.srctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.layers2{max-width:100%;overflow-x:auto;scrollbar-width:none}.layers2::-webkit-scrollbar{display:none}.layers2 button{flex:none}
-.srdays{display:flex;gap:4px;flex-wrap:wrap}
-.srdays button{border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.5);border-radius:7px;height:34px;padding:0 10px;font:500 11px var(--mono);cursor:pointer;color:rgba(255,255,255,.85);display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1}
-.srdays button i{display:block;width:16px;height:3px;border-radius:2px;background:var(--c);margin-top:3px}
+.srh .hero-copy{width:min(440px,92vw)}
+.srh h1{font-size:clamp(34px,3.6vw,52px)}
+.srh .layers{z-index:3}
+.srh .layers2{max-width:min(560px,calc(100vw - 32px));overflow-x:auto;scrollbar-width:none}.srh .layers2::-webkit-scrollbar{display:none}.srh .layers2 button{flex:none}
+.srh .legend2 b{display:block;font-weight:500;font-size:12px;margin-bottom:2px}
+.srh .zoom{right:calc(max(3vw,14px) + 374px)}
+.srh .zoom [data-zoom=home]{display:flex}
+.srh .panel{width:360px}
+.srdays{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px}
+.srdays button{border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.4);border-radius:7px;height:38px;padding:0 9px;font:500 11px var(--mono);cursor:pointer;color:rgba(255,255,255,.85);display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1}
+.srdays button i{display:block;width:16px;height:3px;border-radius:2px;background:var(--c);margin-top:4px}
 .srdays button[aria-pressed=true]{background:#fff;color:#000}
 .srdays button:disabled{opacity:.35;cursor:default}
-.srsearch{display:flex;gap:6px;flex:1 1 280px;max-width:440px}
-.srsearch input,.srfilter input{flex:1;height:36px;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;padding:0 12px;font:400 14px var(--sans)}
+.srsearch{display:flex;gap:6px;padding:8px}
+.srsearch input,.srfilter input{flex:1;min-width:0;height:36px;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;padding:0 12px;font:400 14px var(--sans)}
 .srsearch .btn{height:36px;font-size:10px}
-.srmapbox{position:relative;display:flex;justify-content:center;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 40%,#0d1110,#030404 70%);overflow:hidden}
-#srMap{display:block;height:max(560px,calc(100vh - 250px));width:auto;max-width:100%;touch-action:manipulation}
-#srMap path{stroke:rgba(0,0,0,.65);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .15s}
-#srMap path:hover{fill-opacity:1;stroke:#fff;stroke-width:1.2}
-#srMap path.sel{stroke:#fff;stroke-width:2.2}
-#srMap text{font:500 10px var(--mono);fill:rgba(255,255,255,.85);paint-order:stroke;stroke:#000;stroke-width:3px;pointer-events:none}
-#srMap text.big{font-size:11.5px;fill:#fff}
-.srtip{position:absolute;pointer-events:none;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:6px 9px;font:500 12px var(--mono);white-space:nowrap;z-index:3}
-.srleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font:500 11px var(--mono);color:var(--mut)}
-.srleg i{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:-1px}
-.srpanel{position:sticky;top:76px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(5,5,5,.9);padding:16px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin}
-.srpanel h3{font:500 17px var(--mono);margin:0 0 2px}.srpanel .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
-.srpanel .x{float:right;height:30px;font-size:10px}
-.srtop{margin:0 0 14px}.srtop h5,.srpanel h5{font:500 11px var(--mono);letter-spacing:.08em;color:var(--mut);margin:14px 0 6px}
+.mk.on span{background:#fff;color:#000}
+.mk span{font-size:10.5px}
+.srtip{position:absolute;pointer-events:none;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:6px 9px;font:500 12px var(--mono);white-space:nowrap;z-index:4}
+
+.panel .x{float:right;height:30px;font-size:10px}
+.srtop{margin:0 0 14px}.srtop h5,.panel h5{font:500 11px var(--mono);letter-spacing:.08em;color:var(--mut);margin:14px 0 6px}
 .srtop button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 2px;cursor:pointer;font:400 14px var(--sans);color:#fff;text-align:left}
 .srtop button:hover{background:rgba(255,255,255,.05)}
 .srweek{width:100%;border-collapse:collapse;font:500 12px var(--mono)}
@@ -374,10 +369,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .srtab tbody tr{cursor:pointer}.srtab tbody tr:hover td{background:rgba(255,255,255,.05)}
 .srfilter{display:flex;gap:12px;align-items:center;margin:0 0 12px;max-width:520px}
 .srnote{font-size:12.5px;color:var(--mut);margin:10px 0 0}
-@media (max-width:1000px){.srhero{grid-template-columns:1fr}.srpanel{position:static;max-height:none}#srMap{height:auto;width:100%;max-width:640px}}
-@media (max-width:760px){.srhero{padding-top:70px;gap:14px}.srsearch{max-width:none;flex-basis:100%}.srtab th,.srtab td{padding:8px 4px;font-size:13px}.srtab .hide-m{display:none}}
+@media (max-width:1000px){.srh .panel{width:320px}.srh .zoom{right:calc(max(3vw,14px) + 334px)}}
+@media (max-width:760px){.srh .panel{width:auto}.srh .zoom{right:12px}.srh .zoom .seg.vert:first-child{display:flex}.srtab th,.srtab td{padding:8px 4px;font-size:13px}.srtab .hide-m{display:none}.srh .legend2{max-width:260px}}
 
-@media (max-width:760px){#srMap text:not(.m){display:none}#srMap text{font-size:13px}#srMap text.big{font-size:14px}}
+.srh .srleg{position:absolute;left:max(3vw,16px);top:136px;z-index:3;width:300px}
+.srh .zoom [data-zoom=in],.srh .zoom [data-zoom=out]{display:flex}
+@media (max-width:1100px){
+ .srh{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
+ .srh .mapbox{position:relative;inset:auto;height:min(82vh,860px);min-height:460px}
+ .srh .hero-copy{position:relative;left:auto;bottom:auto;width:auto;max-width:720px;padding:18px max(3vw,16px) 10px}
+ .srh .panel{position:relative;right:auto;top:auto;width:auto;margin:6px max(3vw,16px) 28px;max-height:none;overflow:visible}
+ .srh .zoom{right:12px!important;bottom:14px}
+ .srh .fog{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 80%,#000 100%)}
+ .srh .srleg{top:auto;bottom:12px;left:12px;width:auto;max-width:280px}
+}
+@media (max-width:760px){.srh .mapbox{height:76vh;min-height:430px}.srh .layers{top:68px}.srh .srleg b{display:none}.srh .srleg .t{display:none}.srh .srleg{padding:7px 10px;max-width:210px;min-width:170px}.srh .hero-copy h1{font-size:34px}}
 </style>
 </head>
 <body>
@@ -391,21 +397,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   </div>
 </nav>
 
-<header class="srhero" id="mapa">
-  <div class="srleft">
-    <h1 id="srH1">Srbija danas. <span id="srTail">Učitavam prognozu…</span></h1>
-    <p class="lede" id="srLede"></p>
-    <div class="srctl">
-      <div class="seg layers2" role="group" aria-label="Sloj">
+<header class="hero srh" id="mapa">
+  <div class="mapbox">
+    <canvas id="map" role="img" aria-label="Reljefna mapa Srbije sa opštinama obojenim po nivou opasnosti"></canvas>
+    <div class="fog"></div>
+    <div class="markers" id="srMk"></div>
+    <div class="layers">
+      <div class="seg layers2" role="group" aria-label="Sloj na mapi">
         <button data-l="all" aria-pressed="true">SVE</button><button data-l="fire" aria-pressed="false">POŽAR</button><button data-l="rain" aria-pressed="false">KIŠA</button><button data-l="wind" aria-pressed="false">VETAR</button><button data-l="air" aria-pressed="false">VAZDUH</button><button data-l="eq" aria-pressed="false">ZEMLJOTRESI</button>
       </div>
-      <div class="srdays" id="srDays" role="group" aria-label="Dan"></div>
-      <div class="srsearch"><input id="srQ" list="srList" placeholder="Nađi grad ili opštinu…" autocomplete="off" aria-label="Pretraga opština"><datalist id="srList"></datalist><button class="btn" id="srLoc" type="button">MOJA LOKACIJA</button></div>
     </div>
-    <div class="srmapbox"><svg id="srMap" role="img" aria-label="Mapa opština Srbije obojena po nivou opasnosti"></svg><div class="srtip" id="srTip" hidden></div></div>
-    <div class="srleg" id="srLeg"></div>
+    <div class="legend2 mini srleg" id="srLeg"></div>
+    <div class="zoom">
+      <div class="seg vert" role="group" aria-label="Zum"><button data-zoom="in" aria-label="Uvećaj">+</button><button data-zoom="out" aria-label="Umanji">−</button></div>
+      <div class="seg vert"><button data-zoom="home">CELA SRBIJA</button></div>
+      <div class="hint" id="srHint" hidden>Ctrl + točkić za zum</div>
+    </div>
+    <div class="srtip" id="srTip" hidden></div>
   </div>
-  <aside class="srpanel" id="srPanel" aria-live="polite"></aside>
+  <div class="hero-copy">
+    <h1 id="srH1">Srbija danas. <em id="srTail">Učitavam prognozu…</em></h1>
+    <p class="lede" id="srLede"></p>
+    <div class="you srsearch"><input id="srQ" list="srList" placeholder="Nađi grad ili opštinu…" autocomplete="off" aria-label="Pretraga opština"><datalist id="srList"></datalist><button class="btn" id="srLoc" type="button">MOJA LOKACIJA</button></div>
+    <div class="btn-pair"><a class="btn w" href="#opstine">SVE OPŠTINE ›</a><a class="btn" href="/">TARA I BAJINA BAŠTA ›</a></div>
+    <div class="stamp" id="srStamp"></div>
+  </div>
+  <aside class="panel" aria-live="polite">
+    <div class="srdays" id="srDays" role="group" aria-label="Dan"></div>
+    <div id="srPanel"></div>
+  </aside>
 </header>
 
 <section class="band" id="opstine">
@@ -445,7 +465,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <footer>
   <div class="wrap">
     <div>TARA ALARM · SRBIJA<br>Podaci: Open-Meteo, Copernicus CAMS, EMSC, Republički seizmološki zavod, geoBoundaries</div>
-    <div id="srStamp" class="mono"></div>
+    <div class="mono">Zvanična upozorenja: RHMZ i Sektor za vanredne situacije · 112</div>
   </div>
 </footer>
 
@@ -534,32 +554,139 @@ async function load(){
   try{const r=await fetchT('/api/srbija',15000);if(r.ok){const j=await r.json();if(j&&j.d&&j.d.length===OPST.length){S.res=j;S.src='server';S.eq=j.eq||null;return}}}catch(e){}
   try{S.res=await loadDirect();S.src='uživo'}catch(e){S.res=fromSnap(SNAP);S.src='snimak'}
 }
-async function loadGeo(){try{const r=await fetchT('/srbija/opstine.json',15000);if(!r.ok)return;const j=await r.json();if(j.g&&Object.keys(j.g).length>100){GEO=j;S.sh=j.sh||null;drawMap();ui()}}catch(e){}}
+async function loadGeo(){try{const r=await fetchT('/srbija/opstine.json',15000);if(!r.ok)return;const j=await r.json();if(j.g&&Object.keys(j.g).length>100){GEO=j;S.sh=j.sh||null;buildPaths();draw();ui()}}catch(e){}}
 
-// ---------- mapa ----------
+// ---------- mapa: isti izgled kao Tara (reljef, reke, zone rizika, magla van granice) ----------
 const K=Math.cos(44.2*Math.PI/180),VB=[0,0,Math.round((23.1-18.75)*K*100),Math.round((46.25-41.8)*100)];
 const P=(lat,lon)=>[(lon-18.75)*K*100,(46.25-lat)*100];
-function ringD(str,q){const a=str.split(',').map(Number);let x=0,y=0,d='';for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const [X,Y]=P(y/q,x/q);d+=(i?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)}return d+'Z'}
-const BIG=['pristina','prizren','pec','gnjilane','djakovica','belgrade','novi-sad','nis','kragujevac','subotica','cacak','kraljevo','uzice','bajina-basta','novi-pazar','zrenjanin','sabac','valjevo','leskovac','vranje','zajecar','pirot','sombor','pancevo','pozarevac','krusevac','loznica','prijepolje','negotin','kikinda','sremska-mitrovica'];
-function drawMap(){const svg=$('srMap');svg.setAttribute('viewBox',VB.join(' '));svg.style.aspectRatio=VB[2]+'/'+VB[3];svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-  let g='<g id="srShapes">';OPST.forEach((o,i)=>{const r=GEO.g[o[0]];if(!r)return;g+='<path data-i="'+i+'" d="'+r.split(';').map(s=>ringD(s,GEO.q)).join('')+'"/>'});g+='</g><g id="srEqDots"></g><g id="srMe"></g><g id="srLabels">';
-  const OFF={'kosovska-mitrovica':[0,-6],djakovica:[-6,6],gnjilane:[10,4],zrenjanin:[14,-6],smederevo:[4,9],pozarevac:[10,-4],jagodina:[12,8],uzice:[0,8],'bajina-basta':[-8,-4],cacak:[6,4],'novi-sad':[-6,4]},M1=['belgrade','novi-sad','nis','kragujevac'],MOB=['pristina','prizren','belgrade','novi-sad','nis','kragujevac','subotica','uzice','novi-pazar','zajecar','kraljevo','vranje'];
-  OPST.forEach((o,i)=>{if(!BIG.includes(o[0]))return;const [x,y]=P(o[2],o[3]),f=OFF[o[0]]||[0,0];g+='<text x="'+(x+f[0]).toFixed(1)+'" y="'+(y+f[1]).toFixed(1)+'" text-anchor="middle" class="'+(M1.includes(o[0])?'big ':'')+(MOB.includes(o[0])?'m':'')+'">'+esc(o[1])+'</text>'});
-  svg.innerHTML=g+'</g>';colorMap()}
-function colorMap(){const svg=$('srMap');if(!svg.firstChild)return;
-  svg.querySelectorAll('#srShapes path').forEach(p=>{const i=+p.dataset.i,l=lv(i,S.k,S.l);p.style.fill=COLH[l];p.style.fillOpacity=l?(l===1?.45:.82):.25;p.classList.toggle('sel',S.sel===i)});
-  const sp=S.sel!=null&&svg.querySelector('#srShapes path[data-i="'+S.sel+'"]');if(sp)sp.parentNode.appendChild(sp);
-  let e='';if(S.l==='eq'&&S.eq&&S.eq.ev){const now=Date.now();S.eq.ev.slice().sort((a,b)=>a[4]-b[4]).forEach(q=>{const [x,y]=P(q[1],q[2]),r=1.6+Math.max(0,q[4]-2)*2.4,rec=now-q[0]<72*36e5;e+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+(rec?'#fff':'rgba(255,255,255,.35)')+'" stroke="#000" stroke-width=".4"><title>M'+q[4].toFixed(1).replace('.',',')+' · '+new Date(q[0]).toLocaleDateString('sr-Latn-RS')+'</title></circle>'})}
-  $('srEqDots').innerHTML=e;
-  $('srMe').innerHTML=S.me?(()=>{const [x,y]=P(S.me[0],S.me[1]);return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="#78aed0" stroke="#fff" stroke-width="1"/>'})():''}
+const RIV={"b":"20205,46400,5,-25,-17,-18,27,-10,0,-24,27,-19,2,-13,-49,-38,-45,0,-10,-24,-77,-79,-6,-18,19,-19,-43,-28,52,-32,-25,-35,-33,-1,35,-29,31,-7,-5,-45,21,-30,20,-12,-17,-16,-30,-15,-2,-11,59,-35,4,-57,21,-23,-33,-24,-43,-1,6,-19,-10,-14,27,-24,-27,-38,-33,-11,20,-18,35,8,21,-4,1,-8,-20,-11,-14,-20,-1,-13,15,-23,42,-34,67,-43,3,-21,-22,-39,11,-15,24,-8,31,-22,-19,-9,-14,-35,40,-21,37,-47,-4,-39,-33,-16,0,-35;18885,46399,13,-63,25,-24,-16,-91,20,-25,-3,-14,-23,-14,-57,2,-8,-31,-40,-36,-27,-10,-29,-43,-51,-21,-6,-17,17,-21,57,-32,19,-26,48,-32,8,-31,24,-14,-8,-47,5,-13,37,-22,18,-68,57,-35,-2,-12,-30,-28,-26,-12,7,-23,-23,-18,-1,-13,62,-31,35,4,31,20,17,-23,35,-4,31,-17,-3,-16,-15,-10,-40,-3,-37,11,-12,-10,-5,-39,38,-23,3,-11,-12,-12,-38,-5,-10,-14,45,-33,70,-10,12,-8,2,-25,15,-13,174,-56,133,-4,66,6,51,14,13,-4,30,-38,129,21,99,-12,44,16,5,23,9,6,45,-16,45,-56,25,-12,75,-13,73,3,43,13,23,-3,64,-34,96,-95,7,-41,-63,-19,-12,-24,4,-14,72,-78,88,-41,43,-7,40,5,57,22,37,-4,18,-27,-23,-43,9,-24,43,-25,43,-47,50,-25,69,-3,76,11,81,50,96,5,58,16,30,26,136,52,56,3,14,-12,5,-27,15,-7,133,-1,49,-15,23,-29,2,-47,10,-15,14,-6,44,6,45,-14,68,10,23,-12,26,3,153,-22,10,-24,21,-17,6,-42,39,-23,7,-24,46,-26,16,-3,44,9,58,92,24,24,11,29,22,11,14,26,77,15,32,30,46,5,134,-92,29,-8,43,4,28,-9,55,-47,7,-15,-1,-8,-68,-21,-60,32,-26,5,-21,-3,-25,-18,-6,-35,-18,-19,-21,-4,-46,5,-13,-5,7,-27,33,-38,10,-39,20,-35,37,-32,107,-21,12,-26,-13,-38,18,-15,37,-3,32,-13,40,-30,68,-24,52,-33,74,-5,31,-9,23,-17,-3,-18,-33,-41,-116,-19,-14,-11,-13,-47,-25,-40,0,-29,12,-19,26,-14,184,-37,70,7,42,19,87,24,77,7,50,-3;18303,45116,20,-15,101,7,51,-45,32,-6,19,3,7,-16,4,19,14,12,-21,12,8,7,28,-13,8,-14,9,11,-14,17,42,-14,17,15,7,-12,-29,-19,49,-8,6,6,-7,17,10,13,12,1,12,-16,-20,-17,26,-21,22,-3,7,-13,14,-7,-8,-23,33,6,34,-8,-11,-19,20,-32,-17,-7,-36,8,2,-11,19,-11,-9,-15,97,-52,114,-3,89,11,25,19,30,7,10,12,47,23,20,-3,17,-23,42,17,21,-8,35,3,40,-19,3,9,-31,12,-2,9,68,-6,11,16,-28,15,51,16,26,-8,1,25,77,0,20,7,25,-11,25,-2,14,-11,35,0,26,-35,34,1,18,-15,27,2,8,-7,-61,-86,-3,-28,9,-25,29,-21,46,3,33,-7,76,-44,110,-7,3,-8,-11,-11,-68,-21,1,-12,26,-9,28,6,61,47,64,14,35,16,21,-6,1,-27,15,-8,22,8,23,34,16,0,7,-8,-15,-18,5,-11,20,-13,34,0,19,23,6,47,73,58,55,10,9,11,-4,13,10,8;18839,43349,-45,20,-49,90,0,32,17,1,16,34,16,6,1,18,15,14,-15,8,0,13,42,3,29,21,25,4,12,10,18,-8,23,14,22,-4,3,36,27,21,46,-9,23,4,21,12,61,-11,24,13,1,36,38,11,24,13,30,-4,28,16,-7,16,8,17,-26,31,-42,19,-15,19,7,10,-47,56,22,7,18,-1,19,14,25,7,-17,30,0,25,11,1,22,-14,36,-3,29,-14,19,-1,33,-21,21,4,24,-7,87,-2,10,1,17,21,22,7,-4,14,26,5,33,16,-9,15,9,17,-19,-1,-5,20,-17,-3,-7,-22,-21,26,-45,11,-15,33,-23,4,11,20,-5,9,-13,-1,-20,-16,-25,13,-15,27,-47,12,3,23,-16,12,5,12,-19,19,-4,21,-31,-1,-16,7,-39,-16,-15,6,-13,23,-43,-8,-37,33,5,21,-23,9,-5,11,9,9,-15,6,7,26,37,18,4,36,-17,26,-2,20,-13,6,12,22,42,0,3,12,21,17,-3,9,-12,3,3,9,21,17,21,3,-4,19,19,2,-1,16,13,6,5,24,17,14,-4,11,34,1,-9,9,19,12,1,13,12,1,-9,9,5,14,13,3,-9,22,13,2,-6,12,14,4,-6,14,9,7,-9,13,18,29,11,2,-15,11,15,14,-18,13;21404,43700,-1,11,-21,6,-10,11,3,25,-8,9,6,11,-8,10,7,10,-38,6,15,17,-4,12,13,7,-14,9,2,13,-10,11,18,29,-14,32,27,7,2,11,-22,-1,1,21,-17,12,5,21,-32,12,-13,28,-27,12,-18,-1,-14,8,-2,10,-34,1,-5,29,-16,10,8,12,-6,22,-34,-3,-8,5,9,22,-5,15,17,8,-19,3,-6,8,26,1,-10,8,10,9,-10,15,25,13,-26,11,-3,11,-14,4,1,10,-13,-2,18,36,-14,14,2,20,-26,9,10,9,-2,12,14,-5,3,14,12,-4,-2,27,20,21,24,-5,-15,18,-17,4,16,6,-12,13,9,3,12,-8,8,8,-27,14,5,13,-11,-5,-9,3,13,13,-13,9,7,4,-14,19,7,8,-7,21,9,9,-49,8,-5,6,8,19,-29,10,0,11,12,10,-32,28,5,12,-11,10,3,23","m":"22145,45214,26,-10,20,7,21,-14,9,7,14,-22,40,-25,15,-4,12,8,0,17,7,3,-5,10,8,7,-6,15,-11,5,9,5,-18,66,-35,65,-28,20,-4,31,-19,11,-2,7,10,3,-9,11,3,16,-21,30,6,4,-10,18,2,18,-12,2,-15,34,-47,34,5,7,-9,11,-20,-4,-19,4,-16,7,-14,16,-15,-3,3,8,-13,2,7,6,-16,-2,4,8,-8,-1,-16,14,-17,6,-14,-5,-10,9,-32,7,-8,13,-30,11,1,22,-30,11,-35,-18,-25,11,-103,5,-48,-25,-49,13,-35,-3,-14,6,-41,-9,-60,2,-20,-6,-16,-25,-54,-11,-13,7,-36,-13,-29,-34,-12,12,-39,-14,-8,5,-17,-4,-7,7,-65,-23,-17,-13,-8,-22,-21,-14,-26,-45,-20,-11,13,-25,-15,1,-43,-23,-52,-3,-14,-15,-37,-7,-2,-13,-13,-2,-6,-13,21,-26,-2,-10,-114,-28,-52,6,-5,-6,-18,-1,-21,-22,2,-21,-14,-6,-20,-28,-14,0,-2,-12,-17,-4,1,-20,-17,-5,-5,-25,-26,6,-31,-13,-9,6,-16,0,-2,-17,-9,-9,-11,1,3,-11,-25,-35,6,-13,-34,-22,-4,-50,12,-18,31,-16,20,-24,43,-16,-4,-7,17,-23,17,4,1,-11,20,1,3,-8,25,12,8,-3,7,-13,-8,-9,15,-14,-8,-21,5,-9,10,4,9,-17,-4,-19;20975,45471,-3,0;20073,43847,13,3,5,13,26,6,6,25,27,-2,27,9,10,-5,26,22,5,-4,-6,-4,8,-1,3,18,5,-11,10,-3,-4,-6,74,-15,38,9,61,-26,21,1,4,-5,24,-4,6,4,5,-7,9,3,6,-5,-3,-10,19,-4,5,-17,23,-4,13,-19,23,-3,11,-12,23,-3,11,-10,10,5,10,-9,26,-2,17,-10,2,-11,57,-12,62,-36,13,3,11,-9,20,8,10,-14,14,1,3,-15,12,3,9,-9,3,8,13,-9,-8,-9,29,-5,9,-14,43,-9,14,-17,45,15,13,-13,29,5,17,-7,-7,-6,4,-12,20,4,14,-13,11,8,18,2,10,-5,9,10,50,-19,11,16,33,-10,56,27,38,-1,17,9,8,32,14,11,-11,12,19,17;18679,45117,20,8,2,14,-21,17,-10,20,23,8,3,14,33,-15,27,10,6,10,-30,36,-21,8,-2,13,52,3,32,23,10,0,18,-42,-27,-19;18794,45225,10,-4,29,16,42,-43,129,-25,69,-57,-5,-8,-54,5,-10,-16,5,-11,58,-9,19,-14,36,-6,24,21,39,-39,22,-13,6,7,13,-11,-12,-24,22,3,13,12,25,-19,19,-46,52,11,26,-14;21770,42446,36,14,13,-1,31,19,3,10,25,7,15,17,27,7,15,30,36,11,5,10,23,12,7,18,27,11,-1,13,11,4,-1,18,27,51,-8,10,5,23,-10,7,6,17,20,-2,9,39,38,34,7,16,-21,24,-23,6,-21,21,-22,5,-3,8,7,6,-21,13,12,43,-14,19,-4,28,-47,43,-32,58,-24,23,-9,0,1,11,-32,33,-40,24,-15,28,6,30,-10,4,-9,22,-28,18,3,16,-13,18,8,8,-11,7,1,29,-9,4,11,23,-7,7,-12,-1,10,11,-15,3,-8,14,7,11,13,4,-2,6,-17,1,19,11,-1,9,-14,2,-12,22,-14,1,-6,12,-18,2,-20,14,-31,-8,-7,13,7,10,-30,23,-10,3,-9,-7,-4,12,-21,8,-16,-4,1,10,-14,0,-8,11,-9,-4,-15,8,-10,-12,-17,8,5,7,16,2,-11,5,-12,-4,4,21,-10,14,-7,4,-15,-16,-40,8,-13,46;23070,43043,4,-8,-8,-8,-46,-23,-24,-1,-21,27,-16,4,-13,-17,-15,-6,3,-7,-16,-13,-30,12,-24,-12,-42,16,-16,0,-10,9,-24,2,-12,-7,-29,9,-32,39,-11,3,-17,46,4,11,-22,10,-28,1,-49,35,-22,47,-13,5,4,10,-8,-1,-1,-11,-16,-3,0,-8,-14,2,-10,13,-31,2,-8,10,-43,-13,-7,20,-17,-9,-10,7,-26,-11,-10,8,-13,-6,-15,6,-17,-9,-29,14,-8,24,-25,18,-12,0,-5,17,-12,0,-2,8,-10,-5,-10,4,-34,28,-25,4,-15,-10,-22,9,-22,-3,-17,-10,0,-11,-41,-8,-79,23,-41,-5,-57,4,-26,29,-17,0,-21,17;22315,45827,-48,34,-56,5,-15,-8,-18,2,-93,-24,-148,-7,-58,-19,-15,4,-118,-35,-17,-19,-37,10,-35,-8,-77,1,-139,19,-43,-11,-38,6,-32,-5,-37,-21,-37,11,-23,-13,-14,1,-160,-53,-43,-8,-30,-19,-60,-13,-101,-48,-28,-21,-38,-7,-14,-12,-277,-115,-13,-27,8,-11,-8,-14,-36,-15,-14,1,-11,-13,7,-14,27,-22,5,-23,15,-10,3,-15,-45,-36,-12,-34,-78,-15;20967,42396,48,19,21,-7,1,24,100,29,-17,46,-25,19,-22,39,-16,8,19,97,-35,20,-3,17,-27,25,6,26,-12,2,4,6,-18,13,-1,19,-24,2,-11,24,-13,6,4,6,-19,1,-18,12,-3,13,-24,9,-9,13,10,12,-10,5;20090,42798,18,0,12,13,13,0,12,23,34,13,4,10,21,-7,17,17,22,10,2,8,15,0,9,9,19,4,15,-9,8,14,33,7,6,15,42,0,4,8,26,0,-1,26,47,16,66,-1,15,-15,20,4,45,-25,28,-1,17,9,16,-6,-10,-8,13,-5;20678,42927,7,-7,42,-14,43,-4,43,-36,59,27,0,9,-33,10,-11,14,13,15,-15,25,-13,5,10,6,-1,14,-23,11,10,12,14,-1,10,9,-17,7,-1,18,-14,7,15,31,-9,-1,-12,24,-13,-3,9,13,-4,10,-23,-2,-11,9,3,14,-45,48,-14,3,4,9,-13,8,10,10,-37,10,7,14,-9,14,-15,1,-15,21,-16,4,9,16,-6,12,30,24,-6,11,9,9,-15,7,-5,15,12,3,9,20,19,12,-28,12,25,3,1,13,-8,4,15,-2,2,7,-13,8,-19,-6,-24,7,1,10,-12,7,8,4,-7,7,8,11,-10,36,10,2,-9,9,11,8,-26,10,-14,18,-22,9,-11,17,8,5,-11,11,24,34,26,-3,-22,17,14,10,-3,6,50,3,6,8,-5,11,22,8,23,1,24,-14,48,17;21359,42219,-24,12,7,32,10,2,0,15,11,4,1,75,45,14,11,-3,12,4,31,19,25,29,95,10,1,13,11,2,-15,16,11,7,-6,10,28,31,45,-10,21,-14,-2,-8,8,3,5,-7,-4,-6,17,-2,-6,-9,10,-12,31,6,32,-6;21781,45191,-26,-9,-8,7,-4,-6,-20,1,-14,-13,-40,-18,-15,-18,-47,-7,-4,-16,-21,-3,-12,-12,-19,-6,-3,-21,-19,-5,-5,-8,-26,4,-17,-12,-5,4,-15,-6,-14,7,-28,-15,-35,-3,-38,-27,10,-12,-16,-15,-12,-1,-28,-38,-28,-5,-5,-17,-17,-4;21936,45155,-6,-2,-4,6,-3,39,-17,3,-11,9,-32,-8,-14,-12,-23,4,-11,-8,-11,13,-27,-9;19871,44261,8,8,48,0,51,16,11,-6,22,12,33,-6,27,21,4,32,17,2,5,8,13,-8,32,19,8,-4,22,5,4,-5,32,21,8,18,-7,7,12,2,3,16,24,11,11,20,-4,22,10,10,-4,17,-18,15,4,8,-26,27,3,13,-18,18,10,21,-13,15,3,30,26,15,20,3;20189,44148,9,33,30,16,-2,22,46,24;20272,44243,7,34,-14,0,-24,15,-1,11,-16,7,3,6,-11,1,-19,18,4,5,-21,7,-1,8;19656,44334,-15,4,-13,17,-52,28,-17,20,-21,10,-14,25,-48,17,-17,26,-29,7,-3,13,-36,11,-23,26,-38,9,-20,11,4,4,-7,6,-10,1,4,18,-28,21,5,22,-9,8,21,18,-2,18,26,12,-8,3;20391,43351,7,4,-1,30,-10,11,3,17,-14,12,-7,30,-7,1,22,23,24,5,27,27,34,11,34,-7,33,-27,5,-16,33,-20,21,2,25,15;19881,43228,9,12,4,51,45,2,8,-10,17,-2,31,19,2,23,-21,25,-20,9,-10,20,-17,8,19,23,-17,11,-3,28,-42,37,0,9,-16,1,-7,18,-12,-6,-49,14,-12,-4,-13,15,-27,2,-1,-10,-17,1,-9,19,-16,0,-3,30,-12,3,-7,20,-13,-4,0,-12,-16,-8,0,8,-61,33,-16,-2,-25,11,-15,-3,-2,5,-29,3,-9,12,-11,-7,12,-16,-9,-20;21784,44192,-40,12,5,11,-11,14,-65,-3,-8,9,8,2,-38,11,1,8,-17,-13,-20,6,-11,-18,-13,1,8,8,-14,7,-6,-3,-4,9,-11,-2,8,4,-7,8,-10,-5,7,12,-75,20,-10,34,-13,4,2,14,-27,30,-21,11,0,12,-64,38,-2,28,-37,35,7,16,-12,6,-1,14,-14,6,-3,29,-15,18,-22,9,-15,27,9,13,-20,25,10,22,-24,41,1,20,-20,13,8,12;21785,44079,-45,-8,-49,0,-19,15,-33,3,-33,17,-28,-10,-18,6,-24,-14,-15,1,-30,12,-13,19,-11,-4,8,-7,-4,-9,-33,-1,-14,30,-65,15,-16,22,-17,2,-23,24,-33,14,-10,15,-34,-4,-49,21,-5,8;21337,44166,-1,1;21747,43826,-1,-9,14,-9,41,-4,25,-11,36,14,4,20,18,23,18,13,15,-9,2,17,3,-4,20,3,15,13,2,-6,9,0,16,18,38,4,16,13,26,1,19,15,21,0,8,-6,9,10,8,-6,-1,-14,12,9,0,15,12,2,4,-11,18,0;22174,43927,13,-2,-17,-2,10,-17,20,18,8,-12,-7,-6,22,-12,4,7,13,-4,34,15,10,-5,14,13;22259,43576,2,31,12,7,0,8,-10,37,14,25,0,20,16,15,17,45,-7,10,10,3,-8,9,3,13,-21,17,15,16,-8,12,7,17,-8,34,13,11,-8,14;21992,43630,-64,16,-38,-12,-22,19,-36,10,-18,-5,-33,5,-39,-12,-22,5,-16,-19,12,-3,-1,-7,-23,-2,-14,-18,4,-16,21,-18,-3,-11,19,-8,-10,-5,3,-12,-22,-3;21707,43636,1,-1;19680,44408,-29,12,1,15,-30,46,4,7,19,-6,21,6,60,-20,67,-5,17,3,33,23,27,6,18,0,19,-13,10,7,31,0,24,-16,53,6,27,10,27,-8,25,24,50,8,36,31,-1,21,20,14;19720,44135,12,-3,4,-16,28,-4,66,-35,27,-27,-2,-14,20,-22,107,-58,7,-43,12,-6,-8,-17,6,-5,-5,-27,33,-9,7,-11,33,4;20020,43212,9,12,34,14,-16,21,-22,8,-6,24;20529,44137,-24,15,10,18,24,14,60,9,47,-25,39,-7,22,13,-23,44,17,5,-1,6,11,-1,2,20,65,-10,13,12,51,12,45,52,52,33,37,-3,23,12,31,-4,64,14,11,8;20370,43116,11,-3,30,17,39,10,24,-4,47,5,22,32,2,37,14,11,20,-2,7,35,33,33;22059,45056,10,-15,-4,-33,12,-5,6,-17,17,-6,4,-27,-26,-22,-37,-4,-39,-13,-28,-26,-8,2,-18,-21,-30,-12,-2,-11,-18,-1,-17,-16,-13,4,-1,-12,-9,16,-39,20,-6,10,-3,-5,-9,30,-11,-5,-14,6,1,8,-4,-5,-30,7,-12,-6,-8,4,-15,-7,0,-8,-9,0,-24,25,-4,-13,-19,0,-6,-13,-7,4,-8,-13,2,10,-16,6,-10,-10,-36,5,-10,-16,-18,5,-13,-8,-9,9,-6,-15,-24,10,-28,-5,-12,8,-17,-7,-7,5,-22,-7,-35,2,-12,-18,4,-10,-9,1,1,-19;19445,43752,-7,7,-36,-9,-13,6,1,10,-19,15,-6,-4,-11,5,-7,-5,-1,7,-20,3,-18,-9,-14,4,0,7;20873,43503,32,-9,1,-9,15,-2,17,-20,36,-10,19,-17,2,-27,17,-10,3,-10,25,-6,1,-11,7,3,42,-31,58,2,10,-6,18,23,-20,45,18,2,11,10,15,-2,20,19,19,5,2,10,20,10,4,12,29,25,20,7,40,53,-10,29,14,32;20949,43252,21,6,23,-9,37,8,31,-13,38,-32,18,2,11,-10,23,-2,39,-21,33,-10,27,-25,27,-8,16,-1,9,10,44,12,2,13,17,19,0,18,77,21,21,-2,15,6,18,-7,39,3,3,-5,39,8,4,-3,-12,-4,10,-5,17,13,12,-16,69,-9,19,-6,4,-11,41,7,4,-7,8,4,22,-13,13,3,4,9,27,-4,3,9,8,0,-4,12,13,2;21451,45356,-10,14,-11,-12,-27,-5,-38,-37,-25,-3,-33,-24,-16,-33,-10,-6,-17,2,-12,-10,4,-9,-84,-29,-91,-48;20142,44199,-1,9,13,15,12,2,-1,9,-30,26,-8,17,-20,12,-4,22,-17,15,3,13;20134,44262,-1,2;20871,42205,7,6,47,3,53,-3,14,12,17,1,24,25,73,19,15,-2,16,9,13,1,21,-11,47,2,39,-42,-8,-14,18,-23,-5,-13,31,-19,22,-41,25,-22,-2,-12,21,-8,9,-31,-4,-17,19,-12;20971,43123,52,-3,13,-10,3,-25,40,-15,11,-12,31,-8,5,-20,19,-20,-2,-18,13,-13,7,-32,31,-44,-7,-65,-13,-19,-13,-3,2,-23,-40,-49,-19,-5,-9,-10,-21,-3,-16,11,-18,-7,-23,25;20306,42738,22,-11,18,2,36,-20,19,-22,41,-7,13,6,67,-14,20,-15,4,-20,20,-7,0,-25,13,-5,-13,-21,2,-18,-8,-10,7,-8,-7,-24,-17,-2,-2,-11,-17,1,-12,-18,6,-14,-13,-9,21,-48,-17,-18,14,-10,-2,-21,27,-24,11,4,3,-8,24,-10,3,-11,23,-18,55,-18,-4,-14,-17,-12,1,-19,-22,-40,-39,-12,-58,-33,-74,-53,-60,-3;20135,42530,28,-10,30,5,27,-9,22,-18,16,-1,23,-35,10,-60,27,-28,21,-10,70,12,12,-2,8,-10,29,-4,4,5,20,-12,45,11;22298,43920,18,26,18,-1,-2,7,13,2,21,18,5,14,-15,5,-22,-6,-9,3,21,7,2,8,6,-2,1,23,1,-6,15,-2,4,23,11,2,1,-7,6,1,1,11,13,12,19,-5,-2,13,25,1,4,13,22,3,1,14,25,-15,15,3,4,-8,20,2,3,-6,15,-1,19,22,-10,0,12,22,33,6,-8,18,15,11,8,-4,1,11,-15,8,7,8,16,2,-7,7,14,3,-6,4,7,19,10,-5,22,12;19589,43855,4,6,64,2,7,-9,11,0,-4,-6,14,-11,23,6,8,8,22,-4,7,-9,10,7,17,-2,24,9,15,-5,8,10,6,-7,14,5,19,-9,1,-10,17,-4,20,8,19,-9,14,-17,33,-11,24,8,47,-4,28,15,12,25;19926,42605,3,13,11,0,-5,28,-28,16,-18,-2,-17,8,-32,23,-1,27,-19,15,-18,-3,-9,10,-1,9,30,16,19,22,-4,8,31,23,10,25,-5,26,-13,18,8,12,-16,18,2,16,-10,12,4,14,-10,7,-29,2,-14,29,-39,-19,-11,24,-10,4,6,25,36,20,9,16,-13,29,9,16,-8,17,7,23,-19,32,8,9,-9,25,-15,8,-16,-4,-15,14,6,12,-13,5,-1,11,3,13,11,4,-11,19,-72,49,4,7,-12,18,17,17,-18,23,-2,15,25,43,-13,16,-35,12,-11,15,-42,23,-11,25,-13,4,4,10,-34,21,-13,-1,-8,6,-18,-5,-42,2,-11,-15,-21,7,-21,24,-17,2,-11,28,-23,15,-30,-15,-13,6,-13,40,-20,3,-13,-11,-10,4,4,17,-11,31"};
+const EXT={lon0:16.6,lon1:25.2,lat0:40.9,lat1:47.1};
+const BIG=['belgrade','novi-sad','nis','kragujevac','pristina','subotica','kraljevo','novi-pazar','uzice','zajecar','leskovac','vranje','prizren','cacak','sabac','valjevo','zrenjanin','sombor','pancevo','pozarevac','krusevac','pec','djakovica','gnjilane','kosovska-mitrovica','bajina-basta','loznica','pirot','negotin','kikinda','sremska-mitrovica','prijepolje','jagodina','smederevo','vrsac','bor','urosevac','sjenica','ivanjica','raska'];
+const cv=$('map'),ctx=cv.getContext('2d'),mk=$('srMk'),tip=$('srTip');
+const V={s:1,tx:0,ty:0,W:0,H:0,dpr:1,s0:1,z:1,box:null};
+let PATHS=null,ALLP=null,OUTP=null,RP=null,REL=null,HOV=null,MKS=null;
+
+function ringInto(p,str,q){const a=str.split(',').map(Number);let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const [X,Y]=P(y/q,x/q);i?p.lineTo(X,Y):p.moveTo(X,Y)}p.closePath()}
+function linesP(str){const p=new Path2D();if(!str)return p;str.split(';').forEach(s=>{const a=s.split(',').map(Number);let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const [X,Y]=P(y/1000,x/1000);i?p.lineTo(X,Y):p.moveTo(X,Y)}});return p}
+function buildPaths(){
+  PATHS=OPST.map(o=>{const p=new Path2D(),r=GEO.g[o[0]];if(r)r.split(';').forEach(s=>ringInto(p,s,GEO.q));return p});
+  ALLP=new Path2D();PATHS.forEach(p=>ALLP.addPath(p));
+  OUTP=new Path2D();OUTP.rect(-3000,-3000,7000,7000);OUTP.addPath(ALLP);
+  RP={b:linesP(RIV.b),m:linesP(RIV.m)}}
+
+// okvir u kome se Srbija smešta (ne ispod panela ni ispod naslova)
+function fitBox(){const r=cv.getBoundingClientRect(),W=r.width,H=r.height,mb=cv.parentNode;
+  if(getComputedStyle(mb).position!=='absolute'){const L=document.querySelector('.srh .layers2'),lb=L?L.getBoundingClientRect().bottom-r.top:60;return [10,Math.max(40,lb+10),W-10,H-10]}
+  const pa=document.querySelector('.hero .panel'),pr=pa.getBoundingClientRect().left-r.left-24;
+  const left=Math.min(Math.max(W*.3,380),pr-360);return [left,78,pr,H-18]}
+function fit(keep){const r=cv.getBoundingClientRect();V.dpr=Math.min(2,devicePixelRatio||1);V.W=r.width;V.H=r.height;
+  cv.width=Math.round(V.W*V.dpr);cv.height=Math.round(V.H*V.dpr);if(!V.W||!V.H)return;
+  const b=fitBox();V.box=b;V.s0=Math.max(.05,Math.min((b[2]-b[0])/VB[2],(b[3]-b[1])/VB[3]));
+  if(!keep||V.z<=1.001){V.z=1;V.s=V.s0;V.tx=(b[0]+b[2])/2-VB[2]/2*V.s;V.ty=(b[1]+b[3])/2-VB[3]/2*V.s}else{V.s=V.s0*V.z;clampV()}
+  draw()}
+function clampV(){const m=80,x0=V.tx,x1=V.tx+VB[2]*V.s,y0=V.ty,y1=V.ty+VB[3]*V.s;
+  if(x1<m)V.tx+=m-x1;if(x0>V.W-m)V.tx-=x0-(V.W-m);if(y1<m)V.ty+=m-y1;if(y0>V.H-m)V.ty-=y0-(V.H-m)}
+function zoomAt(f,cx,cy){const z=Math.max(1,Math.min(10,V.z*f));f=z/V.z;if(f===1)return;V.z=z;V.s*=f;V.tx=cx-(cx-V.tx)*f;V.ty=cy-(cy-V.ty)*f;if(z===1){fit();touchMode();return}clampV();draw();touchMode()}
+function touchMode(){cv.style.touchAction=V.z>1.02?'none':'pan-y';$('mapa').classList.toggle('exploring',V.z>1.02&&V.W>1100)}
+
+// reljef iz digitalnog modela terena (AWS Terrain Tiles, SRTM), isti kao na Tari, samo grublji
+async function loadRelief(){
+  const z=7,T=256,N=2**z,tx=lon=>(lon+180)/360*N,ty=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N};
+  const x0=Math.floor(tx(EXT.lon0)),x1=Math.floor(tx(EXT.lon1)),y0=Math.floor(ty(EXT.lat1)),y1=Math.floor(ty(EXT.lat0));
+  const MW=(x1-x0+1)*T,MH=(y1-y0+1)*T,mos=new Float32Array(MW*MH);
+  const c2=document.createElement('canvas');c2.width=T;c2.height=T;const g2=c2.getContext('2d',{willReadFrequently:true});
+  const jobs=[];for(let b=y0;b<=y1;b++)for(let a=x0;a<=x1;a++)jobs.push([a,b]);let k=0;
+  const worker=async()=>{while(k<jobs.length){const [a,b]=jobs[k++];
+    const r=await fetch('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+z+'/'+a+'/'+b+'.png',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error('tile');
+    const bm=await createImageBitmap(await r.blob());g2.drawImage(bm,0,0);const d=g2.getImageData(0,0,T,T).data,ox=(a-x0)*T,oy=(b-y0)*T;
+    for(let j=0;j<T;j++)for(let i=0;i<T;i++){const o=(j*T+i)*4;mos[(oy+j)*MW+ox+i]=d[o]*256+d[o+1]+d[o+2]/256-32768}}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  const res=.55,[X0,Y0]=P(EXT.lat1,EXT.lon0),[X1,Y1]=P(EXT.lat0,EXT.lon1),w=Math.round((X1-X0)/res),h=Math.round((Y1-Y0)/res),e=new Float32Array(w*h);
+  for(let j=0;j<h;j++){const lat=46.25-(Y0+j*res)/100,py=ty(lat)*T-y0*T;for(let i=0;i<w;i++){const lon=18.75+(X0+i*res)/(K*100),px=tx(lon)*T-x0*T;
+    const ix=Math.max(0,Math.min(MW-2,px|0)),iy=Math.max(0,Math.min(MH-2,py|0)),fx=px-ix,fy=py-iy,q=iy*MW+ix;
+    e[j*w+i]=mos[q]*(1-fx)*(1-fy)+mos[q+1]*fx*(1-fy)+mos[q+MW]*(1-fx)*fy+mos[q+MW+1]*fx*fy}}
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),D=im.data,L=[-.6,-.6,.53],pm=res*1110,ex=4;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=e[y*w+x],xl=e[y*w+Math.max(0,x-1)],xr=e[y*w+Math.min(w-1,x+1)],yu=e[Math.max(0,y-1)*w+x],yd=e[Math.min(h-1,y+1)*w+x];
+    const o=(y*w+x)*4;if(v<=1&&xl<=1&&xr<=1){D[o]=8;D[o+1]=17;D[o+2]=24;D[o+3]=255;continue}
+    const nx=-(xr-xl)/(2*pm)*ex,ny=-(yd-yu)/(2*pm)*ex,sh=Math.max(0,(nx*L[0]+ny*L[1]+L[2])/Math.hypot(nx,ny,1));
+    const t=Math.max(0,Math.min(1,(v-40)/1500));let r=10+t*40,gg=14+t*44,b=13+t*34;const kk=.5+sh*1.25;r*=kk;gg*=kk;b*=kk;
+    const band=Math.floor(v/200),bl=Math.floor(xl/200),bu=Math.floor(yu/200);if(band!==bl||band!==bu){const a=band%5===0?14:5;r+=a;gg+=a;b+=a}
+    D[o]=r;D[o+1]=gg;D[o+2]=b;D[o+3]=255}
+  g.putImageData(im,0,0);REL={c,x:X0,y:Y0,w:X1-X0,h:Y1-Y0};draw()}
+
+function draw(){if(!PATHS||!(V.s>0)||!cv.width)return;const {s,tx,ty,dpr}=V,px=1/s;
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.setTransform(s*dpr,0,0,s*dpr,tx*dpr,ty*dpr);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  if(REL){ctx.drawImage(REL.c,REL.x,REL.y,REL.w,REL.h);
+    const F=70,fade=(x0,y0,x1,y1)=>{const gr=ctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(Math.min(x0,x1),Math.min(y0,y1),Math.abs(x1-x0)||REL.w,Math.abs(y1-y0)||REL.h)};
+    fade(REL.x,REL.y,REL.x+F,REL.y);fade(REL.x+REL.w,REL.y,REL.x+REL.w-F,REL.y);fade(REL.x,REL.y,REL.x,REL.y+F);fade(REL.x,REL.y+REL.h,REL.x,REL.y+REL.h-F)}
+  else{ctx.fillStyle='#121816';ctx.fill(ALLP)}
+  // zone rizika: isto kao Tara (sjaj preko reljefa)
+  if(S.res||S.l==='eq'){const by=[[],[],[],[],[],[]];OPST.forEach((_,i)=>{const l=lv(i,S.k,S.l);if(l>=2||(S.l==='eq'&&l===1))by[l].push(i)});
+    const A=[0,.1,.26,.34,.42,.5];
+    for(let l=1;l<=5;l++){if(!by[l].length)continue;const p=new Path2D();by[l].forEach(i=>p.addPath(PATHS[i]));ctx.fillStyle=COLH[l];
+      ctx.globalCompositeOperation='screen';ctx.globalAlpha=A[l];ctx.fill(p);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=A[l]*.8;ctx.fill(p);ctx.globalAlpha=1}}
+  // reke
+  const wl=S.res&&(S.l==='rain'||S.l==='all')?Math.max(...OPST.map((_,i)=>lv(i,S.k,'rain'))):1;
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=wl>=3?'rgba(140,190,225,.85)':'rgba(120,174,208,.7)';
+  ctx.lineWidth=.9*px*Math.min(1.6,Math.sqrt(V.z));ctx.stroke(RP.m);ctx.lineWidth=2*px*Math.min(1.8,Math.sqrt(V.z));ctx.stroke(RP.b);
+  // van Srbije zatamnjeno, granice opština tačkasto
+  ctx.fillStyle='rgba(0,0,0,.58)';ctx.fill(OUTP,'evenodd');
+  ctx.strokeStyle='rgba(255,255,255,'+(V.z>1.5?.2:.13)+')';ctx.lineWidth=.8*px;ctx.setLineDash([2*px,3*px]);ctx.stroke(ALLP);ctx.setLineDash([]);
+  if(HOV!=null&&HOV!==S.sel){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.2*px;ctx.stroke(PATHS[HOV])}
+  if(S.sel!=null){ctx.strokeStyle='#fff';ctx.lineWidth=2.2*px;ctx.stroke(PATHS[S.sel])}
+  if(S.l==='eq'&&S.eq&&S.eq.ev){const now=Date.now();S.eq.ev.slice().sort((a,b)=>a[4]-b[4]).forEach(q=>{const [x,y]=P(q[1],q[2]),r=(2.5+Math.max(0,q[4]-2)*3.2)*px,rec=now-q[0]<72*36e5;
+    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=rec?'rgba(255,255,255,.95)':'rgba(255,255,255,.3)';ctx.fill();ctx.lineWidth=1*px;ctx.strokeStyle=rec?'#000':'rgba(255,255,255,.75)';ctx.stroke()})}
+  if(S.me){const [x,y]=P(S.me[0],S.me[1]);ctx.beginPath();ctx.arc(x,y,12*px,0,7);ctx.fillStyle='rgba(156,200,230,.25)';ctx.fill();ctx.beginPath();ctx.arc(x,y,5*px,0,7);ctx.fillStyle='#9cc8e6';ctx.fill();ctx.lineWidth=2*px;ctx.strokeStyle='#fff';ctx.stroke()}
+  ctx.setTransform(V.dpr,0,0,V.dpr,0,0);ctx.font='400 10px "Geist Mono",monospace';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.22)';
+  [['BOSNA I HERCEGOVINA',44.15,18.25],['HRVATSKA',45.55,18.55],['MAĐARSKA',46.35,19.9],['RUMUNIJA',45.35,22.2],['BUGARSKA',43.25,23.0],['S. MAKEDONIJA',41.95,21.75],['ALBANIJA',41.95,20.05],['CRNA GORA',42.85,19.35]].forEach(([t,la,lo])=>{const [x,y]=P(la,lo);ctx.fillText(t,tx+x*s,ty+y*s)});
+  labels()}
+
+// oznake gradova kao na Tari: tačka u boji nivoa + naziv; ne preklapaju se
+function labels(){if(!MKS){MKS=OPST.map((o,i)=>{const b=document.createElement('button');b.className='mk';b.dataset.sel=i;b.innerHTML='<i></i><span>'+esc(o[1])+'</span>';b.hidden=true;mk.appendChild(b);return b})}
+  const mob=V.W<=760,lim=V.z>=2.4?OPST.length:mob?(V.z>=1.5?22:12):(V.z>=1.5?40:30);
+  const ord=[];if(S.sel!=null)ord.push(S.sel);BIG.slice(0,lim).forEach(id=>{const i=IDX[id];if(i!=null&&i!==S.sel)ord.push(i)});if(V.z>=2.4)OPST.forEach((_,i)=>{if(!ord.includes(i))ord.push(i)});
+  const placed=[],show=new Set(),pos={};
+  ord.forEach(i=>{const o=OPST[i],[x,y]=P(o[2],o[3]),X=V.tx+x*V.s,Y=V.ty+y*V.s,w=22+o[1].length*6.9+14;if(X<-20||Y<(mob?-10:70)||X>(mob?V.W+20:V.box[2]+8)||Y>V.H+10)return;
+    let L=X+w>V.W-6||(V.box&&X+w>V.box[2]+40&&!mob);const R=L?[X-w+7,Y-11,X+7,Y+11]:[X-7,Y-11,X-7+w,Y+11];
+    if(i!==S.sel&&placed.some(p=>R[0]<p[2]+4&&R[2]>p[0]-4&&R[1]<p[3]+3&&R[3]>p[1]-3))return;placed.push(R);show.add(i);pos[i]=[X,Y,L]});
+  MKS.forEach((b,i)=>{if(!show.has(i)){if(!b.hidden)b.hidden=true;return}const [X,Y,L]=pos[i];b.hidden=false;b.classList.toggle('left',L);b.style.left=X+'px';b.style.top=Y+'px';
+    const l=lv(i,S.k,S.l);b.style.setProperty('--c',l>=1?COLH[l]:'#fff');b.classList.toggle('on',i===S.sel)})}
+
+function hitAt(cx,cy){if(!PATHS)return null;ctx.setTransform(V.s*V.dpr,0,0,V.s*V.dpr,V.tx*V.dpr,V.ty*V.dpr);for(let i=0;i<PATHS.length;i++)if(ctx.isPointInPath(PATHS[i],cx*V.dpr,cy*V.dpr))return i;return null}
+function centerOn(i){const o=OPST[i],[x,y]=P(o[2],o[3]),X=V.tx+x*V.s,Y=V.ty+y*V.s,b=V.box||[0,0,V.W,V.H];if(V.z>1.02&&(X<b[0]||X>b[2]||Y<b[1]||Y>b[3])){V.tx+=(b[0]+b[2])/2-X;V.ty+=(b[1]+b[3])/2-Y;clampV()}}
+
+// pomeranje, zum (dugmad, Ctrl + točkić, dva prsta), klik na opštinu
+(function(){const pts=new Map();let drag=null,moved=false,pinch=null;
+  const rel=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&V.z<=1.02&&pts.size===0){pts.set(e.pointerId,rel(e));moved=false;drag=null;return}
+    cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));moved=false;
+    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:V.z};drag=null}else drag={p:rel(e),tx:V.tx,ty:V.ty}});
+  cv.addEventListener('pointermove',e=>{const p=rel(e);
+    if(pts.has(e.pointerId)){pts.set(e.pointerId,p);
+      if(pinch&&pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(pinch.z*d/pinch.d/V.z,(a[0]+b[0])/2,(a[1]+b[1])/2);moved=true;return}
+      if(drag&&(V.z>1.02||e.pointerType!=='touch')){const dx=p[0]-drag.p[0],dy=p[1]-drag.p[1];if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved&&V.z>1.02){V.tx=drag.tx+dx;V.ty=drag.ty+dy;clampV();draw()}return}}
+    if(e.pointerType==='mouse'){const h=hitAt(p[0],p[1]);if(h!==HOV){HOV=h;draw()}
+      if(h==null||!S.res&&S.l!=='eq'){tip.hidden=true;cv.style.cursor=V.z>1.02?'grab':'default';return}cv.style.cursor='pointer';
+      const l=lv(h,S.k,S.l);tip.hidden=false;tip.innerHTML=esc(OPST[h][1])+' · '+(S.l==='eq'?(shN(h)?romS(shN(h))+' st. (475 god.)':'—'):esc(nameL(S.l==='all'?'fire':S.l,l)));
+      tip.style.left=Math.min(p[0]+14,V.W-tip.offsetWidth-8)+'px';tip.style.top=(p[1]+16)+'px'}});
+  const up=e=>{const p=rel(e),was=pts.has(e.pointerId);pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+    if(was&&!moved&&e.type==='pointerup'){const h=hitAt(p[0],p[1]);if(h!=null)select(h,true)}if(!pts.size)drag=null};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){tip.hidden=true;if(HOV!=null){HOV=null;draw()}}});
+  cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)){const h=$('srHint');h.hidden=false;clearTimeout(h._t);h._t=setTimeout(()=>h.hidden=true,1400);return}
+    e.preventDefault();const [x,y]=rel(e);zoomAt(Math.exp(-e.deltaY*.0025),x,y)},{passive:false});
+  document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.zoom;if(z==='home'){fit();touchMode();return}zoomAt(z==='in'?1.6:1/1.6,V.W/2+((V.box?(V.box[0]+V.box[2])/2:V.W/2)-V.W/2),V.H/2)}));
+  new ResizeObserver(()=>fit(true)).observe(cv);touchMode()})();
 
 // ---------- tekstovi ----------
 const dLab=k=>{if(!S.res)return '';const d=S.res.dates[k];if(k===0&&d===belDay())return 'Danas';if(d===new Date(Date.parse(belDay()+'T12:00:00Z')+864e5).toISOString().slice(0,10))return 'Sutra';return new Date(d+'T12:00:00Z').toLocaleDateString('sr-Latn-RS',{weekday:'short',day:'numeric',timeZone:'UTC'})};
 const airOK=k=>S.res&&S.res.air&&S.res.d.some(z=>z[k]&&z[k][3]>0);
 const nameL=(h,l)=>h==='air'?AQN[l]:LV[l];
-function legend(){const h=S.l;let a='';
-  if(h==='eq')a='<span><i style="--c:'+COLH[1]+'"></i>do VI</span><span><i style="--c:'+COLH[2]+'"></i>VI–VII i VII</span><span><i style="--c:'+COLH[3]+'"></i>VII–VIII</span><span><i style="--c:'+COLH[4]+'"></i>VIII</span><span><i style="--c:'+COLH[5]+'"></i>VIII–IX i više</span><span>○ potresi, 30 dana</span>'+(S.sh?'':'<span>Karta hazarda se učitava pri objavi sajta.</span>');
-  else a=[1,2,3,4,5].map(l=>'<span><i style="--c:'+COLH[l]+'"></i>'+nameL(h,l)+'</span>').join('')+(h==='all'?'<span>Sve = požar, kiša i vetar (vazduh je poseban sloj)</span>':'');
+function legend(){const h=S.l,bar=c=>'<div class="bar">'+c.map(l=>'<span style="--c:'+COLH[l]+'"></span>').join('')+'</div>';let a;
+  if(h==='eq')a='<b>Zvanični hazard, 475 godina</b>'+bar([1,2,3,4,5])+'<div class="bl"><span>do VI</span><span>VIII–IX</span></div><div class="t">Krug = potres u poslednjih 30 dana, beo = poslednja 3 dana'+(S.sh?'':'. Karta hazarda se učitava na objavljenom sajtu')+'.</div>';
+  else if(h==='air')a='<b>Kvalitet vazduha, dnevni prosek</b>'+bar([1,2,3,4,5])+'<div class="bl"><span>dobar</span><span>opasan</span></div>';
+  else a='<b>'+(h==='all'?'Najviši nivo: požar, kiša, vetar':'Nivo opasnosti · '+HZ[h][0].toLowerCase())+'</b>'+bar([1,2,3,4,5])+'<div class="bl"><span>niska</span><span>izuzetna</span></div>';
   $('srLeg').innerHTML=a}
 function days(){const n=S.res?S.res.dates.length:7;$('srDays').innerHTML=Array.from({length:n},(_,k)=>{const dis=S.l==='air'&&!airOK(k)||S.l==='eq'&&k>0;const m=S.res?Math.max(...OPST.map((_,i)=>lv(i,k,S.l))):0;
   return '<button data-k="'+k+'" aria-pressed="'+(k===S.k)+'"'+(dis?' disabled':'')+'>'+dLab(k)+'<i style="--c:'+COLH[m]+'"></i></button>'}).join('')}
@@ -601,14 +728,13 @@ function eqTable(){const E=(S.eq&&S.eq.ev||[]).filter(q=>q[4]>=2.5).sort((a,b)=>
 function stamp(){$('srStamp').textContent=S.res?(S.src==='snimak'?'Snimak od '+String(S.res.at).replace('T',' u ')+' · uživo na objavljenom sajtu':'Osveženo '+String(S.res.at).replace('T',' u ')+' · '+S.src):''}
 function hash(){const p=['l='+S.l,'d='+S.k];if(S.sel!=null)p.push('o='+OPST[S.sel][0]);history.replaceState(null,'','#'+p.join('&'))}
 function readHash(){const h=Object.fromEntries(location.hash.slice(1).split('&').map(x=>x.split('=')));if(h.l&&/^(all|fire|rain|wind|air|eq)$/.test(h.l))S.l=h.l;if(h.d&&+h.d>=0&&+h.d<7)S.k=+h.d;if(h.o&&IDX[h.o]!=null)S.sel=IDX[h.o]}
-function ui(){document.querySelectorAll('.layers2 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.l));days();legend();colorMap();panel();heroText();table();eqTable();stamp()}
-function select(i,scroll){S.sel=i;ui();hash();if(scroll&&innerWidth<=1000)$('srPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function ui(){document.querySelectorAll('.layers2 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.l));days();legend();draw();panel();heroText();table();eqTable();stamp()}
+function select(i,scroll){S.sel=i;if(V.W)centerOn(i);ui();hash();if(scroll&&innerWidth<=760)$('srPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 
 // ---------- događaji ----------
 document.addEventListener('click',e=>{const t=e.target;
   const lb=t.closest('.layers2 button');if(lb){S.l=lb.dataset.l;if(S.l==='eq')S.k=0;if(S.l==='air'&&!airOK(S.k))S.k=0;ui();hash();return}
   const db=t.closest('#srDays button');if(db&&!db.disabled){S.k=+db.dataset.k;ui();hash();return}
-  const p=t.closest('#srShapes path');if(p){select(+p.dataset.i,true);return}
   const sb=t.closest('[data-sel]');if(sb){select(+sb.dataset.sel,false);if(sb.closest('#srTab'))$('mapa').scrollIntoView({behavior:'smooth'});return}
   if(t.closest('[data-x]')){S.sel=null;ui();hash();return}
   if(t.closest('#srMore')){S.more=true;table();return}
@@ -616,16 +742,12 @@ document.addEventListener('click',e=>{const t=e.target;
     navigator.geolocation.getCurrentPosition(p=>{S.me=[p.coords.latitude,p.coords.longitude];const [i,d]=nearest(S.me[0],S.me[1]);$('srLoc').textContent='MOJA LOKACIJA';if(d>80){$('srLoc').textContent='VAN SRBIJE';return}select(i,true)},()=>{$('srLoc').textContent='NIJE DOZVOLJENO'},{timeout:12000,maximumAge:600000})}});
 $('srQ').addEventListener('change',e=>{const q=e.target.value.trim().toLowerCase(),i=OPST.findIndex(o=>o[1].toLowerCase()===q)>=0?OPST.findIndex(o=>o[1].toLowerCase()===q):OPST.findIndex(o=>o[1].toLowerCase().startsWith(q));if(i>=0){select(i,true);e.target.value=''}});
 $('srF').addEventListener('input',table);
-const tip=$('srTip');
-$('srMap').addEventListener('mousemove',e=>{const p=e.target.closest&&e.target.closest('#srShapes path');if(!p||!S.res){tip.hidden=true;return}const i=+p.dataset.i,l=lv(i,S.k,S.l),b=$('srMap').parentNode.getBoundingClientRect();
-  tip.hidden=false;tip.innerHTML=esc(OPST[i][1])+' · '+(S.l==='eq'?(shN(i)?romS(shN(i))+' st. (475 god.)':'—'):esc(nameL(S.l==='all'?'fire':S.l,l)));tip.style.left=Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY-b.top+14)+'px'});
-$('srMap').addEventListener('mouseleave',()=>tip.hidden=true);
 addEventListener('scroll',()=>$('nav').classList.toggle('solid',scrollY>20),{passive:true});
 
 // ---------- početak ----------
 (async function init(){
   $('srList').innerHTML=OPST.map(o=>'<option value="'+esc(o[1])+'">').join('');
-  readHash();drawMap();ui();
+  readHash();buildPaths();fit();ui();loadRelief().catch(()=>{});
   await load();
   if(!S.eq)S.eq=await loadEqDirect().catch(()=>null);
   if(S.l==='air'&&!airOK(S.k))S.k=0;ui();

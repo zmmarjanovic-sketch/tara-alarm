@@ -4,6 +4,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { seismicHazard } from './seismic.mjs';
+import { buildSrbija } from './srbija-geo.mjs';
 import { ZONES } from '../lib/core.mjs';
 
 const LON0 = 19.25, LAT1 = 44.03, SX = 2500, SY = 3475;            // ista projekcija kao na sajtu (1 jedinica ≈ 32 m)
@@ -252,16 +253,18 @@ function siteMeta() {
   const site = (process.env.URL || '').replace(/\/$/, '');
   if (!site) return;
   try {
-    const f = 'public/index.html';
-    let h = readFileSync(f, 'utf8');
-    h = h.replace(/(property="og:(?:url|image)" content=")\//g, `$1${site}/`);
-    if (!h.includes('rel="canonical"')) h = h.replace('<meta property="og:url"', `<link rel="canonical" href="${site}/">\n<meta property="og:url"`);
-    writeFileSync(f, h);
+    for (const [f, path] of [['public/index.html', '/'], ['public/srbija/index.html', '/srbija/']]) {
+      let h; try { h = readFileSync(f, 'utf8'); } catch (e) { continue; }
+      h = h.replace(/(property="og:(?:url|image)" content=")\//g, `$1${site}/`);
+      if (!h.includes('rel="canonical"')) h = h.replace('<meta property="og:url"', `<link rel="canonical" href="${site}${path}">\n<meta property="og:url"`);
+      writeFileSync(f, h);
+    }
     log('pregled linka za', site);
   } catch (e) { log('pregled linka preskočen:', e.message); }
 }
 if (isMain) await (async () => {
 siteMeta();
+try { await buildSrbija(log, utm34); } catch (e) { log('Srbija preskočena:', e.message); }
 if (await reuse()) return;
 
 const out = { at: new Date().toISOString() };

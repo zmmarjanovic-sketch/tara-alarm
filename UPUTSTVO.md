@@ -82,3 +82,19 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Uživo: dok je sajt otvoren, pregledač je povezan na EMSC (wss://www.seismicportal.eu/standing_order/websocket). Novi potres u krugu od 300 km stiže za minut-dva. Ako je osetan, iskače baner na vrhu. Ako veza ne radi, sajt na svakih 5 minuta sam proverava listu.
 - Zvanična karta hazarda (RSZ 2018, SH_2018_WGS84UTM34.zip) obrađuje se pri objavi (`scripts/seismic.mjs`). U build logu traži redove `[osm] [hazard] sloj …` (koja polja i vrednosti su pročitani) i `karta seizmičkog hazarda: …`. Ako tamo piše „preskočena“, sajt radi bez nje, a tabela pokazuje napomenu.
 - Simulacija „Šta ako se zatrese?“ koristi istu procenu osećaja kao lista potresa.
+
+## Vazduh
+- Sve se učitava direktno u pregledaču, bez servera, pa ne troši Netlify kredite za funkcije:
+  - prognoza PM2.5 i PM10 za 9 zona: Open-Meteo Air Quality (CAMS Evropa, 11 km, oko 4 dana unapred);
+  - građanski senzori u krugu od 60 km: Sensor.Community (`data.sensor.community/airrohr/v1/filter/area=…`), osvežavanje na 5 minuta dok je stranica otvorena.
+- Nivoi (dnevni prosek): Dobar do PM2.5 15 / PM10 45 (SZO), Umeren do 25 / 50 (zakonska dnevna granica PM10), Loš do 50 / 100, Vrlo loš do 75 / 150, preko toga Opasan.
+- Vazduh ne menja boju tačaka u ostalim slojevima; vidi se u sloju VAZDUH, panelu, „Šta da radiš“ i sekciji Vazduh.
+
+## Stranica Srbija (/srbija)
+
+- Adresa: tara-alarm.com/srbija — požar, kiša i bujice, vetar, vazduh i zemljotresi za svih 183 grada i opštine, sa Kosovom i Metohijom, 7 dana unapred.
+- Podaci: funkcija /api/srbija (Open-Meteo prognoza i kvalitet vazduha, EMSC potresi). Osvežava se na 3 sata, zajedno sa satnim osvežavanjem Tare.
+- Pri objavi skripta preuzima detaljne granice opština (geoBoundaries) i zvaničnu kartu seizmičkog hazarda (RSZ 2018) i upisuje public/srbija/opstine.json. Ako to ne uspe, stranica koristi ugrađene grublje granice.
+- Ako /api/srbija ne radi, stranica sama zove Open-Meteo iz pregledača, a na kraju prikazuje ugrađeni snimak.
+- Napomena: Open-Meteo je besplatan za nekomercijalnu upotrebu (do 10.000 poziva dnevno). Ako sajt postane komercijalan, treba im plaćeni ključ.
+- Granice opština: geoBoundaries za Srbiju (145) i za Kosovo i Metohiju (38), imena opština na srpskom.

@@ -115,13 +115,16 @@ export function hazardFromZip(buf, zones, grid, proj, log = () => {}) {
   return layers;
 }
 
+let ZIP = null; // isti zip koristi i Tara i mapa Srbije u jednoj izgradnji
 export async function seismicHazard(zones, grid, proj, log) {
   let lastErr;
+  if (ZIP) return { at: new Date().toISOString().slice(0, 10), src: ZIP.u, layers: hazardFromZip(ZIP.buf, zones, grid, proj, log) };
   for (const u of URLS) {
     try {
       const r = await fetch(u, { signal: AbortSignal.timeout(60000), headers: { 'user-agent': 'TaraAlarm/1.0 (javni sajt o riziku za Bajinu Bastu)' } });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const buf = Buffer.from(await r.arrayBuffer());
+      ZIP = { u, buf };
       return { at: new Date().toISOString().slice(0, 10), src: u, layers: hazardFromZip(buf, zones, grid, proj, log) };
     } catch (e) { lastErr = e; }
   }

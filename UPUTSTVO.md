@@ -118,3 +118,8 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Sloj Kiša → Klizišta: smeđa nijansa pokazuje padine strmije od 8% (računa se iz reljefa u pregledaču). U opštinama gde kiša za 3 dana diže opasnost smeđe je jače. Oblačić pokazuje udeo strmih padina i kišu za 3 dana.
 - SEO: dodati `robots.txt` i `sitemap.xml` u `public/`, strukturisani podaci (JSON-LD: WebSite, WebPage, Dataset, putanja) na obe strane, osveženi naslov i opis strane Srbija.
 - Posle objave: u Google Search Console dodaj sajt i prijavi `https://tara-alarm.com/sitemap.xml`.
+
+## Novo: tekst za Google na strani Srbija
+- Sekcija „Šta mapa pokazuje“: klizišta, vodostaj, požar, poplave, sneg, vetar i vazduh, svaka sa linkom koji otvara taj sloj na mapi.
+- „Sve opštine abecedno“ (ispod tabele opština) i „Merne stanice po rekama“ (ispod tabele reka): spiskovi su u samom HTML-u, pa ih Google vidi i bez JavaScript-a.
+- Ispravke za telefon: dugmići slojeva i polja za pretragu 44 px, smeđi kvadratić u legendi klizišta, jača nijansa padina.

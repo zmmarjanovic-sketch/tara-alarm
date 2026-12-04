@@ -108,3 +108,7 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Sloj „Polen i UV“: polen iz Copernicus CAMS (jova, breza, trava, pelin, ambrozija, 4 dana), UV indeks iz Open-Meteo prognoze.
 - Prognoza vodostaja RHMZ (oko 25 velikih stanica): čita se jednom kad RHMZ objavi novi izveštaj, ne na svaka 3 sata.
 - „Šta bi sajt pokazao ranije“: majske poplave 2014, toplotni talas jul 2007 i jul 2024, mraz januar 2017. Podaci (ERA5) se preuzimaju u pregledaču posetioca tek kad klikne, pa ne troše Netlify.
+- Simulacija poplave (sloj Kiša → „Simuliraj poplavu“, ili dugme u sekciji Reke): zadaješ kišu za 3 dana, oblast i da li je tlo natopljeno; opštine se boje po proceni rečnih poplava i bujica. Izloženost opština je izračunata jednom iz terena i ugrađena u stranicu (srbija/fex.json u radnoj fascikli).
+- Temperatura u panelu i tabelama: mraz u plavim tonovima, vrućina u crvenim.
+- Sloj Sneg: sneg za dan (5/15/30/50 cm) i poledica (ledena kiša ili kiša na mrazu). Sloj Kiša ima prekidač „Kiša i bujice / Klizišta“ (kiša za 3 dana na strmim padinama opštine).
+- Sloj Požar ima prekidač „Opasnost / Suvoća šume“: suvoća trave i iglica (FFMC) i šumske stelje (BUI), kao na Tari.

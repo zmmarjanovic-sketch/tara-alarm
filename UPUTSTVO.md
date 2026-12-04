@@ -98,3 +98,12 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Ako /api/srbija ne radi, stranica sama zove Open-Meteo iz pregledača, a na kraju prikazuje ugrađeni snimak.
 - Napomena: Open-Meteo je besplatan za nekomercijalnu upotrebu (do 10.000 poziva dnevno). Ako sajt postane komercijalan, treba im plaćeni ključ.
 - Granice opština: geoBoundaries za Srbiju (145) i za Kosovo i Metohiju (38), imena opština na srpskom.
+
+### Novo na /srbija (decembar 2026)
+- Slojevi: Temperatura (vrućina leti, mraz zimi), Reke (148 stanica RHMZ sa granicama odbrane), Potresi sa simulacijom „Šta ako se zatrese?“ (klik na mapu, jačina, dubina, primeri Kraljevo 2010, Mionica 1998, Kopaonik 1980, Čačak 1922).
+- Dugme „Pusti 7 dana“ prolazi kroz prognozu.
+- Sloj Vazduh prikazuje i senzore građana uživo (Sensor.Community), osvežava se na 5 minuta.
+- Vodostaji: lib/srbija-reke.mjs čita stranicu stanje_voda.php RHMZ-a (jednom dnevno u 10 h) pri osvežavanju na 3 sata. Lokacije stanica su mesto po kome se stanica zove; 8 stanica bez pouzdane lokacije je samo u tabeli.
+- Sloj „Polen i UV“: polen iz Copernicus CAMS (jova, breza, trava, pelin, ambrozija, 4 dana), UV indeks iz Open-Meteo prognoze.
+- Prognoza vodostaja RHMZ (oko 25 velikih stanica): čita se jednom kad RHMZ objavi novi izveštaj, ne na svaka 3 sata.
+- „Šta bi sajt pokazao ranije“: majske poplave 2014, toplotni talas jul 2007 i jul 2024, mraz januar 2017. Podaci (ERA5) se preuzimaju u pregledaču posetioca tek kad klikne, pa ne troše Netlify.

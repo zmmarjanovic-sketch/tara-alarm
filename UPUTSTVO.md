@@ -136,3 +136,5 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - U panelu opštine prvi je grafikon izabranog sloja (npr. u sloju Požar indeks FWI po danu), pa ostali.
 - Uz grafikone opštine je sklopiva tabela „Brojke za 7 dana“ (temperatura, kiša, sneg, udari, FWI, PM2.5, kiša po nedeljama), za čitanje bez miša i za čitače ekrana.
 - Grafikoni sa bojama nivoa imaju legendu sa nazivima nivoa, pa boja nikad nije jedini nosilac značenja.
+- Sneg bez izabrane opštine: ako nigde ne pada novi sneg, grafikon pokazuje sneg na tlu; ako nema ni njega, to piše.
+- Klizišta: rang uzima u obzir i kišu i udeo strmih padina, pa u suvim danima na vrhu su najstrmije opštine.

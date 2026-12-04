@@ -132,3 +132,7 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Boje serija (danju #c98a2e, noću i voda #3f97d6) proverene su na čitljivost i za daltoniste.
 - Grafikoni rade i tastaturom: Tab do grafikona, strelice biraju dan ili stanicu, Enter otvara opštinu ili stanicu, Esc zatvara oblačić.
 - Panel opštine: „Šta da radiš“ je sada iznad grafikona, odmah posle nivoa opasnosti.
+- Svaki sloj ima svoj grafikon: bez izabrane opštine prikazuje se 10 opština gde je ta opasnost najveća (požar FWI, kiša za 3 dana, klizišta, sneg, udari vetra, najhladnije/najtoplije, vazduh, polen ili UV). Kad nigde nije povišeno, to piše iznad grafikona.
+- U panelu opštine prvi je grafikon izabranog sloja (npr. u sloju Požar indeks FWI po danu), pa ostali.
+- Uz grafikone opštine je sklopiva tabela „Brojke za 7 dana“ (temperatura, kiša, sneg, udari, FWI, PM2.5, kiša po nedeljama), za čitanje bez miša i za čitače ekrana.
+- Grafikoni sa bojama nivoa imaju legendu sa nazivima nivoa, pa boja nikad nije jedini nosilac značenja.

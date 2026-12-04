@@ -224,6 +224,7 @@ details[open].mfold>summary::after,details[open].afold>summary::after{content:"�
 details.mfold>summary{margin-bottom:6px}details.afold>summary h4{margin:0}details[open].afold>summary{margin-bottom:10px}
 @media (min-width:761px){details.mfold>summary::after,details.afold>summary::after{display:none}details.mfold>summary,details.afold>summary{pointer-events:none}}
 @media (max-width:760px){details.mfold{border-top:1px solid var(--line);padding-top:14px;margin-top:32px}details.mfold>summary{min-height:44px}details.afold>summary{min-height:40px}}
+@media (max-width:760px){.btn,.playbtn{min-height:44px}.zoom .seg button{min-height:44px;min-width:44px}.srsearch input{height:44px}}
 footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 50px;color:var(--dim);font:400 12px/1.8 var(--mono)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .drawer{display:none}
@@ -1479,7 +1480,7 @@ function eqSimUI(){const svg=$('eqSimMap');if(!svg)return;const W=600,C=300,K=28
   document.querySelectorAll('[data-eqpre]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.eqpre===EQS.pre));
   const Z=ZONES.map(z=>{const km=eqKm(z.ll[0],z.ll[1],EQS.la,EQS.lo),I=eqI(EQS.m,km,EQS.h),sh=shZone(z.id);return {z,km,I,sh}}).sort((a,b)=>b.I-a.I),top=Z[0];
   $('eqSimOut').innerHTML='<div class="facts" style="margin:0">'+Z.map(q=>'<div><span>'+esc(q.z.n.toUpperCase())+' · '+Math.round(q.km)+' KM</span><b>'+pill(eqLv(q.I),eqRom(q.I))+'</b></div>').join('')+'</div>'+
-   '<div class="todo" style="margin-top:14px"><h5>ŠTA BI SE DESILO</h5><p style="margin:0 0 8px;font-size:14px;color:rgba(255,255,255,.85)">Najjače u zoni '+esc(top.z.n)+': '+eqRom(top.I)+' stepeni, '+esc(eqFelt(top.I))+'.</p>'+
+   '<div class="todo" style="margin-top:14px"><h5>Šta bi se desilo</h5><p style="margin:0 0 8px;font-size:14px;color:rgba(255,255,255,.85)">Najjače u zoni '+esc(top.z.n)+': '+eqRom(top.I)+' stepeni, '+esc(eqFelt(top.I))+'.</p>'+
    (EQFX.filter(([i])=>top.I>=i-.25).length?'<ul>'+EQFX.filter(([i])=>top.I>=i-.25).map(x=>'<li>'+esc(x[1])+'</li>').join('')+'</ul>':'<p style="margin:0;font-size:14px;color:rgba(255,255,255,.7)">Bez štete. Osetili bi ga ljudi u kućama.</p>')+
    (top.sh&&top.sh.n?'<p style="margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.7)">Poređenja radi: zvanična karta za tu zonu očekuje '+eqRom(top.sh.n)+' stepeni jednom u 475 godina.</p>':'')+'</div>'+
    '<p class="note" style="margin-top:10px">'+(EQPRE[EQS.pre]&&EQS.pre!=='tara'&&EQS.pre!=='drina'?'Stvarni zemljotres, ponovljen sa istog mesta.':'Zamišljen potres za vežbu, nije prognoza.')+' Procena je gruba: zavisi od tla, gradnje i sprata.</p>'}
@@ -1600,8 +1601,8 @@ function hazards(zid,k){const r=S.res;if(!r)return [];const Zs=zid?r.zones.filte
   return h.sort((a,b)=>b[1]-a[1])}
 const tipsFor=(h,l)=>ADV[h].t.filter(([m])=>m<=l).map(x=>x[1]).reverse().slice(0,3);
 function todoHTML(hz){const act=hz.filter(([,l])=>l>=2).slice(0,3);
-  if(!act.length)return '<div class="todo"><h5>ŠTA DA RADIŠ</h5><p style="margin:0;font-size:14px;color:rgba(255,255,255,.8)">Nema povišene opasnosti. Uobičajen oprez.</p></div>';
-  return '<div class="todo"><h5>ŠTA DA RADIŠ</h5>'+act.map(([h,l])=>'<div class="hz">'+pill(l,ADV[h].n+' · '+(h==='air'?AQN[l]:LV[l]))+'</div><ul>'+tipsFor(h,l).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>').join('')+'</div>'}
+  if(!act.length)return '<div class="todo"><h5>Šta da radiš</h5><p style="margin:0;font-size:14px;color:rgba(255,255,255,.8)">Nema povišene opasnosti. Uobičajen oprez.</p></div>';
+  return '<div class="todo"><h5>Šta da radiš</h5>'+act.map(([h,l])=>'<div class="hz">'+pill(l,ADV[h].n+' · '+(h==='air'?AQN[l]:LV[l]))+'</div><ul>'+tipsFor(h,l).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>').join('')+'</div>'}
 function advUI(){const g=$('advGrid');if(!g||g.dataset.done)return;g.dataset.done=1;
   g.innerHTML=['fire','rain','drina','slide','eq','air','wind'].map(h=>{const L=[...new Set(ADV[h].t.map(x=>x[0]))];return '<details class="card afold"><summary><h4>'+ADV[h].n+'</h4></summary>'+L.map(l=>'<div class="lvl"><i style="--c:'+COL[l]+'"></i>'+(h==='air'?AQN[l]:LV[l])+(l===L[L.length-1]?'':' i više')+'</div><ul>'+ADV[h].t.filter(x=>x[0]===l).map(x=>'<li>'+esc(x[1])+'</li>').join('')+'</ul>').join('')+'</details>'}).join('')+
   '<div class="card"><h4>Uvek</h4><ul><li>Hitni broj je 112, vatrogasci 193, hitna pomoć 194, policija 192.</li><li>Zvanična upozorenja izdaju RHMZ i Sektor za vanredne situacije. Tara Alarm je procena iz javnih modela.</li><li>Napuni telefon i drži baterijsku lampu, vodu i lekove na jednom mestu.</li></ul></div>';mfold(g)}
@@ -1828,7 +1829,7 @@ const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 // dugmad običnim slovima: tekst pisan VELIKIM slovima pretvara u „Ovako“, vlastita imena ostaju
 (function(){const KEEP={tara:'Tara',drina:'Drina',drine:'Drine',drinu:'Drinu','bajina':'Bajina','bašta':'Bašta','baštu':'Baštu','bašte':'Bašte','perućca':'Perućca',rhmz:'RHMZ',nasa:'NASA',firms:'FIRMS',effis:'EFFIS',meteoalarm:'Meteoalarm',srbije:'Srbije',srbija:'Srbija',srbiju:'Srbiju',ljubovije:'Ljubovije',mionica:'Mionica','čačak':'Čačak',sokolac:'Sokolac',tari:'Tari',tare:'Tare',pm2:'PM2','pm10':'PM10',fwi:'FWI',mcs:'MCS',rse:'RSE',srna:'SRNA'};
  const sc=t=>{if(!/[A-ZČĆŽŠĐ]{2}/.test(t)||/[a-zčćžšđ]/.test(t))return t;let s=t.toLowerCase().replace(/[a-zčćžšđ0-9.]+/g,w=>KEEP[w]||w);s=s.replace(/\b([a-z])(\d)/g,(m,a,d)=>a.toUpperCase()+d);return s.replace(/^([^A-Za-zČĆŽŠĐčćžšđ0-9]*)([a-zčćžšđ])/,(m,a,c)=>a+c.toUpperCase())};
- const fix=root=>{(root.querySelectorAll?root.querySelectorAll('.btn,.seg button,.seg a,.chips button,.tabbar a,.srb,button.mini,.playbtn'):[]).forEach(el=>{el.childNodes.forEach(n=>{if(n.nodeType===3){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})})};
+ const fix=root=>{if(!root||!root.querySelectorAll)return;(root.querySelectorAll?root.querySelectorAll('.btn,.seg button,.seg a,.chips button,.tabbar a,.srb,button.mini,.playbtn'):[]).forEach(el=>{el.childNodes.forEach(n=>{if(n.nodeType===3){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})})};
  fix(document);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);if(n.matches&&n.matches('.btn,.seg button,.chips button'))fix(n.parentNode)}else if(n.nodeType===3&&n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.btn,.seg,.chips,.tabbar')){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}))).observe(document.body,{childList:true,subtree:true,characterData:false})})();
 </script>
 </body>

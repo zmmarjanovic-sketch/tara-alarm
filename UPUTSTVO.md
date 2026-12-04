@@ -123,3 +123,12 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Sekcija „Šta mapa pokazuje“: klizišta, vodostaj, požar, poplave, sneg, vetar i vazduh, svaka sa linkom koji otvara taj sloj na mapi.
 - „Sve opštine abecedno“ (ispod tabele opština) i „Merne stanice po rekama“ (ispod tabele reka): spiskovi su u samom HTML-u, pa ih Google vidi i bez JavaScript-a.
 - Ispravke za telefon: dugmići slojeva i polja za pretragu 44 px, smeđi kvadratić u legendi klizišta, jača nijansa padina.
+
+## Novo: grafikoni na strani Srbija
+- Panel opštine: temperatura danju i noću, kiša po danu, novi sneg (ako ga ima), udari vetra (linija 60 km/h), u sloju Vazduh i sitne čestice PM2.5, i kiša unazad 8 nedelja. Prelaz mišem ili dodir pokazuje vrednosti za dan.
+- Sloj Vazduh bez izabrane opštine: 10 najzagađenijih opština sa linijom preporuke SZO; klik otvara opštinu.
+- Sekcija Reke: „reka od izvora ka ušću“ za Dunav, Savu, Drinu, Moravu, Ibar, Lim… Stubić je vodostaj u odnosu na granicu redovne odbrane, crvene crtice vanredna, krug prognoza RHMZ.
+- Server (lib/srbija-calc.mjs) sada šalje i kišu po nedeljama za 8 nedelja (r60); verzija podataka je 8, pa se posle objave podaci sami osveže.
+- Boje serija (danju #c98a2e, noću i voda #3f97d6) proverene su na čitljivost i za daltoniste.
+- Grafikoni rade i tastaturom: Tab do grafikona, strelice biraju dan ili stanicu, Enter otvara opštinu ili stanicu, Esc zatvara oblačić.
+- Panel opštine: „Šta da radiš“ je sada iznad grafikona, odmah posle nivoa opasnosti.

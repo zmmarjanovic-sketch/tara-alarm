@@ -461,6 +461,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .rlist{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:14px;margin:8px 0 0}.rlist dt{color:#fff}.rlist dd{margin:0;color:var(--mut)}
 .teme h3{font:500 17px/1.3 var(--sans);margin:0 0 8px}.teme .lnk{display:inline-flex;align-items:center;min-height:44px;color:#fff;font:500 14px var(--sans);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
 @media (max-width:760px){.olist a{display:inline-block;padding:10px 0}.rlist{grid-template-columns:1fr;gap:2px}.rlist dd{margin-bottom:10px}}
+.chs{margin:10px 0 4px}.chf{margin:0 0 14px}.chf figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font:500 11px var(--mono);letter-spacing:.06em;color:var(--mut);margin:0 0 4px}.chf figcaption>span:first-child{margin-right:auto;text-transform:uppercase}
+.chk{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:middle}.chk.d{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)}.chk.o{width:9px;height:9px;border:2px solid #fff;border-radius:50%;background:none}
+svg.ch{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}.ch .chrow{cursor:pointer}.ch .chrow:hover rect{fill:rgba(255,255,255,.05)}
+.chn{font:400 13px/1.5 var(--sans);color:var(--mut);margin:4px 0 0}
+.chtip{position:absolute;z-index:60;max-width:260px;padding:7px 10px;border-radius:8px;background:#151515;border:1px solid rgba(255,255,255,.14);font:400 12px/1.4 var(--mono);color:#fff;pointer-events:none}
+#srRiv{margin:18px 0 22px}#srRiv .chf{margin:10px 0 0}.rivc{margin:0 0 6px}
+@media (max-width:760px){.rivc button{height:44px}}
+.chki{white-space:nowrap}
+@media (max-width:760px){.rivc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(3vw,16px))}.rivc button{flex:none}}
+svg.ch:focus{outline:none}svg.ch:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -520,6 +530,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   <div class="wrap">
     <h2>Vodostaji reka</h2>
     <p class="intro">Merenja Republičkog hidrometeorološkog zavoda sa izveštajnih stanica, poređena sa granicama redovne i vanredne odbrane od poplava. RHMZ ih objavljuje jednom dnevno, u 10 časova. Odluke o odbrani donose nadležni štabovi.</p>
+    <div id="srRiv"></div>
     <button class="btn w" data-gol="flood">Simuliraj poplavu na mapi ›</button>
     <div class="scroll"><table class="srtab" id="srReke"></table></div>
     <p class="note" id="srRAt"></p>
@@ -542,7 +553,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <h2>Šta mapa pokazuje</h2>
     <div class="steps teme">
       <div><h3>Mapa klizišta po opštinama</h3><p>Klizišta se najčešće pokreću posle duže kiše, kad se tlo na strmim padinama natopi vodom. Na mapi su smeđom bojom označene padine strmije od 8%, a opštine se boje po kiši za 3 dana. Mapa ne pokazuje tačna mesta registrovanih klizišta, već gde je opasnost povišena narednih dana.</p><a class="lnk" href="#l=slide" data-gol="slide">Klizišta na mapi ›</a></div>
-      <div><h3>Vodostaj reka danas</h3><p>RHMZ jednom dnevno objavljuje vodostaje sa 148 mernih stanica. Za svaku stanicu pokazujemo koliko je voda daleko od granice redovne i vanredne odbrane od poplava, i prognozu RHMZ gde postoji. Drina se meri kod Bajine Bašte, Radalja i Badovinaca.</p><a class="lnk" href="#l=reke" data-gol="reke">Reke na mapi ›</a></div>
+      <div><h3>Vodostaj reka danas</h3><p>RHMZ jednom dnevno objavljuje vodostaje sa 148 mernih stanica. Za svaku stanicu pokazujemo koliko je voda daleko od granice redovne i vanredne odbrane od poplava, i prognozu RHMZ gde postoji. Grafikon pokazuje svaku veliku reku od izvora ka ušću. Drina se meri kod Bajine Bašte, Radalja i Badovinaca.</p><a class="lnk" href="#l=reke" data-gol="reke">Reke na mapi ›</a></div>
       <div><h3>Opasnost od požara po opštinama</h3><p>Za svaku opštinu računamo kanadski indeks FWI iz temperature, vlage, vetra i kiše, za danas i 6 dana unapred. Leti je najvažnija suvoća trave i šumske stelje: posle više suvih dana požar se lako pali i brzo širi.</p><a class="lnk" href="#l=fire" data-gol="fire">Požar na mapi ›</a></div>
       <div><h3>Poplave i bujice</h3><p>Opasnost raste sa kišom za dan i za tri dana, i više je ako je tlo već natopljeno. Bujice najviše prete brdskim opštinama zapadne i jugozapadne Srbije. Simulacija poplave pokazuje koji gradovi bi bili najpogođeniji pri jakoj kiši.</p><a class="lnk" href="#l=rain" data-gol="rain">Kiša na mapi ›</a></div>
       <div><h3>Sneg i poledica</h3><p>Sneg za dan u centimetrima, snežni pokrivač na mapi i poledica kad prognoza javlja ledenu kišu ili kišu dok je noću mraz. Zimi proveri pre puta preko planinskih prevoja.</p><a class="lnk" href="#l=snow" data-gol="snow">Sneg na mapi ›</a></div>
@@ -627,7 +638,9 @@ function srCalc(W,AQ,today){
       const r1=v=>Math.round(v*10)/10;
       const T=tx[i],N=tn?tn[i]:null,hl=T==null?1:T>=40?5:T>=38?4:T>=35?3:T>=32?2:1,cl=N==null?1:N<=-20?5:N<=-15?4:N<=-10?3:N<=-5?2:1;
       return [fl,rl,wl,al,r1(F[i].fwi),r1(p24),r1(p72),Math.round(g),r1(tx[i]??0),Math.round(rh[i]??0),m25==null?null:r1(m25),N==null?null:r1(N),Math.max(hl,cl),pl,pt,pv,U==null?null:r1(U),ul,ws&&ws[i]!=null?Math.round(ws[i]):null,wd&&wd[i]!=null?Math.round(wd[i]):null,r1(F[i].ffmc),r1(F[i].bui),SN,ice,Math.max(snl,ice?ice+1:1)]})});
-  return {dates,d}}
+  // kiša po nedeljama: 8 nedelja pre danas, najstarija prva (mm)
+  const r60=W.z.map(z=>{const pr=z[2];return Array.from({length:8},(_,w)=>{let t=0;for(let j=1;j<=7;j++){const i=i0-(7-w)*7+j-1;t+=pr[i]??0}return Math.round(t)})});
+  return {dates,d,r60}}
 
 // sneg na tlu: iz satne prognoze dubine snega (m) upisuje najveću dubinu u cm za svaki dan, na mesto 25
 function srSnowDepth(res,H){if(!H)return res;const L=Array.isArray(H)?H:[H];if(L.length!==res.d.length)return res;
@@ -873,7 +886,7 @@ const ADV={fire:'Ne loži vatru na otvorenom i ne pali strnjiku. Opušak ne baca
 function panel(){const el=$('srPanel');if(S.l==='sim'){el.innerHTML='<button class="backb" data-gol="eq">‹ Nazad na potrese</button>'+simPanel();return}if(S.l==='flood'){el.innerHTML='<button class="backb" data-gol="'+(S.hist?S.l:'rain')+'">‹ Nazad na prognozu</button>'+floodPanel();return}if(S.l==='reke'){el.innerHTML=rekePanel();return}if(!S.res){el.innerHTML='<p class="sub">Učitavam…</p>';return}const k=S.k;
   if(S.sel==null){const hs=S.l==='all'?['fire','rain','wind','temp','snow','slide']:S.l==='eq'?[]:S.l==='temp'?[]:[S.l];
     let h='<h3>Srbija · '+dLab(k)+'</h3><p class="sub">Klikni opštinu na mapi ili je potraži.</p>';
-    hs.forEach(z=>{const L=topList(z,k,6);if(S.l==='all'&&(z==='snow'||z==='slide')&&!L.length)return;h+='<div class="srtop"><h5>'+HZ[z][0]+(L.length?'':' · nigde povišeno')+'</h5>'+L.map(([i,l,v])=>'<button data-sel="'+i+'"><span>'+esc(OPST[i][1])+'</span>'+(z==='temp'?tPill(i,k,l):pill(l,nameL(z,l)))+'</button>').join('')+'</div>'});
+    if(S.l==='air'&&airOK(k)){h+=airTop(k);hs.length=0}hs.forEach(z=>{const L=topList(z,k,6);if(S.l==='all'&&(z==='snow'||z==='slide')&&!L.length)return;h+='<div class="srtop"><h5>'+HZ[z][0]+(L.length?'':' · nigde povišeno')+'</h5>'+L.map(([i,l,v])=>'<button data-sel="'+i+'"><span>'+esc(OPST[i][1])+'</span>'+(z==='temp'?tPill(i,k,l):pill(l,nameL(z,l)))+'</button>').join('')+'</div>'});
     if(S.l==='temp'){const T=OPST.map((o,i)=>[i,S.res.d[i][k]]).filter(x=>x[1]);const lst=(arr,f)=>arr.map(([i,v])=>'<button data-sel="'+i+'"><span>'+esc(OPST[i][1])+'</span><span class="mono">'+f(v)+'</span></button>').join('');
       h+='<p class="note" style="margin:0 0 10px">Boja je temperatura ('+(S.tm==='min'?'najniža noću':'najviša danju')+'). Bele kose linije preko boje znače mraz: noću 0 °C ili niže, pa su mogući inje i poledica.</p><div class="srtop"><h5>Najhladnije noću</h5>'+lst(T.slice().sort((a,b)=>(a[1][11]??99)-(b[1][11]??99)).slice(0,5),v=>Math.round(v[11])+' °C')+'</div><div class="srtop"><h5>Najtoplije danju</h5>'+lst(T.slice().sort((a,b)=>b[1][8]-a[1][8]).slice(0,5),v=>Math.round(v[8])+' °C')+'</div>'}
     if(S.l==='rain')h+='<button class="btn w simgo" data-gol="flood">Simuliraj poplavu ›</button>';
@@ -885,8 +898,9 @@ function panel(){const el=$('srPanel');if(S.l==='sim'){el.innerHTML='<button cla
   let h='<button class="btn x" data-x>× ZATVORI</button><h3>'+esc(o[1])+'</h3><p class="sub">'+dLab(k)+' · prognoza za središte opštine</p><div class="rows">';
   ['fire','dry','rain','slide','snow','wind','temp','air','pu'].forEach(z=>{const l=lv(i,k,z);if((z==='air'||z==='temp'||z==='pu'||z==='dry'||z==='snow'||z==='slide')&&!l)return;h+=row(HZ[z][0].toUpperCase(),z==='temp'?tPill(i,k,l):pill(l,nameL(z,l)),valTxt(v,z))});
   const n=shN(i);if(n)h+=row('ZEMLJOTRES',pill(n>=8?4:n>=7.5?3:n>=6.5?2:1,romS(n)+' st.'),'Zvanično očekivanje jednom u 475 godina (RSZ 2018). Zemljotresi se ne prognoziraju.');
-  h+='</div><h5>7 dana</h5><table class="srweek"><thead><tr><th>Dan</th><th>Požar</th><th>Kiša</th><th>Vetar</th><th>Temp.</th><th>Sneg</th><th>Vazduh</th></tr></thead><tbody>'+S.res.dates.map((_,kk)=>'<tr class="'+(kk===k?'on':'')+'"><td>'+dLab(kk)+'</td>'+['fire','rain','wind','temp','snow','air'].map(z=>{const l=lv(i,kk,z);return '<td>'+(z==='temp'?tDot(i,kk,l):l?'<span class="dot" style="--c:'+COLH[l]+'" title="'+nameL(z,l)+'"></span>':'–')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+  h+='</div>';
   const act=['fire','rain','slide','snow','wind','temp','air','pu'].filter(z=>lv(i,k,z)>=3);if(act.length)h+='<h5>Šta da radiš</h5><div class="rows">'+act.map(z=>row(HZ[z][0].toUpperCase(),'',z==='temp'?(v[8]>=32?ADV.heat:ADV.cold):ADV[z])).join('')+'</div>';
+  h+='<h5>Narednih 7 dana</h5>'+opCharts(i)+'<h5>Nivoi opasnosti po danima</h5><table class="srweek"><thead><tr><th>Dan</th><th>Požar</th><th>Kiša</th><th>Vetar</th><th>Temp.</th><th>Sneg</th><th>Vazduh</th></tr></thead><tbody>'+S.res.dates.map((_,kk)=>'<tr class="'+(kk===k?'on':'')+'"><td>'+dLab(kk)+'</td>'+['fire','rain','wind','temp','snow','air'].map(z=>{const l=lv(i,kk,z);return '<td>'+(z==='temp'?tDot(i,kk,l):l?'<span class="dot" style="--c:'+COLH[l]+'" title="'+nameL(z,l)+'"></span>':'–')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
   if(['bajina-basta'].includes(o[0]))h+='<a class="btn w" href="/" style="margin-top:14px">DETALJNO: TARA I BAJINA BAŠTA ›</a>';
   el.innerHTML=h}
 function heroText(){if(S.l==='flood'||S.l==='sim'){$('srH1').firstChild.nodeValue='Srbija, vežba. ';$('srTail').textContent=S.l==='flood'?'Simulacija poplave.':'Simulacija zemljotresa.';$('srLede').textContent=S.l==='flood'?'Zamišljena kiša koju sam zadaješ, nije prognoza. Pokazuje koje bi opštine bile najugroženije od izlivanja reka i bujica.':'Zamišljen zemljotres koji sam zadaješ, nije prognoza. Pokazuje koliko bi se osetio u svakoj opštini.';return}if(!S.res)return;const k=S.k,cnt=z=>OPST.filter((_,i)=>lv(i,k,z)>=3).length;
@@ -986,7 +1000,7 @@ function rekePanel(){const R=S.reke||RSNAP;let h;
   h+='<div class="srtop"><h5>'+(hi?'U odbrani od poplava':'Najbliže granici odbrane')+'</h5>'+T.filter(x=>x[1]>0).slice(0,8).map(([i,l])=>{const v=rVal(i),s=RST[i];return '<button data-st="'+i+'"><span>'+esc(cap(s[1]))+' · '+esc(cap(s[2]))+'<small>'+v[1]+' / '+s[5]+' cm</small></span>'+pill(l,RLV[l])+'</button>'}).join('')+'</div>';
   if(!R)h='<h3>Reke</h3><p class="sub">Vodostaji se učitavaju na objavljenom sajtu.</p>';
   return h}
-function rekeTable(){const el=$('srReke');if(!el)return;const R=S.reke||RSNAP;if(!R){el.innerHTML='';return}
+function rekeTable(){rivChart();const el=$('srReke');if(!el)return;const R=S.reke||RSNAP;if(!R){el.innerHTML='';return}
   const L=RST.map((s,i)=>[i,rLv(i)]).filter(x=>x[1]!=null).sort((a,b)=>(b[1]-a[1])||(RST[a[0]][1]<RST[b[0]][1]?-1:1));const show=S.rmore?L:L.slice(0,12);
   el.innerHTML='<thead><tr><th>Reka</th><th>Stanica</th><th class="n">Vodostaj</th><th class="n hide-m">Promena</th><th class="n hide-m">Redovna / vanredna</th><th class="n hide-m">Prognoza 7 dana</th><th>Stanje</th></tr></thead><tbody>'+
     show.map(([i,l])=>{const s=RST[i],v=rVal(i);return '<tr data-st="'+i+'"><td>'+esc(cap(s[1]))+'</td><td>'+esc(cap(s[2]))+'</td><td class="n">'+(v[1]!=null?v[1]+' cm':'—')+'</td><td class="n hide-m">'+(v[2]!=null?(v[2]>0?'+':'')+v[2]:'')+'</td><td class="n hide-m">'+(s[5]!=null?s[5]+' / '+s[6]:'—')+'</td><td class="n hide-m">'+(rFc(i)?rFc(i)[2]+'–'+rFc(i)[3]:'')+'</td><td>'+pill(l,RLV[l])+'</td></tr>'}).join('')+'</tbody>';
@@ -1095,6 +1109,124 @@ function floodPanel(){if(!FLR)floodCalc();
   h+='<p class="note">Gruba procena za vežbu, nije zvanična karta plavnih zona. Računa koliko opština ima ravnice uz velike reke (rečne poplave) i strmih padina (bujice) i koliko kiše padne na nju i uzvodno. Ne zna za nasipe, brane ni kanale.</p>';
   return h}
 
+// ---------- grafikoni (isti stil kao Tara: tamno, mono oznake, boje nivoa) ----------
+// Boje serija proverene validatorom (tamna podloga): danju #c98a2e, noću/voda #3f97d6
+const CF='Geist Mono, ui-monospace, monospace',C_DAY='#c98a2e',C_NIGHT='#3f97d6',C_INK='rgba(255,255,255,.5)',C_GRID='rgba(255,255,255,.12)';
+const cT=(x,y,t,o)=>{o=o||{};return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" fill="'+(o.c||C_INK)+'" font-size="'+(o.s||10)+'" font-family="'+CF+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.r?' transform="rotate('+o.r+' '+(+x).toFixed(1)+' '+(+y).toFixed(1)+')"':'')+'>'+esc(t)+'</text>'};
+const cL=(x1,y1,x2,y2,c,d,w)=>'<line x1="'+(+x1).toFixed(1)+'" y1="'+(+y1).toFixed(1)+'" x2="'+(+x2).toFixed(1)+'" y2="'+(+y2).toFixed(1)+'" stroke="'+c+'"'+(d?' stroke-dasharray="'+d+'"':'')+(w?' stroke-width="'+w+'"':'')+'/>';
+// stubić sa zaobljenim krajem samo na strani podatka (4px), ravan uz osnovu
+function cBar(x,w,y0,y1,c){const up=y1<y0,h=Math.abs(y1-y0);if(h<.5)return '';const r=Math.min(4,w/2,h),t=up?y1:y0,b=up?y0:y1;
+  return up?'<path d="M'+x+' '+b+'V'+(t+r)+'Q'+x+' '+t+' '+(x+r)+' '+t+'H'+(x+w-r)+'Q'+(x+w)+' '+t+' '+(x+w)+' '+(t+r)+'V'+b+'Z" fill="'+c+'"/>'
+          :'<path d="M'+x+' '+t+'V'+(b-r)+'Q'+x+' '+b+' '+(x+r)+' '+b+'H'+(x+w-r)+'Q'+(x+w)+' '+b+' '+(x+w)+' '+(b-r)+'V'+t+'Z" fill="'+c+'"/>'}
+const cPath=(pts)=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+// svg sa kolonama za oblačić: tips = tekst po koloni, kolone ravnomerno od l do r
+function cSvg(W,H,body,tips,l,r,lab,vert){return '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" tabindex="0" aria-label="'+esc(lab)+'. Strelicama biraš vrednost." data-l="'+l+'" data-r="'+r+'"'+(vert?' data-v="1"':'')+' data-tips="'+esc(JSON.stringify(tips))+'"><rect class="chhl" x="0" y="0" width="0" height="0" fill="rgba(255,255,255,.07)"/>'+body+'</svg>'}
+function cFig(title,legend,svg,note){return '<figure class="chf"><figcaption><span>'+esc(title)+'</span>'+(legend||'')+'</figcaption>'+svg+(note?'<p class="chn">'+note+'</p>':'')+'</figure>'}
+const cKey=(c,t,dash)=>'<span class="chki"><i class="chk'+(dash?' d':'')+'" style="--c:'+c+'"></i>'+esc(t)+'</span>';
+
+// ---- 7 dana za opštinu: temperatura, padavine, vetar (zasebni grafikoni, jedna osa x) ----
+function opCharts(i){const D=S.res.d[i],n=D.length,W=320,l=30,r=W-34,xs=k=>l+(k+.5)*(r-l)/n,cw=(r-l)/n,K=S.k;
+  const days=S.res.dates.map((_,k)=>dLab(k).split(' ')[0]);
+  const xAx=(H)=>days.map((d,k)=>cT(xs(k),H-4,d,{a:'middle',c:k===K?'#fff':C_INK})).join('');
+  const sel=(H,b)=>'<rect x="'+(l+K*cw).toFixed(1)+'" y="4" width="'+cw.toFixed(1)+'" height="'+(H-b-4)+'" fill="rgba(255,255,255,.05)"/>';
+  let out='';
+  // temperatura
+  {const H=128,b=18,t=10,tx=D.map(v=>v[8]),tn=D.map(v=>v[11]??v[8]);let lo=Math.min(...tn),hi=Math.max(...tx);lo=Math.floor(lo-2);hi=Math.ceil(hi+2);if(hi-lo<8){hi+=4;lo-=4}
+    const Y=v=>t+(hi-v)/(hi-lo)*(H-b-t);let g=sel(H,b);
+    const step=hi-lo>24?10:5;for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){g+=cL(l,Y(v),r,Y(v),v===0?'rgba(255,255,255,.35)':C_GRID,v===0?'3 3':'');g+=cT(l-6,Y(v)+3,v+'°',{a:'end',c:v===0?'rgba(255,255,255,.7)':C_INK})}
+    const pt=a=>a.map((v,k)=>[xs(k),Y(v)]);
+    [[tx,C_DAY,'danju'],[tn,C_NIGHT,'noću']].forEach(([a,c,nm])=>{g+='<path d="'+cPath(pt(a))+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/>';
+      a.forEach((v,k)=>{g+='<circle cx="'+xs(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="4" fill="'+c+'" stroke="#0a0a0a" stroke-width="2"/>'});
+      g+=cT(r+8,Y(a[n-1])+3,Math.round(a[n-1])+'°',{c:'rgba(255,255,255,.75)'})});
+    g+=xAx(H);
+    out+=cFig('Temperatura',cKey(C_DAY,'danju')+cKey(C_NIGHT,'noću'),cSvg(W,H,g,D.map((v,k)=>dLab(k)+': danju '+Math.round(v[8])+' °C, noću '+Math.round(v[11]??v[8])+' °C'),l,r,'Temperatura danju i noću, 7 dana'))}
+  // kiša
+  {const H=92,b=18,t=14,p=D.map(v=>v[5]||0),hi=Math.max(10,...p)*1.12,Y=v=>H-b-(v/hi)*(H-b-t);let g=sel(H,b)+cL(l,H-b,r,H-b,'rgba(255,255,255,.25)');
+    [10,20,40,60].filter(v=>v<hi).slice(-2).forEach(v=>{g+=cL(l,Y(v),r,Y(v),C_GRID);g+=cT(l-6,Y(v)+3,v,{a:'end'})});
+    const bw=Math.max(6,cw-10),mk=p.indexOf(Math.max(...p));
+    p.forEach((v,k)=>{g+=cBar(xs(k)-bw/2,bw,H-b,Y(v),C_NIGHT)});
+    if(p[mk]>=1)g+=cT(xs(mk),Y(p[mk])-4,Math.round(p[mk])+' mm',{a:'middle',c:'rgba(255,255,255,.8)'});
+    g+=xAx(H);
+    out+=cFig('Kiša po danu, mm','',cSvg(W,H,g,D.map((v,k)=>dLab(k)+': '+(Math.round((v[5]||0)*10)/10).toString().replace('.',',')+' mm, za 3 dana '+Math.round(v[6]||0)+' mm'),l,r,'Kiša po danu, 7 dana'))}
+  // sneg, samo ako ga ima
+  {const sn=D.map(v=>v[22]||0);if(Math.max(...sn)>=1){const H=80,b=18,t=14,hi=Math.max(5,...sn)*1.15,Y=v=>H-b-(v/hi)*(H-b-t);let g=sel(H,b)+cL(l,H-b,r,H-b,'rgba(255,255,255,.25)');
+    const bw=Math.max(6,cw-10),mk=sn.indexOf(Math.max(...sn));sn.forEach((v,k)=>{g+=cBar(xs(k)-bw/2,bw,H-b,Y(v),'#d7e6f2')});
+    g+=cT(xs(mk),Y(sn[mk])-4,Math.round(sn[mk])+' cm',{a:'middle',c:'rgba(255,255,255,.8)'})+xAx(H);
+    out+=cFig('Novi sneg po danu, cm','',cSvg(W,H,g,D.map((v,k)=>dLab(k)+': '+Math.round(v[22]||0)+' cm snega'+(v[25]!=null?', na tlu '+v[25]+' cm':'')),l,r,'Novi sneg po danu'))}}
+  // vetar
+  {const H=86,b=18,t=12,gs=D.map(v=>v[7]||0),hi=Math.max(80,...gs)*1.08,Y=v=>H-b-(v/hi)*(H-b-t);let g=sel(H,b)+cL(l,H-b,r,H-b,'rgba(255,255,255,.25)');
+    g+=cL(l,Y(60),r,Y(60),COLH[3],'3 4')+cT(l-6,Y(60)+3,'60',{a:'end',c:COLH[3]});
+    g+='<path d="'+cPath(gs.map((v,k)=>[xs(k),Y(v)]))+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round"/>';
+    gs.forEach((v,k)=>{g+='<circle cx="'+xs(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="4" fill="'+(v>=60?COLH[3]:'#fff')+'" stroke="#0a0a0a" stroke-width="2"/>'});
+    g+=cT(r,Y(60)-5,'olujni udari',{a:'end',c:COLH[3]})+xAx(H);
+    out+=cFig('Udari vetra, km/h','',cSvg(W,H,g,D.map((v,k)=>dLab(k)+': udari do '+Math.round(v[7]||0)+' km/h'+((v[7]||0)>=60?', olujni':'')),l,r,'Udari vetra, 7 dana'))}
+  // vazduh u sloju Vazduh
+  if(S.l==='air'&&D.some(v=>v[10]!=null)){const H=86,b=18,t=12,pm=D.map(v=>v[10]),ok=pm.filter(v=>v!=null),hi=Math.max(30,...ok)*1.12,Y=v=>H-b-(v/hi)*(H-b-t);let g=sel(H,b)+cL(l,H-b,r,H-b,'rgba(255,255,255,.25)');
+    g+=cL(l,Y(15),r,Y(15),'rgba(255,255,255,.5)','3 4')+cT(r,Y(15)-5,'SZO 15',{a:'end',c:'rgba(255,255,255,.7)'});
+    const bw=Math.max(6,cw-10);pm.forEach((v,k)=>{if(v!=null)g+=cBar(xs(k)-bw/2,bw,H-b,Y(v),COLH[lv(i,k,'air')||1])});g+=xAx(H);
+    out+=cFig('Sitne čestice PM2.5, µg/m³','',cSvg(W,H,g,pm.map((v,k)=>dLab(k)+': '+(v==null?'nema podatka':Math.round(v)+' µg/m³, '+nameL('air',lv(i,k,'air')).toLowerCase())),l,r,'Sitne čestice po danu'),'Isprekidana linija je dnevna preporuka Svetske zdravstvene organizacije.')}
+  // kiša unazad 8 nedelja
+  const R=S.res.r60&&S.res.r60[i];if(R&&!S.res.hist){const H=86,b=18,t=14,hi=Math.max(20,...R)*1.15,Y=v=>H-b-(v/hi)*(H-b-t),n8=R.length,x8=k=>l+(k+.5)*(r-l)/n8,w8=Math.max(6,(r-l)/n8-10);
+    let g=cL(l,H-b,r,H-b,'rgba(255,255,255,.25)'),mk=R.indexOf(Math.max(...R));R.forEach((v,k)=>{g+=cBar(x8(k)-w8/2,w8,H-b,Y(v),C_NIGHT)});
+    if(R[mk]>0)g+=cT(x8(mk),Y(R[mk])-4,R[mk]+' mm',{a:'middle',c:'rgba(255,255,255,.8)'});
+    g+=cT(x8(0)-w8/2,H-4,'pre 8 nedelja',{a:'start'})+cT(x8(n8-1)+w8/2,H-4,'prošle nedelje',{a:'end'});
+    const tot=R.reduce((a,b)=>a+b,0),last2=R[n8-1]+R[n8-2];
+    out+=cFig('Kiša unazad 8 nedelja, mm','',cSvg(W,H,g,R.map((v,k)=>(n8-k===1?'Prošla nedelja':'Pre '+(n8-k)+' nedelja')+': '+v+' mm'),l,r,'Kiša po nedeljama, poslednjih 8 nedelja'),'Ukupno '+tot+' mm za 8 nedelja. '+(last2>=60?'Tlo je natopljeno, pa i umerena kiša lakše pokreće bujice i klizišta.':last2<10?'Posle suvih nedelja tlo upija vodu, ali trava i stelja brže gore.':'Tlo je umereno vlažno.'))}
+  return '<div class="chs">'+out+'</div>'}
+
+// ---- najzagađenija mesta (sloj Vazduh, bez izabrane opštine) ----
+function airTop(k){const L=OPST.map((o,i)=>[i,S.res.d[i][k]&&S.res.d[i][k][10]]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,10);if(!L.length)return '';
+  const W=320,rh=44,H=L.length*rh+22,l=112,r=W-58,hi=Math.max(30,L[0][1])*1.05,X=v=>l+(v/hi)*(r-l);let g='';
+  g+=cL(X(15),2,X(15),H-18,'rgba(255,255,255,.5)','3 4')+cT(X(15),H-4,'SZO 15',{a:'middle',c:'rgba(255,255,255,.7)'});
+  L.forEach(([i,v],j)=>{const y=j*rh+4,c=COLH[lv(i,k,'air')||1];g+='<g class="chrow" data-sel="'+i+'"><rect x="0" y="'+y+'" width="'+W+'" height="'+rh+'" fill="transparent"/>'+cT(l-10,y+rh/2+4,OPST[i][1].length>14?OPST[i][1].slice(0,13)+'…':OPST[i][1],{a:'end',s:12,c:'rgba(255,255,255,.88)'})+
+    '<path d="M'+l+' '+(y+12)+'H'+(X(v)-4)+'Q'+X(v)+' '+(y+12)+' '+X(v)+' '+(y+16)+'V'+(y+rh-16)+'Q'+X(v)+' '+(y+rh-12)+' '+(X(v)-4)+' '+(y+rh-12)+'H'+l+'Z" fill="'+c+'"/>'+cT(X(v)+6,y+rh/2+4,Math.round(v),{s:11,c:'rgba(255,255,255,.8)'})+'</g>'});
+  const tips=L.map(([i,v])=>OPST[i][1]+': '+Math.round(v)+' µg/m³, '+nameL('air',lv(i,k,'air')).toLowerCase());
+  return cFig('Najzagađenije opštine · '+dLab(k),'',cSvg(W,H,g,tips,4,4+L.length*rh,'Deset opština sa najviše sitnih čestica PM2.5. Enter otvara izabranu opštinu',1),'Sitne čestice PM2.5 u µg/m³, najviša vrednost u danu. Klikni opštinu za prognozu od 7 dana.')}
+
+// ---- reka od izvora ka ušću (sekcija Reke) ----
+let RIVS=null;
+const RIVP=['DUNAV','SAVA','DRINA','VELIKA MORAVA','ZAPADNA MORAVA','JUŽNA MORAVA','IBAR','LIM','TISA','KOLUBARA','TAMIŠ','NIŠAVA','TIMOK','BELI TIMOK','MLAVA','PEK'];
+function rivList(){const m={};RST.forEach((s,i)=>{if(rVal(i)&&rVal(i)[1]!=null)(m[s[1]]=m[s[1]]||[]).push(i)});return RIVP.filter(r=>m[r]&&m[r].length>=2&&m[r].some(i=>RST[i][5]!=null)).map(r=>[r,m[r]])}
+function rivChart(){const el=$('srRiv');if(!el)return;const R=S.reke||RSNAP;if(!R){el.innerHTML='';return}const LS=rivList();if(!LS.length){el.innerHTML='';return}
+  if(!RIVS||!LS.some(x=>x[0]===RIVS)){const top=rTop(1)[0];const tr=top&&RST[top[0]][1];RIVS=LS.some(x=>x[0]===tr)?tr:LS[0][0]}
+  const ids=LS.find(x=>x[0]===RIVS)[1],FC=R.fc||{};
+  const W=Math.max(300,Math.min(1100,el.clientWidth||700)),nar=W<560,l=nar?40:56,r=W-(nar?10:24),t=16,b=nar?78:64,H=(nar?250:300);
+  const vals=ids.map(i=>{const s=RST[i],v=rVal(i),f=FC[s[0]];const fv=f&&f[1]&&f[1].length?f[1][f[1].length-1]:null;const ok=s[5]!=null&&s[6]!=null;return {i,s,ok,h:v[1],c:v[2],d:ok?v[1]-s[5]:null,vr:ok?s[6]-s[5]:null,fv,fd:fv==null||!ok?null:fv-s[5],fdt:f&&f[0]?f[0][f[0].length-1]:null}});
+  const VK=vals.filter(v=>v.ok);let lo=Math.min(-100,...VK.map(v=>Math.min(v.d,v.fd??0)))*1.1,hi=Math.max(...VK.map(v=>Math.max(v.vr,v.d,v.fd??-1e9)))+40;
+  const Y=v=>t+(hi-v)/(hi-lo)*(H-b-t),n=vals.length,cw=(r-l)/n,xs=j=>l+(j+.5)*cw,bw=Math.max(8,Math.min(34,cw-(nar?6:14)));
+  let g='';const st=Math.abs(lo)>400?200:100;for(let v=-Math.floor(-lo/st)*st;v<=hi;v+=st)if(v!==0){g+=cL(l,Y(v),r,Y(v),C_GRID);g+=cT(l-6,Y(v)+3,(v>0?'+':'')+v,{a:'end'})}
+  vals.forEach((v,j)=>{if(!v.ok)return;const x=xs(j);g+=cL(x-cw/2+3,Y(v.vr),x+cw/2-3,Y(v.vr),COLH[4],'3 3',1.5)});
+  vals.forEach((v,j)=>{const x=xs(j),lvv=rLv(v.i);g+='<g class="chrow" data-st="'+v.i+'"><rect x="'+(x-cw/2).toFixed(1)+'" y="0" width="'+cw.toFixed(1)+'" height="'+(H-b+4)+'" fill="transparent"/>'+(v.ok?cBar(x-bw/2,bw,Y(0),Y(v.d),COLH[lvv||1]):cT(x,Y(0)+16,'—',{a:'middle',s:12}));
+    if(v.fd!=null)g+='<circle cx="'+x.toFixed(1)+'" cy="'+Y(v.fd).toFixed(1)+'" r="4" fill="#0a0a0a" stroke="#fff" stroke-width="2"/>';
+    g+='</g>';
+    g+=cT(x+3,H-b+14,cap(v.s[2]).replace('Smederevska Palanka','Sm. Palanka'),{a:'end',r:-40,s:nar?9:10,c:v.ok?'rgba(255,255,255,.8)':'rgba(255,255,255,.4)'})});
+  g+=cL(l,Y(0),r,Y(0),COLH[3],'4 4',1.5);
+  const chips='<div class="chips rivc">'+LS.map(([rv])=>'<button data-riv="'+esc(rv)+'" aria-pressed="'+(rv===RIVS)+'">'+esc(cap(rv))+'</button>').join('')+'</div>';
+  const near=VK.slice().sort((a,b)=>b.d-a.d)[0];
+  el.innerHTML=chips+cFig(cap(RIVS)+' od izvora ka ušću',cKey(COLH[3],'redovna odbrana',1)+cKey(COLH[4],'vanredna odbrana',1)+(vals.some(v=>v.fd!=null)?'<span class="chki"><i class="chk o"></i>prognoza RHMZ</span>':''),
+    cSvg(W,H,g,vals.map(v=>cap(v.s[2])+': '+v.h+' cm, '+chgT(v.c)+'. '+(!v.ok?'RHMZ za ovu stanicu nema granicu odbrane':v.d>=0?'Iznad redovne odbrane '+v.d+' cm':'Do redovne odbrane fali '+(-v.d)+' cm')+(v.fd!=null?'. Prognoza RHMZ za '+v.fdt.split('-').reverse().map(Number).join('.')+'.: '+v.fv+' cm':'')),l,r,cap(RIVS)+': vodostaj u odnosu na granicu redovne odbrane, po stanicama nizvodno'),
+    'Stubić pokazuje koliko je voda ispod ili iznad granice redovne odbrane na toj stanici. Crvene crtice su vanredna odbrana.'+(vals.some(v=>!v.ok)?' Sivo ime: RHMZ za tu stanicu nema granicu odbrane.':'')+' Najbliže granici: '+esc(cap(near.s[2]))+' ('+(near.d>=0?'+':'')+near.d+' cm).')}
+
+// ---- oblačić za sve grafikone: miš, dodir i tastatura ----
+(()=>{let tip=null;const hide=()=>{if(tip)tip.hidden=true;document.querySelectorAll('.chhl').forEach(x=>{x.setAttribute('width',0);x.setAttribute('height',0)})};
+  const show=(sv,k)=>{const T=JSON.parse(sv.dataset.tips||'[]'),n=T.length;if(!n||k<0||k>=n){hide();return}sv._k=k;
+    const vb=sv.viewBox.baseVal,bb=sv.getBoundingClientRect(),l=+sv.dataset.l,r=+sv.dataset.r,cw=(r-l)/n,v=sv.dataset.v,hl=sv.querySelector('.chhl');
+    if(v){hl.setAttribute('x',0);hl.setAttribute('width',vb.width);hl.setAttribute('y',l+k*cw);hl.setAttribute('height',cw)}else{hl.setAttribute('y',0);hl.setAttribute('height',vb.height);hl.setAttribute('x',l+k*cw);hl.setAttribute('width',cw)}
+    if(!tip){tip=document.createElement('div');tip.className='chtip';tip.setAttribute('role','status');tip.setAttribute('aria-live','polite');document.body.appendChild(tip)}tip.textContent=T[k];tip.hidden=false;
+    const s=bb.width/vb.width;let px,py;if(v){px=bb.left+bb.width*.55;py=bb.top+(l+k*cw)*s}else{px=bb.left+(l+(k+.5)*cw)*s;py=bb.top}
+    tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,px-tip.offsetWidth/2))+'px';tip.style.top=(py+scrollY-tip.offsetHeight-6)+'px'};
+  const at=(sv,e)=>{const T=JSON.parse(sv.dataset.tips||'[]'),vb=sv.viewBox.baseVal,bb=sv.getBoundingClientRect(),l=+sv.dataset.l,r=+sv.dataset.r,cw=(r-l)/T.length;
+    const p=sv.dataset.v?(e.clientY-bb.top)/bb.height*vb.height:(e.clientX-bb.left)/bb.width*vb.width;return Math.floor((p-l)/cw)};
+  const mv=e=>{const sv=e.target.closest&&e.target.closest('svg.ch');if(!sv){if(!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('svg.ch')))hide();return}show(sv,at(sv,e))};
+  document.addEventListener('pointermove',mv,{passive:true});document.addEventListener('pointerdown',mv,{passive:true});addEventListener('scroll',()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('svg.ch')))hide()},{passive:true});
+  document.addEventListener('focusin',e=>{const sv=e.target.closest&&e.target.closest('svg.ch');if(sv)show(sv,sv._k||0)});
+  document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('svg.ch'))hide()});
+  document.addEventListener('keydown',e=>{const sv=e.target.closest&&e.target.closest('svg.ch');if(!sv)return;const n=JSON.parse(sv.dataset.tips||'[]').length,k=sv._k||0;
+    const nx={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(nx){e.preventDefault();show(sv,(k+nx+n)%n);return}
+    if(e.key==='Home'){e.preventDefault();show(sv,0);return}if(e.key==='End'){e.preventDefault();show(sv,n-1);return}
+    if(e.key==='Enter'||e.key===' '){const rows=sv.querySelectorAll('.chrow');if(rows[k]){e.preventDefault();hide();rows[k].dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
+    if(e.key==='Escape')hide()})})();
+
 // ---------- događaji ----------
 document.addEventListener('click',e=>{const t=e.target;
   const lb=t.closest('.layers2 button');if(lb){S.l=lb.dataset.l;if(S.l==='eq')S.k=0;if(S.l==='air'&&!airOK(S.k))S.k=0;ui();hash();return}
@@ -1109,7 +1241,8 @@ document.addEventListener('click',e=>{const t=e.target;
   const fp=t.closest('[data-flpre]');if(fp){Object.assign(FL,FLP[fp.dataset.flpre],{pre:fp.dataset.flpre});floodCalc();ui();return}
   const fw=t.closest('[data-flwet]');if(fw){FL.wet=+fw.dataset.flwet;FL.pre='';floodCalc();ui();return}
   const sp=t.closest('[data-simpre]');if(sp){Object.assign(SIM,SIMP[sp.dataset.simpre],{pre:sp.dataset.simpre});simCalc();ui();return}
-  const stb=t.closest('[data-st]');if(stb){S.l='reke';S.st=+stb.dataset.st;ui();hash();if(stb.closest('#srReke'))$('mapa').scrollIntoView({behavior:'smooth'});return}
+  const rvb=t.closest('[data-riv]');if(rvb){RIVS=rvb.dataset.riv;rivChart();return}
+  const stb=t.closest('[data-st]');if(stb){S.l='reke';S.st=+stb.dataset.st;ui();hash();if(stb.closest('#srReke')||stb.closest('#srRiv'))$('mapa').scrollIntoView({behavior:'smooth'});return}
   if(t.closest('[data-stx]')){S.st=null;ui();return}
   if(t.closest('#srRMore')){S.rmore=true;rekeTable();return}
   const sb=t.closest('[data-sel]');if(sb){if(sb.tagName==='A')e.preventDefault();select(+sb.dataset.sel,false);if(sb.closest('#srTab')||sb.tagName==='A')$('mapa').scrollIntoView({behavior:'smooth'});return}
@@ -1125,6 +1258,7 @@ addEventListener('scroll',()=>$('nav').classList.toggle('solid',scrollY>20),{pas
 // ---------- početak ----------
 (async function init(){
   $('srList').innerHTML=OPST.map(o=>'<option value="'+esc(o[1])+'">').join('');
+  {let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(rivChart,200)})}
   readHash();buildPaths();fit();ui();loadRelief().catch(()=>{});
   await load();if(!/[#&]d=/.test(location.hash)&&S.res){const t=S.res.dates.indexOf(belDay());if(t>0)S.k=t}
   if(!S.eq)S.eq=await loadEqDirect().catch(()=>null);

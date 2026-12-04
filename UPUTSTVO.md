@@ -100,7 +100,7 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Granice opština: geoBoundaries za Srbiju (145) i za Kosovo i Metohiju (38), imena opština na srpskom.
 
 ### Novo na /srbija (decembar 2026)
-- Slojevi: Temperatura (vrućina leti, mraz zimi), Reke (148 stanica RHMZ sa granicama odbrane), Potresi sa simulacijom „Šta ako se zatrese?“ (klik na mapu, jačina, dubina, primeri Kraljevo 2010, Mionica 1998, Kopaonik 1980, Čačak 1922).
+- Slojevi: Temperatura (skala od −20 do +40 °C, danju ili noću, šrafura za mraz; nivo opasnosti za vrućinu i mraz ostaje u panelu i tabeli), Reke (148 stanica RHMZ sa granicama odbrane), Potresi sa simulacijom „Šta ako se zatrese?“ (klik na mapu, jačina, dubina, primeri Kraljevo 2010, Mionica 1998, Kopaonik 1980, Čačak 1922).
 - Dugme „Pusti 7 dana“ prolazi kroz prognozu.
 - Sloj Vazduh prikazuje i senzore građana uživo (Sensor.Community), osvežava se na 5 minuta.
 - Vodostaji: lib/srbija-reke.mjs čita stranicu stanje_voda.php RHMZ-a (jednom dnevno u 10 h) pri osvežavanju na 3 sata. Lokacije stanica su mesto po kome se stanica zove; 8 stanica bez pouzdane lokacije je samo u tabeli.

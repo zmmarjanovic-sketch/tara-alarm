@@ -208,6 +208,22 @@ td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .srb{margin-left:12px;flex:none;border:1px solid #fff;border-radius:10px;padding:9px 13px;color:#000;background:#fff;font:600 11px/1 var(--mono);letter-spacing:.08em;text-decoration:none;white-space:nowrap}.srb:hover{background:#ddd}
 @media (max-width:1000px){#nav .srb{margin-left:auto}}
+.ftab td{vertical-align:middle}.ftab td b{display:block;font-weight:500}.ftab td .meta{display:block;color:var(--mut);font-size:13px;margin:2px 0 0}
+.fstrip{display:grid;grid-template-columns:repeat(7,18px);gap:4px}.fstrip i{height:18px;border-radius:4px;background:var(--c);opacity:.9}.fstrip i[data-today]{outline:1px solid #fff;outline-offset:1px}
+#fireLeg .pill,#fireLeg span{white-space:nowrap}
+@media (max-width:760px){.ftab .hm{display:none}.fstrip{grid-template-columns:repeat(7,12px);gap:3px}.fstrip i{height:14px}.ftab td,.ftab th{padding:9px 4px}}
+.btn,.seg button,.chips button,.srb{font-family:var(--sans)!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important}
+.seg button{font-size:12.5px!important}
+.playbtn{font-family:var(--sans)!important;letter-spacing:0!important;font-size:13px!important}
+#fireLeg{max-width:none;font-family:var(--sans);font-size:13.5px;line-height:1.9}
+@media (max-width:760px){.hero .layers>.seg:first-child{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+details.mfold{margin:56px 0 0}details.mfold>summary,details.afold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.mfold>summary::-webkit-details-marker,details.afold>summary::-webkit-details-marker{display:none}
+details.mfold>summary::after,details.afold>summary::after{content:"+";font:400 20px/1 var(--sans);color:var(--mut)}
+details[open].mfold>summary::after,details[open].afold>summary::after{content:"−"}
+details.mfold>summary{margin-bottom:6px}details.afold>summary h4{margin:0}details[open].afold>summary{margin-bottom:10px}
+@media (min-width:761px){details.mfold>summary::after,details.afold>summary::after{display:none}details.mfold>summary,details.afold>summary{pointer-events:none}}
+@media (max-width:760px){details.mfold{border-top:1px solid var(--line);padding-top:14px;margin-top:32px}details.mfold>summary{min-height:44px}details.afold>summary{min-height:40px}}
 footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 50px;color:var(--dim);font:400 12px/1.8 var(--mono)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .drawer{display:none}
@@ -342,9 +358,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     TARA ALARM
   </a>
   <div class="seg navlinks" role="navigation" aria-label="Sekcije">
-    <a href="#pozar">Požar</a><a href="#reke">Reke</a><a href="#prognoza">7 dana</a><a href="#sezona">6 meseci</a><a href="#zemljotresi">Zemljotresi</a><a href="#vazduh">Vazduh</a><a href="#istorija">Istorija</a><a href="#pomoc">Pomoć</a><a href="#provera">Provera</a><a href="#model">Kako radi</a>
+    <a href="#prognoza">7 dana</a><a href="#pozar">Požar</a><a href="#reke">Drina</a><a href="#zemljotresi">Zemljotresi</a><a href="#vazduh">Vazduh</a><a href="#pomoc">Hitni brojevi</a>
   </div>
-  <a class="srb" href="/srbija/">CELA SRBIJA ›</a>
+  <a class="srb" href="/srbija/">Cela Srbija ›</a>
 </nav>
 
 <div class="eqalert" id="eqAlert" role="alert" hidden><i></i><span id="eqAlertT"></span><span class="eqa-b"><a class="btn w" href="#zemljotresi">ŠTA DA RADIM</a><button class="btn" data-eqx aria-label="Zatvori upozorenje">×</button></span><span class="eqa-t">Ako se ponovo zatrese: spusti se, zaštiti glavu i drži se.</span></div>
@@ -413,19 +429,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="pozar">
   <div class="wrap">
-    <p class="eyebrow">Požar</p>
-    <h2>Koliko je šuma suva. <em>Po zonama, dan po dan.</em></h2>
-    <p class="intro">Kanadski indeks FWI, isti koji koristi evropski sistem EFFIS. Prati koliko je suvo sitno gorivo na površini (iglice, trava), koliko su isušeni dublji slojevi šumske stelje i koliko vetar ubrzava širenje vatre. Na mapi se nivo dodatno menja po vegetaciji i terenu.</p>
-    <div class="grid3" id="fireCards"></div>
-    <div class="legend" id="fireLegend"></div>
+    <h2>Rizik od šumskog požara</h2>
+    <p class="intro">Koliko su suvi trava, iglice i šumska stelja na devet mesta u opštini i koliko vetar može da raširi vatru. Najveći rizik je leti, od jula do septembra.</p>
+    <div class="scroll"><table class="ftab" id="fireCards"></table></div>
+    <p class="note" id="fireLeg"></p>
   </div>
 </section>
 
 <section class="band" id="reke">
   <div class="wrap">
-    <p class="eyebrow">Reke i bujice</p>
-    <h2>Drina kod Bajine Bašte. <em>Proticaj i prognoza za 30 dana.</em></h2>
-    <p class="intro">Model GloFAS (Copernicus) računa dnevni proticaj Drine na 5 km. Pragove 650 / 950 / 1.300 / 1.650 m³/s podesili smo na poznate talase: decembar 1999. i 2010, maj 2014, mart 2016, februar 2021, decembar 2022, januar 2023. i januar 2026. Brana na Perućcu ispušta talase jače od dnevnog proseka, pa uz broj iz modela prikazujemo i procenu stvarnog vrha.</p>
+    <h2>Drina i potoci</h2>
+    <p class="intro">Koliko vode protiče Drinom kod Bajine Bašte i šta se očekuje narednih 30 dana. Granice nivoa podešene su na poplave koje su se ovde zaista desile, od 1999. do januara 2026.</p>
     <div class="split">
       <div><div class="fig" id="drinaFig"><svg id="drina" role="img" aria-label="Grafik proticaja Drine"></svg></div></div>
       <div class="facts" id="drinaFacts"></div>
@@ -444,9 +458,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="prognoza">
   <div class="wrap">
-    <p class="eyebrow">Sledećih 7 dana</p>
-    <h2>Svaka zona, svaki dan. <em>Najjača opasnost u ćeliji.</em></h2>
-    <p class="intro">Boja pokazuje najviši nivo od pet opasnosti: požar, bujice, Drina, klizišta i olujni vetar. Klikni zonu na mapi da vidiš detalje.</p>
+    <h2>Svih 9 mesta za 7 dana</h2>
+    <p class="intro">Za svako mesto i svaki dan prikazana je najveća od pet opasnosti: požar, bujice, Drina, klizišta i olujni vetar. Klikni mesto na mapi za detalje.</p>
     <div class="scroll"><div class="matrix" id="matrix"></div></div>
     <div class="legend" id="lvlLegend"></div>
   </div>
@@ -454,8 +467,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="sezona">
   <div class="wrap">
-    <p class="eyebrow">Sledećih 6 meseci</p>
-    <h2 id="seH">Sezonska prognoza. <em>Kada očekivati više kiše i snega.</em></h2>
+    <h2 id="seH">Zima i proleće: kiša, sneg i Drina</h2>
     <div class="chips" id="seAreas" role="group" aria-label="Deo opštine" style="margin:0 0 6px"></div>
     <p class="note" id="seAreaNote" style="max-width:none;margin:0 0 18px"></p>
     <p class="intro" id="seLede">Učitavam sezonsku prognozu…</p>
@@ -463,12 +475,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <div class="split" style="margin-top:48px">
       <div>
         <h3 class="h3">Drina, 6 meseci unapred</h3>
-        <p class="intro" style="margin-bottom:8px">Sezonska prognoza GloFAS. Linija je srednji član ansambla, traka je polovina članova, isprekidano je najviši član.</p>
+        <p class="intro" style="margin-bottom:8px">Bela linija je najverovatniji proticaj, traka je raspon mogućih ishoda, isprekidana linija najgori slučaj.</p>
         <div class="fig" id="seFig"><svg id="seDrina" role="img" aria-label="Sezonska prognoza proticaja Drine"></svg></div>
       </div>
       <div>
         <h3 class="h3">Sledećih 6 nedelja</h3>
-        <p class="intro" style="margin-bottom:12px">Verovatnoća da nedelja bude kišovitija od proseka (ECMWF EC46), za izabrani deo opštine.</p>
+        <p class="intro" style="margin-bottom:12px">Kolike su šanse da nedelja bude kišovitija nego obično, za izabrani deo opštine.</p>
         <div id="seWeeks"></div>
       </div>
     </div>
@@ -478,9 +490,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="zemljotresi">
   <div class="wrap">
-    <p class="eyebrow">Zemljotresi</p>
-    <h2>Tlo ispod Tare. <em>Poslednji potresi i šta je bilo ranije.</em></h2>
-    <p class="intro">Zemljotresi se ne mogu prognozirati, pa ovde nema prognoze. Prikazujemo potrese iz poslednjih 30 dana (Evropsko-mediteranski seizmološki centar, EMSC, osvežava se svakog sata) i jače potrese iz prošlosti (katalog USGS). Za svaki procenjujemo koliko se osetio u opštini, u stepenima MCS skale. Zapadna Srbija, sa Loznicom, Krupnjem i Bajinom Baštom, spada u oblasti gde se mogu očekivati potresi do VIII stepeni.</p>
+    <h2>Zemljotresi</h2>
+    <p class="intro">Zemljotresi se ne mogu predvideti, pa ovde nema prognoze. Prikazujemo potrese iz poslednjih 30 dana, jače potrese iz prošlosti i koliko su se osetili u opštini. Zapadna Srbija spada u krajeve gde su mogući jači potresi.</p>
     <div class="split" style="margin-top:26px">
       <div><div class="fig eqfig"><svg id="eqMap" style="overflow:hidden" role="img" aria-label="Mapa zemljotresa oko Bajine Bašte"></svg></div>
         <p class="note" style="margin-top:10px">Prazni krugovi: jači potresi od 1922. do danas. Puni krugovi: poslednjih 30 dana, boja je procenjeni osećaj u opštini. Veći krug, veća jačina.</p></div>
@@ -496,23 +507,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
         <div class="fig eqfig" style="cursor:crosshair"><svg id="eqSimMap" style="overflow:hidden" role="img" aria-label="Mapa simulacije zemljotresa, klikni da postaviš epicentar"></svg></div></div>
       <div id="eqSimOut"></div>
     </div>
-    <h3 style="font:500 15px var(--mono);margin:56px 0 6px">Šta se zvanično očekuje</h3>
+    <details class="mfold"><summary><h3 style="font:500 15px var(--mono);margin:0">Šta se zvanično očekuje</h3></summary>
     <p class="intro" style="margin-bottom:16px">Karta seizmičkog hazarda Republičkog seizmološkog zavoda: koliko jako može da se zatrese u svakoj zoni jednom u 95, 475 i 975 godina. Na mapi gore, u sloju ZEMLJOTRESI, ista karta je podloga.</p>
-    <div id="eqSH"></div>
-    <h3 style="font:500 15px var(--mono);margin:56px 0 6px">Jači potresi u okolini</h3>
+    <div id="eqSH"></div></details>
+    <details class="mfold"><summary><h3 style="font:500 15px var(--mono);margin:0">Jači potresi u okolini</h3></summary>
     <p class="intro" style="margin-bottom:16px">Najjači u krugu od 80 km i svi zabeleženi u blizini grada. Procena osećaja je gruba: zavisi od tla, gradnje i sprata.</p>
-    <div class="scroll"><table class="stack" id="eqHist"></table></div>
+    <div class="scroll"><table class="stack" id="eqHist"></table></div></details>
   </div>
 </section>
 
 <section class="band" id="vazduh">
   <div class="wrap">
-    <p class="eyebrow">Vazduh</p>
-    <h2>Šta dišemo. <em>Senzori uživo i prognoza za 4 dana.</em></h2>
-    <p class="intro">Zimi se dolina Drine puni dimom iz peći na drva i ugalj. Kad nema vetra i padne magla, topliji vazduh iznad zarobi dim pri tlu, pa je najgore uveče i noću. Prikazujemo građanske senzore mreže Sensor.Community (osvežavaju se na 5 minuta) i prognozu evropskog servisa Copernicus (CAMS) na mreži od 11 km.</p>
+    <h2>Zagađenje vazduha</h2>
+    <p class="intro">Zimi se dolina Drine puni dimom iz peći na drva i ugalj. Kad nema vetra i padne magla, dim ostaje pri zemlji, pa je vazduh najgori uveče i noću. Prikazujemo kućne senzore građana i prognozu za 4 dana.</p>
     <div class="split" style="margin-top:26px">
       <div><div class="fig rh airfig"><svg id="airChart" role="img" aria-label="PM2.5 u Bajinoj Bašti: juče, danas i prognoza"></svg></div>
-        <p class="note" style="margin-top:10px">PM2.5 u Bajinoj Bašti po satu, µg/m³: bela linija je model, tačka je senzor sada. Pozadina pokazuje nivo: zeleno dobar, žuto umeren, narandžasto loš, crveno vrlo loš.</p></div>
+        <p class="note" style="margin-top:10px">Sitne čestice u vazduhu u Bajinoj Bašti, po satu: bela linija je prognoza, tačka je senzor sada. Pozadina pokazuje nivo: zeleno dobar, žuto umeren, narandžasto loš, crveno vrlo loš.</p></div>
       <div class="facts" id="airFacts"></div>
     </div>
     <h3 style="font:500 15px var(--mono);margin:48px 0 12px">Senzori u okolini</h3>
@@ -525,9 +535,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="istorija">
   <div class="wrap">
-    <p class="eyebrow">Istorija</p>
-    <h2>Šta se već dešavalo. <em>Od 1896. do januara 2026.</em></h2>
-    <p class="intro">Događaji iz vesti i arhiva, uz ono što pokazuju istorijski podaci: kiša iz modela ERA5 od 1950. i Drina iz modela GloFAS od 1997. Dugme PUSTI NA MAPI vraća sajt u tu nedelju i pokazuje šta bi Tara Alarm tada rekao.</p>
+    <h2>Poplave i požari od 1896. do danas</h2>
+    <p class="intro">Poplave, bujice i požari iz vesti i arhiva. Dugme „Pusti na mapi“ vraća mapu u tu nedelju i pokazuje šta bi sajt tada rekao.</p>
     <div class="facts" style="margin:26px 0 8px" id="climFacts"></div>
     <div class="timeline" id="timeline"></div>
   </div>
@@ -535,8 +544,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="pomoc">
   <div class="wrap">
-    <p class="eyebrow">Pomoć u nuždi</p>
-    <h2>Ko pomaže i gde je najbliže. <em>Brojevi, službe, put do njih.</em></h2>
+    <h2>Hitni brojevi i službe</h2>
     <div class="nums">
       <a href="tel:112"><b>112</b><span>JEDINSTVENI BROJ ZA HITNE SLUČAJEVE</span></a>
       <a href="tel:193"><b>193</b><span>VATROGASCI I SPASIOCI</span></a>
@@ -570,9 +578,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="provera">
   <div class="wrap">
-    <p class="eyebrow">Provera na prošlim događajima</p>
-    <h2>Da je sajt postojao ranije. <em>Šta bi pokazao od 1999. do 2026.</em></h2>
-    <p class="intro">Model smo pustili na istorijsko vreme (ERA5, Copernicus) i istorijski proticaj Drine (GloFAS), kao da je prognoza bila savršena. Kolona u sredini se računa uživo istim pravilima kao danas, a ocena je naša. Promašaje ostavljamo u tabeli, jer pokazuju šta sajt ne vidi.</p>
+    <h2>Da li bi sajt upozorio na prošle poplave i požare</h2>
+    <p class="intro">Pustili smo sajt na stvarno vreme iz prošlosti, kao da je prognoza bila tačna, i proverili da li bi upozorio na poznate događaje. Promašaje ne krijemo, jer pokazuju šta sajt ne vidi.</p>
     <div class="scroll"><table class="bt stack">
       <thead><tr><th>Događaj</th><th>Šta bi Tara Alarm pokazao</th><th>Ocena</th></tr></thead>
       <tbody id="btBody"></tbody>
@@ -598,8 +605,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <section class="band" id="model">
   <div class="wrap">
-    <p class="eyebrow">Kako radi</p>
-    <h2>Otvoreni podaci, jednostavna pravila. <em>Bez crne kutije.</em></h2>
+    <h2>Kako sajt računa rizik</h2>
     <div class="steps">
       <div><h4>1 — Podaci</h4><p>Prognoza vremena za 9 tačaka u opštini (Open-Meteo, 92 dana unazad i 7 unapred), osvežena jednom na sat na serveru, proticaj Drine iz GloFAS-a (30 dana unapred, sa ansamblom), reljef iz digitalnog modela terena reke, jezera, putevi i službe iz OpenStreetMap-a, izmereni vodostaji RHMZ-a (Radalj, Priboj), registar klizišta BEWARE, zemljotresi uživo iz EMSC-a (rezerva USGS), istorijski potresi iz kataloga USGS i karta seizmičkog hazarda Republičkog seizmološkog zavoda.</p></div>
       <div><h4>2 — Pravila</h4><p>Požar: kanadski FWI iz temperature, vlažnosti, vetra i kiše, klase kao EFFIS (11,2 / 21,3 / 38 / 50). Bujice: kiša 20 / 40 / 60 mm za 24 h ili 50 / 80 / 120 mm za 72 h. Drina: 650 / 950 / 1.300 / 1.650 m³/s po modelu, i talas uzvodno od Perućca preko 800 / 1.000 m³/s. Vetar: udari 60 / 80 / 100 km/h. Klizišta: voda u tlu 90 / 125 / 180 / 240 mm (vidi dole). Zemljotresi: procena osećaja u stepenima MCS iz jačine i udaljenosti; nivo se diže 72 sata posle osetnog potresa (III–IV i više).</p></div>
@@ -1115,6 +1121,7 @@ function placeMarkers(){
 
 /* ---------- UI ---------- */
 const lvlName=l=>LV[l];
+const telF=t=>{const d=String(t).replace(/[^\d+]/g,'').replace(/^\+381/,'0');return /^0\d{8,9}$/.test(d)?d.slice(0,3)+' '+d.slice(3,d.length-3).replace(/(\d{3})(?=\d)/,'$1 ')+' '+d.slice(-3):t};
 const pill=(l,t)=>'<span class="pill" style="--c:'+COL[l]+'">'+esc(t)+'</span>';
 const dlabel=(d,k)=>(S.res&&S.res.hist)?DOW[new Date(d+'T12:00:00Z').getUTCDay()]+' '+(+d.slice(8,10))+'.'+(+d.slice(5,7))+'.':k===0?'Danas':k===1?'Sutra':DOW[new Date(d+'T12:00:00Z').getUTCDay()]+' '+(+d.slice(8,10));
 function agg(k){const Z=S.res.zones;const pick=f=>Z.reduce((a,b)=>f(b.days[k])>f(a.days[k])?b:a);return {fire:pick(x=>x.fc+x.n/1e6),rain:pick(x=>x.rl+x.p24/1e4),wind:pick(x=>x.g),slide:pick(x=>x.ll+x.sl.L/1e4)}}
@@ -1124,7 +1131,7 @@ const kmTxt=m=>m<1000?Math.round(m/10)*10+' m':fmt1(m/1000)+' km';
 function dist(a,b){const R=6371e3,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 function selCard(){const back='<button class="btn" data-unsel style="margin-top:10px;height:32px;font-size:10px">‹ NAZAD</button>';
   if(S.sel.t==='poi'){const q=POIS[S.sel.i],T=PT[q[0]]||['Služba'];$('pName').textContent=toLat(q[1])||T[0];$('pSub').textContent=T[0]+(q[4]?' · '+toLat(q[4]):'');
-    let h=(q[5]?row('TELEFON','<a href="tel:'+esc(q[5].replace(/\s/g,''))+'" style="color:#9cc8e6">'+esc(q[5])+'</a>','Iz OpenStreetMap-a. U hitnom slučaju zovi 112.'):'')+(q[6]?row('RADNO VREME','',q[6]):'');
+    let h=(q[5]?row('TELEFON','<a href="tel:'+esc(q[5].replace(/\s/g,''))+'" style="color:#9cc8e6">'+esc(telF(q[5]))+'</a>','Iz OpenStreetMap-a. U hitnom slučaju zovi 112.'):'')+(q[6]?row('RADNO VREME','',q[6]):'');
     if(S.me)h+=row('UDALJENOST',kmTxt(dist(S.me,{lat:q[3],lon:q[2]})),'Vazdušnom linijom');
     return '<div class="rows selcard">'+h+'</div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn w" style="margin-top:10px;height:32px;font-size:10px" target="_blank" rel="noopener" href="'+gmap(q[3],q[2])+'">PUT DO ›</a>'+back+'</div>'}
   if(S.sel.t==='eq'||S.sel.t==='eqh')return eqCard(back);
@@ -1155,9 +1162,9 @@ function panel(){
     rows+=row('KLIZIŠTA',pill(x.ll,LV[x.ll]),slTxt(x)+' · sklonih padina u okolini '+Math.round(zoneSus(Z.z)*100)+'%');
     if(k===0&&S.scen==='real'&&!r.hist&&S.eq)rows+=eqRow(Z.z.id);
     if(airOK(r,k))rows+=airRow(Z.z.id,k);
-  }else{const a=agg(k);$('pName').textContent='Ceo kraj';$('pSub').textContent='Najviši nivo od 9 zona · klikni tačku na mapi';
+  }else{const a=agg(k);$('pName').textContent='Ceo kraj';$('pSub').textContent='Najveća opasnost od 9 mesta · klikni tačku na mapi';
     const f=a.fire.days[k],w=a.rain.days[k],g=a.wind.days[k];
-    rows+=row('POŽAR',pill(f.fc,FIRE[f.fc]),'Najsuvlje: '+a.fire.z.n+', FWI '+fmt1(f.n));
+    rows+=row('POŽAR',pill(f.fc,FIRE[f.fc]),'Najsuvlje je kod mesta '+a.fire.z.n);
     {const RH=rhData(),rh=S.scen==='real'&&RH&&rhLast(RH.rad);rows+=row('DRINA',pill(dr.l,LV[dr.l]),(dr.q?fmt(dr.q)+' m³/s po modelu, vrh na brani oko '+fmt(Math.round(dr.q*REALF/10)*10):'Model Drine počinje 1997.')+(rh!=null&&rh!==false&&k===0?' · Radalj izmereno '+rh+' cm':''));
      if(dr.u)rows+=row('UZVODNO OD PERUĆCA',pill(dr.ul,LV[dr.ul]),fmt(dr.u)+' m³/s'+(dr.ul>=2?': očekuj veće ispuštanje na brani':''));}
     rows+=row('KIŠA I BUJICE',pill(w.rl,LV[w.rl]),'Najviše: '+a.rain.z.n+', '+fmt1(w.p24)+' mm za dan');
@@ -1175,12 +1182,12 @@ function heroText(){
   if(!S.res)return;
   const r=S.res,k0=r.hist?S.day:0,a=agg(k0),f=a.fire.days[k0],dr=r.drina[k0],w=a.rain.days[k0];
   const worst=Math.max(...r.zones.map(Z=>Math.max(...Z.days.map(x=>x.max))));
-  const parts=['Opasnost od požara je '+FIRE[f.fc].toLowerCase(),
-   dr.q?'Drina '+(dr.l>=5?'izuzetno visoka, ':dr.l>=4?'vrlo visoka, ':dr.l>=3?'visoka, ':dr.l>=2?'povišena, ':'u normali, ')+fmt(dr.q)+' m³/s':'Drina bez podataka (model od 1997)',
-   w.rl>=2?'kiša može da podigne potoke ('+a.rain.z.n+')':'bujice nisu verovatne'];
+  const parts=['Opasnost od šumskog požara je '+FIRE[f.fc].toLowerCase(),
+   dr.q?(dr.l>=5?'Drina je izuzetno visoka, moguće izlivanje':dr.l>=4?'Drina je vrlo visoka, sklonite stvari sa obale':dr.l>=3?'Drina je visoka, pratite vodostaj':dr.l>=2?'Drina je viša nego obično, ali daleko od opasnog nivoa':'Drina je u normali'):'Za Drinu nema podataka (model ide od 1997)',
+   w.rl>=2?'kiša može da podigne potoke, najviše kod mesta '+a.rain.z.n:'bujice nisu verovatne'];
   if(dr.ul>=2)parts.push('uzvodno dolazi talas, moguće veće ispuštanje na Perućcu');
   const sl=a.slide.days[k0];if(sl.ll>=2)parts.push('tlo je natopljeno, moguća klizišta ('+a.slide.z.n+')');
-  if(airOK(r,k0)){const d=airDay('bb',k0);if(d&&d.l>=3)parts.push((k0===0?'vazduh je zagađen':'vazduh će biti zagađen')+', uveče PM2.5 do '+Math.round(d.mx25))}
+  if(airOK(r,k0)){const d=airDay('bb',k0);if(d&&d.l>=3)parts.push((k0===0?'vazduh je loš':'vazduh će biti loš')+', najgore uveče, zbog dima iz peći')}
   if(!r.hist&&S.scen==='real'&&S.eq){const q=eqNow().top;if(q)parts.push('osetio se zemljotres M'+fmtM(q.m)+' '+eqAgo(q.t)+' ('+Math.round(q.km0)+' km '+eqDir(q.la,q.lo)+')')}
   $('lede').textContent=parts.map(p=>p[0].toUpperCase()+p.slice(1)).join('. ')+'.';
   $('h1tail').textContent=r.hist?'Tako je izgledalo '+HEV.find(e=>e.d===r.hist).y+'':worst>=3?'Pažnja ove nedelje.':worst===2?'Uglavnom mirno, uz oprez.':'Mirno ove nedelje.';
@@ -1189,14 +1196,13 @@ function heroText(){
 
 }
 function fireCards(){
-  const r=S.res;
-  $('fireCards').innerHTML=r.zones.map(Z=>{const x=Z.days[0];
-    return '<div class="card"><h4>'+esc(Z.z.n)+'</h4><p class="meta">'+esc(Z.z.t)+'</p><div class="big">'+fmt1(x.n)+'<small>FWI</small></div><p class="meta" style="margin:8px 0 0">'+(x.ffmc==null?'FWI iz istorijskih podataka ERA5':'Suvoća površine '+Math.round(x.ffmc)+'/101 · dubljih slojeva '+Math.round(x.bui))+(Z.z.mix&&Z.z.mix.length?'<br>Okolina: '+Z.z.mix.map(([i,v])=>Math.round(v*100)+'% '+LCN[i]).join(', '):'')+'</p>'+
-    '<div style="margin-top:10px">'+pill(x.fc,FIRE[x.fc])+'</div>'+
-    '<div class="strip">'+Z.days.map((d,i)=>'<div style="--c:'+COL[d.fc]+'" '+(i===0?'data-today':'')+' title="'+esc(dlabel(d.d,i)+': '+FIRE[d.fc]+', FWI '+fmt1(d.n))+'"></div>').join('')+'</div>'+
-    '<div class="strip-l">'+r.dates.map((d,i)=>'<span>'+(i===0?'dan.':DOW[new Date(d+'T12:00:00Z').getUTCDay()].toLowerCase())+'</span>').join('')+'</div></div>'}).join('')+
-    '<div class="card legendc"><h4>Šta znače klase</h4><p class="meta">Kanadski FWI, iste granice kao evropski EFFIS</p>'+
-    [[1,'ispod 11,2'],[2,'11,2 – 21,3'],[3,'21,3 – 38'],[4,'38 – 50'],[5,'preko 50']].map(([l,t])=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px">'+pill(l,FIRE[l])+'<span class="mono" style="color:var(--mut)">'+t+'</span></div>').join('')+'</div>';
+  const r=S.res,dry=(v,a)=>v==null?'—':v>=a[2]?'vrlo suvo':v>=a[1]?'suvo':v>=a[0]?'prosušeno':'vlažno';
+  const days=r.dates.map((d,i)=>i===0?'Danas':DOW[new Date(d+'T12:00:00Z').getUTCDay()]);
+  $('fireCards').innerHTML='<thead><tr><th>Mesto</th><th>Danas</th><th class="hm">Trava i iglice</th><th class="hm">Šumska stelja</th><th>Narednih 7 dana</th></tr></thead><tbody>'+
+   r.zones.map(Z=>{const x=Z.days[0];return '<tr><td><b>'+esc(Z.z.n)+'</b><span class="meta">'+esc(Z.z.t)+'</span></td><td>'+pill(x.fc,FIRE[x.fc])+'</td>'+
+    '<td class="hm">'+(x.ffmc==null?'—':dry(x.ffmc,[70,85,90]))+'</td><td class="hm">'+(x.bui==null?'—':dry(x.bui,[20,40,80]))+'</td>'+
+    '<td><div class="fstrip">'+Z.days.map((d,i)=>'<i style="--c:'+COL[d.fc]+'" title="'+esc(days[i]+': '+FIRE[d.fc])+'"'+(i===0?' data-today':'')+'></i>').join('')+'</div></td></tr>'}).join('')+'</tbody>';
+  $('fireLeg').innerHTML='Nivoi: '+[1,2,3,4,5].map(l=>pill(l,FIRE[l])).join(' ')+'. Računamo ih po kanadskom indeksu FWI, istom koji koristi evropski sistem EFFIS (detalji u delu „Kako sajt računa rizik“).';
 }
 function drinaChart(){
   const svg=$('drina');const {F,at}=S.data;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
@@ -1231,7 +1237,7 @@ function drinaFacts(){
   const max7=Math.max(...d.map(x=>x.p75)),worst=Math.max(...d.map(x=>x.mx));
   const L=(v)=>pill(drL(v),fmt(v)+' m³/s');
   $('drinaFacts').innerHTML=[['DANAS',L(d[0].q)],['UOBIČAJENO ZA OVAJ MESEC',fmt(med)+' m³/s'],['VEROVATNI MAKSIMUM 7 DANA',L(max7)],['NAJGORI ČLAN ANSAMBLA',L(worst)],['PROCENA VRHA NA BRANI','oko '+fmt(Math.round(d[0].q*REALF/10)*10)+' m³/s'],...(d[0].u!=null?[['UZVODNO OD PERUĆCA',pill(d[0].ul,fmt(d[0].u)+' m³/s')]]:[]),['MAJ 2014 / JAN 2026 (MODEL)','1.682 / 1.360 m³/s']].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+
-  '<div><span style="max-width:none;line-height:1.5">Plava traka: 50% članova ansambla. Isprekidano: najviši član. Žuto: Drina uzvodno od jezera. Model računa dnevni prosek, a brane puštaju talase: u februaru 2021. i januaru 2026. stvarni vrh na brani bio je 1,5 do 1,7 puta veći od modela, pa ga procenjujemo kao model × 1,6.</span></div>';
+  '<div><span style="max-width:none;line-height:1.5">Bela linija je najverovatniji proticaj, plava traka je raspon mogućih ishoda, a isprekidana linija najgori slučaj. Žuto je Drina uzvodno od jezera. Brana pušta vodu u talasima, pa stvarni vrh može biti oko 1,6 puta veći od dnevnog proseka.</span></div>';
 }
 function rainTable(){
   const r=S.res;
@@ -1245,7 +1251,6 @@ function matrix(){
   r.zones.forEach(Z=>{h+='<div class="z">'+esc(Z.z.n)+'</div>'+Z.days.map(x=>'<div class="c" style="--c:'+COL[x.max]+'"><b>'+LV[x.max]+'</b><span>'+name(x)+'</span><span style="color:rgba(255,255,255,.6)">'+Math.round(x.tx)+'° · '+fmt1(x.p24)+' mm</span></div>').join('')});
   $('matrix').innerHTML=h;
   $('lvlLegend').innerHTML=[1,2,3,4].map(l=>pill(l,LV[l])).join('');
-  $('fireLegend').innerHTML='Strip ispod broja: klasa požara za narednih 7 dana, prvi je danas.';
 }
 function simUI(){
   const P=SIM.p,O=SIM.out;
@@ -1405,7 +1410,7 @@ async function loadEq(){
   S.eq=EQSNAP}
 function eqRow(zid){const N=eqNow(zid);if(N.top){const e=N.top;return row('ZEMLJOTRES',pill(e.l,LV[e.l]),'M'+fmtM(e.m)+' '+eqAgo(e.t)+', '+eqPlace(e.la,e.lo)+'. Ovde procena '+eqRom(e.I)+' stepeni: '+eqFelt(e.I))}
   const sh=zid&&shZone(zid),shT2=sh&&sh.n?' Zvanično očekivanje ovde: '+eqRom(sh.n)+' stepeni jednom u 475 godina.':'';
-  const n=N.L.filter(e=>e.km0<=150).length;return row('ZEMLJOTRES',pill(1,LV[1]),(N.live?'':'Snimak · ')+'Bez osetnih potresa. Za 30 dana '+(n?n+' slabih u krugu od 150 km':'nijedan u krugu od 150 km')+'. Zemljotresi se ne mogu prognozirati.'+shT2)}
+  const n=N.L.filter(e=>e.km0<=150).length;return row('ZEMLJOTRES',pill(1,LV[1]),(N.live?'':'Snimak · ')+'Bez osetnih potresa. Za 30 dana '+(n?n+' '+(n%10===1&&n%100!==11?'slab':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'slaba':'slabih')+' u krugu od 150 km':'nijedan u krugu od 150 km')+'. Zemljotresi se ne mogu prognozirati.'+shT2)}
 // mapa u hero: lokalni epicentri
 function eqDraw(px){if(S.layer!=='eq')return;const L=eqList(),now=Date.now();
   const dot=(la,lo,m,fill,stroke,sel)=>{const [x,y]=proj(la,lo),r=(3+Math.max(0,m-1.5)*3.2)*(sel?1.4:1)*px;ctx.beginPath();ctx.arc(x,y,r,0,7);if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.lineWidth=(sel?2.2:1.3)*px;ctx.strokeStyle=stroke;ctx.stroke();return [x,y,r]};
@@ -1598,8 +1603,10 @@ function todoHTML(hz){const act=hz.filter(([,l])=>l>=2).slice(0,3);
   if(!act.length)return '<div class="todo"><h5>ŠTA DA RADIŠ</h5><p style="margin:0;font-size:14px;color:rgba(255,255,255,.8)">Nema povišene opasnosti. Uobičajen oprez.</p></div>';
   return '<div class="todo"><h5>ŠTA DA RADIŠ</h5>'+act.map(([h,l])=>'<div class="hz">'+pill(l,ADV[h].n+' · '+(h==='air'?AQN[l]:LV[l]))+'</div><ul>'+tipsFor(h,l).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>').join('')+'</div>'}
 function advUI(){const g=$('advGrid');if(!g||g.dataset.done)return;g.dataset.done=1;
-  g.innerHTML=['fire','rain','drina','slide','eq','air','wind'].map(h=>{const L=[...new Set(ADV[h].t.map(x=>x[0]))];return '<div class="card"><h4>'+ADV[h].n+'</h4>'+L.map(l=>'<div class="lvl"><i style="--c:'+COL[l]+'"></i>'+(h==='air'?AQN[l]:LV[l]).toUpperCase()+(l===L[L.length-1]?'':' I VIŠE')+'</div><ul>'+ADV[h].t.filter(x=>x[0]===l).map(x=>'<li>'+esc(x[1])+'</li>').join('')+'</ul>').join('')+'</div>'}).join('')+
-  '<div class="card"><h4>Uvek</h4><ul><li>Hitni broj je 112, vatrogasci 193, hitna pomoć 194, policija 192.</li><li>Zvanična upozorenja izdaju RHMZ i Sektor za vanredne situacije. Tara Alarm je procena iz javnih modela.</li><li>Napuni telefon i drži baterijsku lampu, vodu i lekove na jednom mestu.</li></ul></div>'}
+  g.innerHTML=['fire','rain','drina','slide','eq','air','wind'].map(h=>{const L=[...new Set(ADV[h].t.map(x=>x[0]))];return '<details class="card afold"><summary><h4>'+ADV[h].n+'</h4></summary>'+L.map(l=>'<div class="lvl"><i style="--c:'+COL[l]+'"></i>'+(h==='air'?AQN[l]:LV[l])+(l===L[L.length-1]?'':' i više')+'</div><ul>'+ADV[h].t.filter(x=>x[0]===l).map(x=>'<li>'+esc(x[1])+'</li>').join('')+'</ul>').join('')+'</details>'}).join('')+
+  '<div class="card"><h4>Uvek</h4><ul><li>Hitni broj je 112, vatrogasci 193, hitna pomoć 194, policija 192.</li><li>Zvanična upozorenja izdaju RHMZ i Sektor za vanredne situacije. Tara Alarm je procena iz javnih modela.</li><li>Napuni telefon i drži baterijsku lampu, vodu i lekove na jednom mestu.</li></ul></div>';mfold(g)}
+function mfold(r){(r||document).querySelectorAll('details.mfold,details.afold').forEach(d=>{if(innerWidth>760)d.open=true})}
+mfold();
 // ---------- kod tebe ----------
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function youUI(){const el=$('you');if(!el||!S.res)return;const id=S.myZone||(S.myZone=store('ta.zone'));
@@ -1720,7 +1727,7 @@ function rhUI(){const R=rhData();if(!R){$('rhFacts').innerHTML='<div><span>Podac
 const nearZone=(la,lo)=>ZONES.reduce((a,z)=>dist({lat:la,lon:lo},{lat:z.ll[0],lon:z.ll[1]})<dist({lat:la,lon:lo},{lat:a.ll[0],lon:a.ll[1]})?z:a).n;
 function helpUI(){const me=S.me;let L=POIS.map((q,i)=>({q,i,d:me?dist(me,{lat:q[3],lon:q[2]}):null}));if(me)L.sort((a,b)=>a.d-b.d);else{const o='vhpoaxzg';L.sort((a,b)=>o.indexOf(a.q[0])-o.indexOf(b.q[0]))}
   $('helpGrid').innerHTML=L.map(({q,i,d})=>'<div class="card"><span class="k">'+esc((PT[q[0]]||['Služba'])[0].toUpperCase())+'</span>'+(d!=null?'<span class="d">'+kmTxt(d)+'</span>':'')+'<h4 style="margin-top:6px">'+esc(toLat(q[1])||'Bez naziva')+'</h4><p class="meta" style="margin:0">'+esc(toLat(q[4])||nearZone(q[3],q[2]))+(q[6]?' · '+esc(q[6]):'')+'</p>'+
-    '<div class="acts"><a class="btn w" target="_blank" rel="noopener" href="'+gmap(q[3],q[2])+'">PUT DO ›</a>'+(q[5]?'<a class="btn" href="tel:'+esc(q[5].replace(/\s/g,''))+'">'+esc(q[5])+'</a>':'')+'<button class="btn" data-goto="'+q[3]+','+q[2]+'" data-i="'+i+'">NA MAPI</button></div></div>').join('');
+    '<div class="acts"><a class="btn w" target="_blank" rel="noopener" href="'+gmap(q[3],q[2])+'">PUT DO ›</a>'+(q[5]?'<a class="btn" href="tel:'+esc(q[5].replace(/\s/g,''))+'">'+esc(telF(q[5]))+'</a>':'')+'<button class="btn" data-goto="'+q[3]+','+q[2]+'" data-i="'+i+'">NA MAPI</button></div></div>').join('');
   if(!me){$('youAre').innerHTML='';return}
   let zb=null,zd=1e9;ZONES.forEach(z=>{const d=dist(me,{lat:z.ll[0],lon:z.ll[1]});if(d<zd){zd=d;zb=z}});
   const Z=S.res&&S.res.zones.find(q=>q.z.id===zb.id),x=Z&&Z.days[0];let bw=null,bd=1e9;BWL.forEach(b=>{const d=dist(me,{lat:b[1],lon:b[0]});if(d<bd){bd=d;bw=b}});
@@ -1817,6 +1824,12 @@ const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
   if(document.fonts)document.fonts.ready.then(()=>draw());
 })();
 }
+
+// dugmad običnim slovima: tekst pisan VELIKIM slovima pretvara u „Ovako“, vlastita imena ostaju
+(function(){const KEEP={tara:'Tara',drina:'Drina',drine:'Drine',drinu:'Drinu','bajina':'Bajina','bašta':'Bašta','baštu':'Baštu','bašte':'Bašte','perućca':'Perućca',rhmz:'RHMZ',nasa:'NASA',firms:'FIRMS',effis:'EFFIS',meteoalarm:'Meteoalarm',srbije:'Srbije',srbija:'Srbija',srbiju:'Srbiju',ljubovije:'Ljubovije',mionica:'Mionica','čačak':'Čačak',sokolac:'Sokolac',tari:'Tari',tare:'Tare',pm2:'PM2','pm10':'PM10',fwi:'FWI',mcs:'MCS',rse:'RSE',srna:'SRNA'};
+ const sc=t=>{if(!/[A-ZČĆŽŠĐ]{2}/.test(t)||/[a-zčćžšđ]/.test(t))return t;let s=t.toLowerCase().replace(/[a-zčćžšđ0-9.]+/g,w=>KEEP[w]||w);s=s.replace(/\b([a-z])(\d)/g,(m,a,d)=>a.toUpperCase()+d);return s.replace(/^([^A-Za-zČĆŽŠĐčćžšđ0-9]*)([a-zčćžšđ])/,(m,a,c)=>a+c.toUpperCase())};
+ const fix=root=>{(root.querySelectorAll?root.querySelectorAll('.btn,.seg button,.seg a,.chips button,.tabbar a,.srb,button.mini,.playbtn'):[]).forEach(el=>{el.childNodes.forEach(n=>{if(n.nodeType===3){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})})};
+ fix(document);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);if(n.matches&&n.matches('.btn,.seg button,.chips button'))fix(n.parentNode)}else if(n.nodeType===3&&n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.btn,.seg,.chips,.tabbar')){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}))).observe(document.body,{childList:true,subtree:true,characterData:false})})();
 </script>
 </body>
 </html>

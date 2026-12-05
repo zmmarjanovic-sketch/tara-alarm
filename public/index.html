@@ -876,12 +876,13 @@ function buildRelief(){
     const band=Math.floor(e/100),bl=Math.floor(xl/100),bu=Math.floor(yu/100);
     if(band!==bl||band!==bu){const a=band%5===0?16:6;r+=a;gg+=a;b+=a}
     const o=(y*w+x)*4;D[o]=r;D[o+1]=gg;D[o+2]=b;D[o+3]=255}
-  g.putImageData(im,0,0);relief={c,w,h};
+  g.putImageData(im,0,0);relief={c,w,h};FUELR=null;RCACHE=null;
   paths={lake:new Path2D(GEO.LAKE),drina:new Path2D(GEO.DRINA),riv:new Path2D(GEO.RIV),stream:new Path2D(GEO.STREAM),np:new Path2D(GEO.NP),roads:new Path2D(GEO.ROADS),op:new Path2D(GEO.OPST)};
   const om=new Path2D();om.rect(MX0-4000,MY0-4000,MX1-MX0+8000,MY1-MY0+8000);om.addPath(paths.op);paths.outside=om;
   const mk=(list)=>{const m=document.createElement('canvas');m.width=w;m.height=h;const q=m.getContext('2d');q.setTransform(1/RS,0,0,1/RS,-MX0/RS,-MY0/RS);q.lineCap='round';q.lineJoin='round';q.strokeStyle='#fff';q.filter='blur(2px)';
     list.forEach(([p,lw])=>{q.lineWidth=lw;q.stroke(p)});const d=q.getImageData(0,0,w,h).data;const out=new Float32Array(w*h);for(let i=0;i<w*h;i++)out[i]=d[i*4+3]/255;return out};
-  corr={small:mk([[paths.stream,9],[paths.riv,14]]),drina:mk([[paths.drina,34],[paths.lake,6]]),road:mk([[paths.roads,5]]),shore:mk([[paths.lake,16]])};SUS=null;
+  // koridori reka, puteva i obale računaju se tek kad zatrebaju (štedi oko pola sekunde pri učitavanju na telefonu)
+  const lz=(n,l)=>{let v=null;Object.defineProperty(corr,n,{get:()=>v||(v=mk(l)),configurable:true})};corr={};lz('small',[[paths.stream,9],[paths.riv,14]]);lz('drina',[[paths.drina,34],[paths.lake,6]]);lz('road',[[paths.roads,5]]);lz('shore',[[paths.lake,16]]);SUS=null;
 }
 let corr=null,SUS=null;
 // sklonost klizanju 0..1: nagib (najgore 15–35°), vegetacija, potok koji podseca padinu, usek puta, obala akumulacije
@@ -916,7 +917,13 @@ const lcAt=(x,y)=>{if(!LCG)return 0;const i=Math.floor((x-LC.x0)/LC.d),j=Math.fl
 function lcMix(p,r){if(!LCG)return null;const c=new Array(8).fill(0);let n=0;for(let y=p[1]-r;y<=p[1]+r;y+=LC.d)for(let x=p[0]-r;x<=p[0]+r;x+=LC.d){if((x-p[0])**2+(y-p[1])**2>r*r)continue;c[lcAt(x,y)]++;n++}
   return c.map((v,i)=>[i,v/n]).filter(([i,v])=>i>0&&v>=.12).sort((a,b)=>b[1]-a[1]).slice(0,2)}
 let FG=null;
-function buildFuel(){if(!LCG)return;FG=new Float32Array(LC.nx*LC.ny);for(let j=0;j<LC.ny;j++)for(let i=0;i<LC.nx;i++){const c=LCG[j*LC.nx+i];
+let FUELR=null,RCACHE=null;
+function fuelR(){const w=relief.w,h=relief.h;if(FUELR&&FUELR.length===w*h)return FUELR;FUELR=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)FUELR[y*w+x]=fuelAt(MX0+x*RS,MY0+y*RS);return FUELR}
+// IDW polje zona na gruboj mreži (svaki 4. piksel), pa bilinearno: polje je glatko, a 16 puta je jeftinije
+function idwGrid(fz,keys){const w=relief.w,h=relief.h,S4=4,cw=Math.ceil((w-1)/S4)+2,ch=Math.ceil((h-1)/S4)+2,G=keys.map(()=>new Float32Array(cw*ch));
+  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const mx=MX0+i*S4*RS,my=MY0+j*S4*RS;let sw=0;const acc=keys.map(()=>0);for(const z of fz){const wt=1/((mx-z.x)**2+(my-z.y)**2+400);sw+=wt;for(let q=0;q<keys.length;q++)acc[q]+=z[keys[q]]*wt}for(let q=0;q<keys.length;q++)G[q][j*cw+i]=acc[q]/sw}
+  return (q,x,y)=>{const gx=x/S4,gy=y/S4,i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,a=j*cw+i,g=G[q];return g[a]*(1-fx)*(1-fy)+g[a+1]*fx*(1-fy)+g[a+cw]*(1-fx)*fy+g[a+cw+1]*fx*fy}}
+function buildFuel(){FUELR=null;RCACHE=null;if(!LCG)return;FG=new Float32Array(LC.nx*LC.ny);for(let j=0;j<LC.ny;j++)for(let i=0;i<LC.nx;i++){const c=LCG[j*LC.nx+i];
   FG[j*LC.nx+i]=c===3?(demAt(LC.x0+(i+.5)*LC.d,LC.y0+(j+.5)*LC.d)>950?1.15:0.95):FUEL[c]}}
 function fuelAt(x,y){if(!FG)return 1;const gx=Math.max(0,Math.min(LC.nx-1.001,(x-LC.x0)/LC.d-.5)),gy=Math.max(0,Math.min(LC.ny-1.001,(y-LC.y0)/LC.d-.5));
   const i=Math.floor(gx),j=Math.floor(gy),fx=gx-i,fy=gy-j,n=LC.nx;return FG[j*n+i]*(1-fx)*(1-fy)+FG[j*n+i+1]*fx*(1-fy)+FG[(j+1)*n+i]*(1-fx)*fy+FG[(j+1)*n+i+1]*fx*fy}
@@ -960,28 +967,26 @@ function riskRaster(){
   if(!S.res)return null;const k=S.day;const w=relief.w,h=relief.h;
   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const im=g.createImageData(w,h);const D=im.data;
   const fz=S.res.zones.map(Z=>({x:Z.z.p[0],y:Z.z.p[1],f:Z.days[k].n,r:Z.days[k].rl}));
-  const dr=S.res.drina[k].l;const showF=S.layer!=='water',showW=S.layer!=='fire';
+  const dr=S.res.drina[k].l;const showF=S.layer!=='water',showW=S.layer!=='fire';const rk=S.layer+'|'+dr+'|'+fz.map(z=>z.f.toFixed(3)+','+z.r.toFixed(3)).join(';');if(RCACHE&&RCACHE.k===rk&&RCACHE.rel===relief)return RCACHE.c;const IG=idwGrid(fz,['f','r']),FU=fuelR();
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    const mx=MX0+x*RS,my=MY0+y*RS;let sw=0,sf=0,sr=0;
-    for(const z of fz){const d2=(mx-z.x)**2+(my-z.y)**2+400;const wt=1/d2;sw+=wt;sf+=z.f*wt;sr+=z.r*wt}
+    const sw=1,sf=IG(0,x,y),sr=IG(1,x,y);
     const o=(y*w+x)*4,e=elevR[y*w+x],gx=gradR[(y*w+x)*2],gy=gradR[(y*w+x)*2+1];
     const slope=Math.min(1,Math.hypot(gx,gy)*2.5),south=Math.max(-1,Math.min(1,-gy/(Math.hypot(gx,gy)+1e-6)));
     let col=null,a=0;
-    if(showF){const fw=(sf/sw)*fuelAt(mx,my)*(1+0.3*south*slope);let f=fwiLv(fw);if(f>1.4){const lv=Math.max(1,Math.min(5,f));if(lv>1.5){const i=Math.min(4,Math.floor(lv)),t=Math.min(1,lv-i),A=RGB[i],B=RGB[i+1];col=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t];a=Math.min(.42,(lv-1.4)*.15)}}}
+    if(showF){const fw=(sf/sw)*FU[y*w+x]*(1+0.3*south*slope);let f=fwiLv(fw);if(f>1.4){const lv=Math.max(1,Math.min(5,f));if(lv>1.5){const i=Math.min(4,Math.floor(lv)),t=Math.min(1,lv-i),A=RGB[i],B=RGB[i+1];col=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t];a=Math.min(.42,(lv-1.4)*.15)}}}
     if(showW){const id=y*w+x;
       if(dr>=3){const c=corr.drina[id]*(e<330?1:Math.max(0,1-(e-330)/80));const aa=c*(.18+.12*(dr-2));if(aa>a){col=[130,185,222];a=aa}}
       const rr=sr/sw;if(rr>1.6){const aa=corr.small[id]*Math.min(.6,(rr-1.4)*.2);if(aa>a){col=[130,185,222];a=aa}}
     }
     if(col){D[o]=col[0];D[o+1]=col[1];D[o+2]=col[2];D[o+3]=a*255}}
-  g.putImageData(im,0,0);return c;
+  g.putImageData(im,0,0);RCACHE={k:rk,rel:relief,c};return c;
 }
 function slideRaster(){
   if(!S.res)return null;if(!SUS)buildSus();const k=S.day,w=relief.w,h=relief.h;
   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const im=g.createImageData(w,h);const D=im.data;
-  const fz=S.res.zones.map(Z=>({x:Z.z.p[0],y:Z.z.p[1],l:Z.days[k].ll}));
+  const fz=S.res.zones.map(Z=>({x:Z.z.p[0],y:Z.z.p[1],l:Z.days[k].ll})),IG=idwGrid(fz,['l']);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,sv=SUS[i];if(sv<.4)continue;
-    const mx=MX0+x*RS,my=MY0+y*RS;let sw=0,sl=0;for(const z of fz){const wt=1/((mx-z.x)**2+(my-z.y)**2+400);sw+=wt;sl+=z.l*wt}
-    const T=sl/sw,o=i*4;let col,a;
+    const T=IG(0,x,y),o=i*4;let col,a;
     const kk=Math.min(1,(sv-.4)/.35);
     if(T<1.5){col=[176,138,92];a=.08+.4*kk}
     else{const lv=Math.max(1.5,Math.min(5,1+(T-1)*kk)),j=Math.min(4,Math.floor(lv)),t=Math.min(1,lv-j),A=RGB[j],B=RGB[j+1];col=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t];a=.1+.5*kk}
@@ -1809,7 +1814,9 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
 const safe=(n,f)=>{try{return f()}catch(e){console.error(n,e);if(window.taErr)taErr(n+': '+(e&&e.message||e)+(e&&e.stack?' · '+String(e.stack).split('\n')[1]:''))}};
 const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 (async()=>{
+  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
   safe('podaci mape',()=>{lcDecode();ahpDecode();buildFuel();ZONES.forEach(z=>z.mix=lcMix(z.p,50))});
+  await new Promise(r=>setTimeout(r,0));
   safe('reljef',()=>{buildRelief();fit();draw();placeMarkers();ro.observe(cv);ro.observe($('drinaFig'))});
   const airP=within(loadAir().catch(()=>{}),12000);
   await within(load().catch(()=>{}),16000);if(!S.data){S.data=SNAP;S.live=false}

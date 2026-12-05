@@ -679,7 +679,9 @@ function tInfo(i,k,l){const v=S.res&&S.res.d[i]&&S.res.d[i][k];if(!v||!l)return 
 const tPill=(i,k,l)=>{const [c,n]=tInfo(i,k,l);return pill(l,n,c)};
 const tDot=(i,k,l)=>{if(!l)return '–';const [c,n]=tInfo(i,k,l);return '<span class="dot" style="--c:'+c+'" title="'+n+'"></span>'};
 const row=(k,v,t)=>'<div class="row"><span class="k">'+k+'</span><span class="v">'+v+'</span>'+(t?'<span class="t">'+esc(t)+'</span>':'')+'</div>';
-const belDay=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Belgrade'}).format(d);
+const BDF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Belgrade'});let BDC=[0,''];
+// današnji datum u Beogradu; formatter se pravi jednom, a rezultat važi minut (dLab ga zove stotine puta)
+const belDay=d=>{if(d)return BDF.format(d);const t=Date.now();if(t-BDC[0]>6e4)BDC=[t,BDF.format(new Date(t))];return BDC[1]};
 const km=(a,b,c,d)=>Math.hypot((d-b)*111.32*Math.cos((a+c)/2*Math.PI/180),(c-a)*111.2);
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const romN=s=>{const R={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};s=String(s).trim().toUpperCase().replace(/[–—]/g,'-');if(/^[IVX]+(\s*-\s*[IVX]+)?$/.test(s)){const p=s.split('-').map(q=>R[q.trim()]);return p.length>1?(p[0]+p[1])/2:p[0]}const n=parseFloat(s.replace(',','.'));return isNaN(n)?null:n};
@@ -765,10 +767,11 @@ async function loadRelief(){
     D[o]=r;D[o+1]=gg;D[o+2]=b;D[o+3]=255}
   g.putImageData(im,0,0);
   // padine sklone klizanju: strmije od 8%, smeđe, jače što je strmije
-  const sc=document.createElement('canvas');sc.width=w;sc.height=h;const sg=sc.getContext('2d'),si=sg.createImageData(w,h),SD=si.data;
+  // nagibi se računaju tek kad se otvori sloj Klizišta
+  let SLC=null;const slope=()=>{if(SLC)return SLC;const sc=document.createElement('canvas');sc.width=w;sc.height=h;const sg=sc.getContext('2d'),si=sg.createImageData(w,h),SD=si.data;
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const q=y*w+x,sl=Math.hypot(e[q+1]-e[q-1],e[q+w]-e[q-w])/(2*pm)*100;if(sl<8||e[q]<=1)continue;const o=q*4;SD[o]=205;SD[o+1]=125;SD[o+2]=62;SD[o+3]=Math.min(235,60+(sl-8)*9)}
-  sg.putImageData(si,0,0);
-  REL={c,x:X0,y:Y0,w:X1-X0,h:Y1-Y0,e,pw:w,ph:h,res,slope:sc};draw();if(typeof floodTerrain==='function')floodTerrain()}
+  sg.putImageData(si,0,0);return SLC=sc};
+  REL={c,x:X0,y:Y0,w:X1-X0,h:Y1-Y0,e,pw:w,ph:h,res,get slope(){return slope()}};draw();if(typeof floodTerrain==='function')floodTerrain()}
 
 // temperatura: neprekidna skala od -20 (tamnoplavo) do +40 °C (tamnocrveno)
 const TST=[[-20,[40,62,160]],[-10,[58,112,214]],[0,[150,200,235]],[10,[236,226,150]],[20,[242,160,62]],[30,[224,70,46]],[40,[140,16,36]]];
@@ -1158,6 +1161,9 @@ function opCharts(i){const P={};let out='';const D=S.res.d[i],n=D.length,W=320,l
     const bw=Math.max(6,cw-10),mk=sn.indexOf(Math.max(...sn));sn.forEach((v,k)=>{g+=cBar(xs(k)-bw/2,bw,H-b,Y(v),'#d7e6f2')});
     g+=cT(xs(mk),Y(sn[mk])-4,Math.round(sn[mk])+' cm',{a:'middle',c:'rgba(255,255,255,.8)'})+xAx(H);
     P.snow=cFig('Novi sneg po danu, cm','',cSvg(W,H,g,D.map((v,k)=>dLab(k)+': '+Math.round(v[22]||0)+' cm snega'+(v[25]!=null?', na tlu '+v[25]+' cm':'')),l,r,'Novi sneg po danu'))}}
+  if(!P.snow){const dp=D.map(v=>v[25]||0);if(Math.max(...dp)>=1){const H=80,b=18,t=14,hi=Math.max(5,...dp)*1.15,Y=v=>H-b-(v/hi)*(H-b-t);let g=sel(H,b)+cL(l,H-b,r,H-b,'rgba(255,255,255,.25)');
+    const bw=Math.max(6,cw-10),mk=dp.indexOf(Math.max(...dp));dp.forEach((v,k)=>{g+=cBar(xs(k)-bw/2,bw,H-b,Y(v),'#d7e6f2')});g+=cT(xs(mk),Y(dp[mk])-4,Math.round(dp[mk])+' cm',{a:'middle',c:'rgba(255,255,255,.8)'})+xAx(H);
+    P.snow=cFig('Sneg na tlu, cm','',cSvg(W,H,g,D.map((v,k)=>dLab(k)+': na tlu '+(v[25]||0)+' cm, novog snega nema'),l,r,'Sneg na tlu po danu'))}}
   // vetar
   {const H=86,b=18,t=12,gs=D.map(v=>v[7]||0),hi=Math.max(80,...gs)*1.08,Y=v=>H-b-(v/hi)*(H-b-t);let g=sel(H,b)+cL(l,H-b,r,H-b,'rgba(255,255,255,.25)');
     g+=cL(l,Y(60),r,Y(60),COLH[3],'3 4')+cT(l-6,Y(60)+3,'60',{a:'end',c:COLH[3]});
@@ -1227,7 +1233,9 @@ function layerTop0(z,k){const D=OPST.map((o,i)=>[i,S.res.d[i][k]]).filter(x=>x[1
 let RIVS=null;
 const RIVP=['DUNAV','SAVA','DRINA','VELIKA MORAVA','ZAPADNA MORAVA','JUŽNA MORAVA','IBAR','LIM','TISA','KOLUBARA','TAMIŠ','NIŠAVA','TIMOK','BELI TIMOK','MLAVA','PEK'];
 function rivList(){const m={};RST.forEach((s,i)=>{if(rVal(i)&&rVal(i)[1]!=null)(m[s[1]]=m[s[1]]||[]).push(i)});return RIVP.filter(r=>m[r]&&m[r].length>=2&&m[r].some(i=>RST[i][5]!=null)).map(r=>[r,m[r]])}
-function rivChart(){const el=$('srRiv');if(!el)return;const R=S.reke||RSNAP;if(!R){el.innerHTML='';return}const LS=rivList();if(!LS.length){el.innerHTML='';return}
+// grafikon reka se crta tek kad se sekcija Reke približi ekranu
+let RIVSEEN=false;
+function rivChart(){const el=$('srRiv');if(!el)return;if(!RIVSEEN){if(!el._io&&'IntersectionObserver' in window){el._io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){RIVSEEN=true;el._io.disconnect();rivChart()}},{rootMargin:'800px 0px'});el._io.observe(el)}else if(!('IntersectionObserver' in window))RIVSEEN=true;if(!RIVSEEN)return}const R=S.reke||RSNAP;if(!R){el.innerHTML='';return}const LS=rivList();if(!LS.length){el.innerHTML='';return}
   if(!RIVS||!LS.some(x=>x[0]===RIVS)){const top=rTop(1)[0];const tr=top&&RST[top[0]][1];RIVS=LS.some(x=>x[0]===tr)?tr:LS[0][0]}
   const ids=LS.find(x=>x[0]===RIVS)[1],FC=R.fc||{};
   const W=Math.max(300,Math.min(1100,el.clientWidth||700)),nar=W<560,l=nar?40:56,r=W-(nar?10:24),t=16,b=nar?78:64,H=(nar?250:300);

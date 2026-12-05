@@ -138,3 +138,7 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Grafikoni sa bojama nivoa imaju legendu sa nazivima nivoa, pa boja nikad nije jedini nosilac značenja.
 - Sneg bez izabrane opštine: ako nigde ne pada novi sneg, grafikon pokazuje sneg na tlu; ako nema ni njega, to piše.
 - Klizišta: rang uzima u obzir i kišu i udeo strmih padina, pa u suvim danima na vrhu su najstrmije opštine.
+
+## Brzina na telefonu (decembar 2026)
+- Tara: strana se prvo iscrta, pa se tek onda računa reljef; koridori reka i puteva računaju se tek kad zatrebaju; mapa rizika se računa na gruboj mreži i čuva u kešu po sloju i danu. Izgled mape je isti.
+- Srbija: datum se ne formatira stotine puta, nagibi za klizišta računaju se tek kad se otvori sloj Klizišta, grafikon reka crta se kad se sekcija Reke približi ekranu.

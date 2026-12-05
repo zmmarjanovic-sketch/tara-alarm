@@ -142,3 +142,9 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 ## Brzina na telefonu (decembar 2026)
 - Tara: strana se prvo iscrta, pa se tek onda računa reljef; koridori reka i puteva računaju se tek kad zatrebaju; mapa rizika se računa na gruboj mreži i čuva u kešu po sloju i danu. Izgled mape je isti.
 - Srbija: datum se ne formatira stotine puta, nagibi za klizišta računaju se tek kad se otvori sloj Klizišta, grafikon reka crta se kad se sekcija Reke približi ekranu.
+
+## Stvarno stanje: merenja RHMZ (sneg i poledica)
+- Server (lib/srbija-obs.mjs) na svako osvežavanje čita sa sajta RHMZ: visinu snežnog pokrivača (sneg.php) i trenutno vreme (index.php) za 27 glavnih stanica.
+- Za danas: sneg na tlu u opštini uzima se iz stanica do 50 km i sa razlikom visine najviše 350 m; poledica iz najbliže stanice do 40 km koja javlja ledenu kišu, ili kišu ili rosulju na minusu. Ostali dani su i dalje prognoza modela.
+- Na mapi u sloju Sneg: rombovi su stanice RHMZ (beo romb ima sneg, broj je cm, plavi obod javlja poledicu); plava mreža preko opštine je poledica. Mraz u sloju Temperatura je sada plavim kosim linijama, da ne liči na sneg.
+- Verzija podataka je 9, pa se posle objave podaci sami osveže.

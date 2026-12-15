@@ -11,8 +11,8 @@ export default async () => {
   } catch (e) {
     console.error('Osvežavanje nije uspelo:', e.message);
   }
-  // mapa Srbije: na 3 sata (funkcija sama preskoči ako je keš svež)
-  try { const s = await refreshSrbija({ fetchFn: fetch, store }); console.log('Srbija', s.at); }
+  // mapa Srbije: svakog sata (prognoza svaki put, istorija i vazduh ređe, vidi lib/srbija.mjs)
+  try { const s = await refreshSrbija({ fetchFn: fetch, store }); console.log('Srbija', s.at, s.mode || ''); }
   catch (e) { console.error('Srbija nije osvežena:', e.message); }
 };
 

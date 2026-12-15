@@ -93,7 +93,7 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 ## Stranica Srbija (/srbija)
 
 - Adresa: tara-alarm.com/srbija — požar, kiša i bujice, vetar, vazduh i zemljotresi za svih 183 grada i opštine, sa Kosovom i Metohijom, 7 dana unapred.
-- Podaci: funkcija /api/srbija (Open-Meteo prognoza i kvalitet vazduha, EMSC potresi). Osvežava se na 3 sata, zajedno sa satnim osvežavanjem Tare.
+- Podaci: funkcija /api/srbija (Open-Meteo prognoza i kvalitet vazduha, EMSC potresi). Osvežava se svakog sata, zajedno sa Tarom. Da bi se ostalo u besplatnim granicama Open-Meteo, svakog sata se vuče samo prognoza od juče (sa snegom na tlu), istorija od 60 dana za FWI jednom dnevno u 4 dela (Blobs ključ srbija-hist), a kvalitet vazduha na 3 sata (srbija-aq). Detalji na vrhu lib/srbija.mjs.
 - Pri objavi skripta preuzima detaljne granice opština (geoBoundaries) i zvaničnu kartu seizmičkog hazarda (RSZ 2018) i upisuje public/srbija/opstine.json. Ako to ne uspe, stranica koristi ugrađene grublje granice.
 - Ako /api/srbija ne radi, stranica sama zove Open-Meteo iz pregledača, a na kraju prikazuje ugrađeni snimak.
 - Napomena: Open-Meteo je besplatan za nekomercijalnu upotrebu (do 10.000 poziva dnevno). Ako sajt postane komercijalan, treba im plaćeni ključ.
@@ -104,9 +104,9 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Dugme „Pusti 7 dana“ prolazi kroz prognozu.
 - Sloj Vetar: pokretne linije pokazuju pravac i jačinu vetra (Open-Meteo, preovlađujući pravac dana); kod podešavanja „manje animacija“ prikazuju se mirne strelice.
 - Sloj Vazduh prikazuje i senzore građana uživo (Sensor.Community), osvežava se na 5 minuta.
-- Vodostaji: lib/srbija-reke.mjs čita stranicu stanje_voda.php RHMZ-a (jednom dnevno u 10 h) pri osvežavanju na 3 sata. Lokacije stanica su mesto po kome se stanica zove; 8 stanica bez pouzdane lokacije je samo u tabeli.
+- Vodostaji: lib/srbija-reke.mjs čita stranicu stanje_voda.php RHMZ-a (jednom dnevno u 10 h) pri satnom osvežavanju. Lokacije stanica su mesto po kome se stanica zove; 8 stanica bez pouzdane lokacije je samo u tabeli.
 - Sloj „Polen i UV“: polen iz Copernicus CAMS (jova, breza, trava, pelin, ambrozija, 4 dana), UV indeks iz Open-Meteo prognoze.
-- Prognoza vodostaja RHMZ (oko 25 velikih stanica): čita se jednom kad RHMZ objavi novi izveštaj, ne na svaka 3 sata.
+- Prognoza vodostaja RHMZ (oko 25 velikih stanica): čita se jednom kad RHMZ objavi novi izveštaj, ne svakog sata.
 - „Šta bi sajt pokazao ranije“: majske poplave 2014, toplotni talas jul 2007 i jul 2024, mraz januar 2017. Podaci (ERA5) se preuzimaju u pregledaču posetioca tek kad klikne, pa ne troše Netlify.
 - Simulacija poplave (sloj Kiša → „Simuliraj poplavu“, ili dugme u sekciji Reke): zadaješ kišu za 3 dana, oblast i da li je tlo natopljeno; opštine se boje po proceni rečnih poplava i bujica. Izloženost opština je izračunata jednom iz terena i ugrađena u stranicu (srbija/fex.json u radnoj fascikli).
 - Temperatura u panelu i tabelama: mraz u plavim tonovima, vrućina u crvenim.

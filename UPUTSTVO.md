@@ -148,3 +148,7 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Za danas: sneg na tlu u opštini uzima se iz stanica do 50 km i sa razlikom visine najviše 350 m; poledica iz najbliže stanice do 40 km koja javlja ledenu kišu, ili kišu ili rosulju na minusu. Ostali dani su i dalje prognoza modela.
 - Na mapi u sloju Sneg: rombovi su stanice RHMZ (beo romb ima sneg, broj je cm, plavi obod javlja poledicu); plava mreža preko opštine je poledica. Mraz u sloju Temperatura je sada plavim kosim linijama, da ne liči na sneg.
 - Verzija podataka je 9, pa se posle objave podaci sami osveže.
+
+## Posebne stranice za gradove (od 22.12.2026.)
+- /srbija/<grad>/ za 14 gradova i opština (Beograd, Novi Sad, Niš, Kragujevac, Šabac, Loznica, Ljubovija, Mali Zvornik, Krupanj, Valjevo, Užice, Priboj, Prijepolje, Kraljevo). Ista mapa kao /srbija, ali odmah otvara tu opštinu, ima svoj naslov, opis, canonical i odeljak sa rekama, stanicama i susednim opštinama. Sve su u sitemap.xml.
+- Na Tari se reljef računa u pozadinskom procesu (Web Worker), pa se stranica brže pokreće; meni „Prikaz“ skuplja dugmad za službe, lokaciju i zum.

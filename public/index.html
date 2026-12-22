@@ -110,7 +110,7 @@ h1 em,h2 em{font-style:normal;color:var(--dim)}
 .days button[aria-pressed=true]{background:#fff;color:#000}
 .rows{display:grid;gap:1px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
 .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;background:rgba(0,0,0,.55)}
-.row .k{font:500 11px var(--mono);letter-spacing:.06em;color:var(--mut)}
+.row .k{font:500 12px var(--mono);letter-spacing:.01em;color:var(--mut)}
 .row .v{font:500 13px var(--mono);text-align:right;white-space:nowrap}
 .row .t{grid-column:1/-1;font-size:13px;color:rgba(255,255,255,.72)}
 .pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -118,6 +118,8 @@ h1 em,h2 em{font-style:normal;color:var(--dim)}
 .zoom{position:absolute;right:calc(max(3vw,14px) + 364px);bottom:40px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:3}
 .seg.vert{flex-direction:column}.seg.vert>*+*{border-left:0;border-top:1px solid rgba(255,255,255,.15)}
 .zoom [data-zoom=in],.zoom [data-zoom=out]{width:40px;height:40px;justify-content:center;font-size:18px;padding:0}
+.tools{position:relative}.tmenu{position:absolute;right:calc(100% + 6px);bottom:0;background:rgba(10,10,10,.96);min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.tmenu[hidden]{display:none}.tmenu button{justify-content:flex-start;height:40px}
+@media (min-width:1281px){.layers{display:flex;gap:8px;align-items:flex-start}.layers .scen{margin-top:0}}
 .hint{font:400 11px var(--mono);background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15);padding:6px 10px;border-radius:6px}
 #map{touch-action:none}
 #map.drag{cursor:grabbing}
@@ -233,7 +235,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .legendc{grid-column:span 2}
 @media (max-width:1000px){.legendc{grid-column:auto}.navlinks{display:none}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
- .zoom{bottom:16px;right:12px!important}.zoom [data-zoom=home]{display:none}.zoom .seg.vert:nth-child(2) button{height:30px;font-size:10px}
+ .zoom{bottom:16px;right:12px!important}
  .hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
  .mapbox{position:relative;height:62vh;min-height:420px}
  .hero-copy{position:relative;left:auto;bottom:auto;width:auto;padding:20px 16px 10px}
@@ -270,7 +272,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .legend2.mini .full{display:none}
 /* kod tebe */
 .you{margin:0 0 18px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 14px;max-width:520px}
-.you .k{font:500 11px var(--mono);letter-spacing:.08em;color:var(--mut)}
+.you .k{font:500 12px var(--mono);letter-spacing:.01em;color:var(--mut)}
 .you .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .you .lv{font:500 15px var(--mono);display:flex;align-items:center;gap:10px}
 .you p{margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.82)}
@@ -327,7 +329,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .fig.airfig svg{position:static;display:block;width:100%;height:auto}
 .fig.rh{height:auto;border:1px solid var(--line);border-radius:12px}.fig .spark{position:static;width:100%;height:140px;display:block;overflow:visible}
 .helpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.helpgrid .card .k{font:500 11px var(--mono);letter-spacing:.06em;color:var(--mut)}
+.helpgrid .card .k{font:500 12px var(--mono);letter-spacing:.01em;color:var(--mut)}
 .helpgrid .card .d{font:500 13px var(--mono);color:#9cc8e6;float:right}
 .helpgrid .card .acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.helpgrid .card .acts .btn{height:32px;font-size:10px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
@@ -391,7 +393,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <div class="seg vert" role="group" aria-label="Zum">
         <button data-zoom="in" aria-label="Uvećaj">+</button><button data-zoom="out" aria-label="Umanji">−</button>
       </div>
-      <div class="seg vert"><button id="poiBtn" aria-pressed="true">SLUŽBE</button><button id="locBtn" aria-pressed="false">GDE SAM</button><button data-zoom="all">CELA OPŠTINA</button><button data-zoom="home">POČETNI PRIKAZ</button></div>
+      <div class="tools"><div class="seg"><button id="toolBtn" aria-expanded="false" aria-haspopup="true" aria-controls="toolMenu">PRIKAZ ▴</button></div><div class="seg vert tmenu" id="toolMenu" hidden><button id="poiBtn" aria-pressed="true">SLUŽBE NA MAPI</button><button id="locBtn" aria-pressed="false">GDE SAM</button><button data-zoom="all">CELA OPŠTINA</button><button data-zoom="home">POČETNI PRIKAZ</button></div></div>
       <div class="hint" id="hint" hidden>Ctrl + točkić za zum</div>
     </div>
   </div>
@@ -836,14 +838,11 @@ async function loadHD(){
     const bm=await createImageBitmap(await r.blob());g2.drawImage(bm,0,0);const d=g2.getImageData(0,0,T,T).data,ox=(a-x0)*T,oy=(b-y0)*T;
     for(let j=0;j<T;j++)for(let i=0;i<T;i++){const o=(j*T+i)*4;mos[(oy+j)*W+ox+i]=d[o]*256+d[o+1]+d[o+2]/256-32768}}};
   await Promise.all([worker(),worker(),worker(),worker()]);
-  const d=z===12?1:2,nx=Math.round((MX1-MX0)/d)+1,ny=Math.round((MY1-MY0)/d)+1,v=new Float32Array(nx*ny);
-  for(let j=0;j<ny;j++){const py=ty(latOf(MY0+j*d))*T-y0*T;for(let i=0;i<nx;i++){const px=tx(lonOf(MX0+i*d))*T-x0*T;
-    const ix=Math.max(0,Math.min(W-2,px|0)),iy=Math.max(0,Math.min(H-2,py|0)),fx=px-ix,fy=py-iy,q=iy*W+ix;
-    v[j*nx+i]=mos[q]*(1-fx)*(1-fy)+mos[q+1]*fx*(1-fy)+mos[q+W]*(1-fx)*fy+mos[q+W+1]*fx*fy}}
-  // blago peglanje (3×3) protiv sitnih pruga u SRTM podacima
-  const sm=new Float32Array(v.length);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let a=0,c=0;for(let b=-1;b<=1;b++)for(let q=-1;q<=1;q++){const I=i+q,J=j+b;if(I<0||J<0||I>=nx||J>=ny)continue;const wt=(q||b)?1:2;a+=v[J*nx+I]*wt;c+=wt}sm[j*nx+i]=a/c}
-  HD={x0:MX0,y0:MY0,d,nx,ny,v:sm,z};
-  RS=z===12?1:2;buildRelief();buildFuel();SIM.H=null;view.zmax=10;render();if(S.layer==='sim')simUI();reliefNote();
+  const d=z===12?1:2,nx=Math.round((MX1-MX0)/d)+1,ny=Math.round((MY1-MY0)/d)+1;
+  const P={mos,W,H,T,x0,y0,N,d,nx,ny,MX0,MY0,LON0,LAT1,SX,SY};
+  const r=await inWorker('hd',P,[mos.buffer]);
+  HD={x0:MX0,y0:MY0,d,nx,ny,v:r.sm,z};
+  RS=z===12?1:2;await buildReliefAsync();buildFuel();SIM.H=null;view.zmax=10;render();if(S.layer==='sim')simUI();reliefNote();
 }
 async function loadOSM(){
   const r=await fetch('data/osm.json',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error('nema osm.json');
@@ -856,15 +855,22 @@ async function loadOSM(){
   if(o.sh&&o.sh.layers&&o.sh.layers.length){S.sh=o.sh;ch=true}
   if(o.ahp&&o.ahp.b64){const bin=atob(o.ahp.b64),g=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)g[i]=bin.charCodeAt(i);AHPM={nx:o.ahp.nx,ny:o.ahp.ny,x0:o.ahp.x0,y0:o.ahp.y0,d:o.ahp.d};AHPG=g;S.ahpFull=1;ch=true}
   if(!ch)return;S.osm=o.at;
-  buildRelief();buildFuel();ZONES.forEach(z=>z.mix=lcMix(z.p,50));SIM.H=null;updateAll();if(S.layer==='sim')simUI();reliefNote();
+  buildPaths();buildFuel();ZONES.forEach(z=>z.mix=lcMix(z.p,50));SIM.H=null;updateAll();if(S.layer==='sim')simUI();reliefNote();
 }
 function reliefNote(){const el=$('relNote');if(!el)return;const rel=HD?'detaljan reljef od oko '+(HD.z===12?30:60)+' m (AWS Terrain Tiles, SRTM)':'osnovni reljef od oko 650 m',osm=S.osm?'detaljne reke i vegetacija iz OpenStreetMap-a od '+S.osm.slice(0,10)+' (vegetacija na mreži od ~130 m)':'uprošćene reke i vegetacija na mreži od ~500 m';
   el.textContent=' Na ovoj stranici: '+rel+', '+osm+'.'+(!HD||!S.osm?' Detaljni podaci se učitavaju na objavljenom sajtu.':'')}
-function buildRelief(){
-  const w=Math.round((MX1-MX0)/RS),h=Math.round((MY1-MY0)/RS);
-  elevR=new Float32Array(w*h);gradR=new Float32Array(w*h*2);
+// računanje reljefa bez DOM-a: isti kod radi u pozadinskoj niti i, ako nje nema, na glavnoj
+function reliefCompute(P){const {w,h,RS,MX0,MY0,HD,DEM}=P;
+  const cr=(p0,p1,p2,p3,t)=>p1+.5*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0)));
+  const demAt=(x,y)=>{if(HD){const gx=Math.max(0,Math.min(HD.nx-1.001,(x-HD.x0)/HD.d)),gy=Math.max(0,Math.min(HD.ny-1.001,(y-HD.y0)/HD.d)),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,n=HD.nx,v=HD.v,k=j*n+i;
+      return v[k]*(1-fx)*(1-fy)+v[k+1]*fx*(1-fy)+v[k+n]*(1-fx)*fy+v[k+n+1]*fx*fy}
+    const gx=Math.max(0,Math.min(DEM.nx-1.001,(x-DEM.x0)/DEM.dx)),gy=Math.max(0,Math.min(DEM.ny-1.001,(y-DEM.y0)/DEM.dy));
+    const i=Math.floor(gx),j=Math.floor(gy),fx=gx-i,fy=gy-j,n=DEM.nx,v=DEM.v;
+    const V=(a,b)=>v[Math.max(0,Math.min(DEM.ny-1,b))*n+Math.max(0,Math.min(n-1,a))];
+    const r=[-1,0,1,2].map(d=>cr(V(i-1,j+d),V(i,j+d),V(i+1,j+d),V(i+2,j+d),fx));
+    return cr(r[0],r[1],r[2],r[3],fy)};
+  const elevR=new Float32Array(w*h),gradR=new Float32Array(w*h*2),D=new Uint8ClampedArray(w*h*4);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)elevR[y*w+x]=demAt(MX0+x*RS,MY0+y*RS);
-  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const im=g.createImageData(w,h);const D=im.data;
   const L=[-0.6,-0.6,0.53];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const e=elevR[y*w+x];const xl=elevR[y*w+Math.max(0,x-1)],xr=elevR[y*w+Math.min(w-1,x+1)],yu=elevR[Math.max(0,y-1)*w+x],yd=elevR[Math.min(h-1,y+1)*w+x];
@@ -876,7 +882,28 @@ function buildRelief(){
     const band=Math.floor(e/100),bl=Math.floor(xl/100),bu=Math.floor(yu/100);
     if(band!==bl||band!==bu){const a=band%5===0?16:6;r+=a;gg+=a;b+=a}
     const o=(y*w+x)*4;D[o]=r;D[o+1]=gg;D[o+2]=b;D[o+3]=255}
-  g.putImageData(im,0,0);relief={c,w,h};FUELR=null;RCACHE=null;
+  return {elevR,gradR,D}}
+// HD: mozaik pločica u mrežu mape i blago peglanje (3×3) protiv sitnih pruga u SRTM podacima
+function hdCompute(P){const {mos,W,H,T,x0,y0,N,d,nx,ny,MX0,MY0,LON0,LAT1,SX,SY}=P;
+  const lonOf=x=>LON0+x/SX,latOf=y=>LAT1-y/SY,tx=lon=>(lon+180)/360*N,ty=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N};
+  const v=new Float32Array(nx*ny);
+  for(let j=0;j<ny;j++){const py=ty(latOf(MY0+j*d))*T-y0*T;for(let i=0;i<nx;i++){const px=tx(lonOf(MX0+i*d))*T-x0*T;
+    const ix=Math.max(0,Math.min(W-2,px|0)),iy=Math.max(0,Math.min(H-2,py|0)),fx=px-ix,fy=py-iy,q=iy*W+ix;
+    v[j*nx+i]=mos[q]*(1-fx)*(1-fy)+mos[q+1]*fx*(1-fy)+mos[q+W]*(1-fx)*fy+mos[q+W+1]*fx*fy}}
+  const sm=new Float32Array(v.length);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let a=0,c=0;for(let b=-1;b<=1;b++)for(let q=-1;q<=1;q++){const I=i+q,J=j+b;if(I<0||J<0||I>=nx||J>=ny)continue;const wt=(q||b)?1:2;a+=v[J*nx+I]*wt;c+=wt}sm[j*nx+i]=a/c}
+  return {sm}}
+// pozadinska nit: teški proračuni ne zaleđuju ekran; bez nje isti kod radi na glavnoj niti
+const RW=(()=>{try{if(!window.Worker||!window.Blob)return null;const src='const reliefCompute='+reliefCompute.toString()+';const hdCompute='+hdCompute.toString()+';self.onmessage=e=>{const {id,kind,P}=e.data;try{const r=kind==="hd"?hdCompute(P):reliefCompute(P);self.postMessage({id,r},Object.values(r).map(a=>a.buffer))}catch(err){self.postMessage({id,err:String(err)})}}';
+  const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.cb={};w.n=0;w.onmessage=e=>{const c=w.cb[e.data.id];delete w.cb[e.data.id];if(c)c(e.data)};return w}catch(e){return null}})();
+function inWorker(kind,P,tr){const run=()=>kind==='hd'?hdCompute(P):reliefCompute(P);if(!RW)return Promise.resolve(run());
+  return new Promise(res=>{const id=++RW.n;const t=setTimeout(()=>{delete RW.cb[id];res(run())},20000);RW.cb[id]=m=>{clearTimeout(t);res(m.err?run():m.r)};try{RW.postMessage({id,kind,P},tr||[])}catch(e){clearTimeout(t);delete RW.cb[id];res(run())}})}
+function reliefParams(){return {w:Math.round((MX1-MX0)/RS),h:Math.round((MY1-MY0)/RS),RS,MX0,MY0,HD:HD?{x0:HD.x0,y0:HD.y0,d:HD.d,nx:HD.nx,ny:HD.ny,v:HD.v}:null,DEM:HD?null:{x0:DEM.x0,y0:DEM.y0,dx:DEM.dx,dy:DEM.dy,nx:DEM.nx,ny:DEM.ny,v:DEM.v}}}
+function reliefApply(P,r){const {w,h}=P;elevR=r.elevR;gradR=r.gradR;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const im=g.createImageData(w,h);im.data.set(r.D);
+  g.putImageData(im,0,0);relief={c,w,h};FUELR=null;RCACHE=null;buildPaths()}
+function buildRelief(){const P=reliefParams();reliefApply(P,reliefCompute(P))}
+async function buildReliefAsync(){const P=reliefParams();reliefApply(P,await inWorker('relief',P))}
+function buildPaths(){const w=relief.w,h=relief.h;
   paths={lake:new Path2D(GEO.LAKE),drina:new Path2D(GEO.DRINA),riv:new Path2D(GEO.RIV),stream:new Path2D(GEO.STREAM),np:new Path2D(GEO.NP),roads:new Path2D(GEO.ROADS),op:new Path2D(GEO.OPST)};
   const om=new Path2D();om.rect(MX0-4000,MY0-4000,MX1-MX0+8000,MY1-MY0+8000);om.addPath(paths.op);paths.outside=om;
   const mk=(list)=>{const m=document.createElement('canvas');m.width=w;m.height=h;const q=m.getContext('2d');q.setTransform(1/RS,0,0,1/RS,-MX0/RS,-MY0/RS);q.lineCap='round';q.lineJoin='round';q.strokeStyle='#fff';q.filter='blur(2px)';
@@ -1749,10 +1776,13 @@ function locate(fly){const n=$('nearNote');if(!navigator.geolocation){n.textCont
 
 /* ---------- događaji ---------- */
 document.addEventListener('click',e=>{
+  if(!e.target.closest('#toolMenu,#toolBtn')&&!$('toolMenu').hidden){$('toolMenu').hidden=true;$('toolBtn').setAttribute('aria-expanded','false')}
+  if(e.target.closest('#toolMenu button')){$('toolMenu').hidden=true;$('toolBtn').setAttribute('aria-expanded','false')}
   if(!e.target.closest('#scenMenu,#scenBtn')&&!$('scenMenu').hidden){$('scenMenu').hidden=true;$('scenBtn').setAttribute('aria-expanded','false')}
   if(e.target.closest('#scenMenu a')){$('scenMenu').hidden=true}
   const b=e.target.closest('button');if(!b)return;
   if(playT&&b.id!=='playBtn'&&(b.dataset.d!=null||b.dataset.z||b.dataset.scen||b.dataset.replay))play(false);
+  if(b.id==='toolBtn'){const o=$('toolMenu').hidden;$('toolMenu').hidden=!o;b.setAttribute('aria-expanded',o);return}
   if(b.id==='scenBtn'){const o=$('scenMenu').hidden;$('scenMenu').hidden=!o;b.setAttribute('aria-expanded',o);return}
   if(b.id==='legBtn'){const L=$('legend');if(L.classList.contains('closed')){L.classList.remove('closed');L.classList.remove('mini')}else L.classList.toggle('mini');const open=!L.classList.contains('mini')&&!L.classList.contains('closed');b.setAttribute('aria-expanded',open);b.textContent='LEGENDA '+(open?'▴':'▾');return}
   if(b.id==='shareBtn'){share();return}
@@ -1807,6 +1837,7 @@ let ht;cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault
   else{const h=$('hint');h.hidden=false;clearTimeout(ht);ht=setTimeout(()=>h.hidden=true,1400)}},{passive:false});
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();draw();placeMarkers();if(S.res){drinaChart();rhUI()}seasonChart()},60)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('toolMenu').hidden){$('toolMenu').hidden=true;$('toolBtn').setAttribute('aria-expanded','false');$('toolBtn').focus();return}})
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(!cv.matches(':hover')&&document.activeElement!==cv)return;
   const k={ArrowLeft:[-40,0],ArrowRight:[40,0],ArrowUp:[0,-40],ArrowDown:[0,40]}[e.key];if(k){e.preventDefault();cam.x+=k[0]/view.s;cam.y+=k[1]/view.s;applyCam();redraw()}
   if(e.key==='+'||e.key==='=')zoomAt(1.4,view.bx,view.by);if(e.key==='-')zoomAt(1/1.4,view.bx,view.by)});
@@ -1814,14 +1845,17 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
 const safe=(n,f)=>{try{return f()}catch(e){console.error(n,e);if(window.taErr)taErr(n+': '+(e&&e.message||e)+(e&&e.stack?' · '+String(e.stack).split('\n')[1]:''))}};
 const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 (async()=>{
-  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+  // podaci kreću odmah, paralelno sa reljefom; reljef se računa tek kad se strana iscrta
+  const dataP=within(load().catch(()=>{}),16000),airP=within(loadAir().catch(()=>{}),12000);
+  await new Promise(r=>{let d=0;const go=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>setTimeout(go,0));setTimeout(go,150)});
   safe('podaci mape',()=>{lcDecode();ahpDecode();buildFuel();ZONES.forEach(z=>z.mix=lcMix(z.p,50))});
   await new Promise(r=>setTimeout(r,0));
-  safe('reljef',()=>{buildRelief();fit();draw();placeMarkers();ro.observe(cv);ro.observe($('drinaFig'))});
-  const airP=within(loadAir().catch(()=>{}),12000);
-  await within(load().catch(()=>{}),16000);if(!S.data){S.data=SNAP;S.live=false}
+  try{await buildReliefAsync()}catch(e){safe('reljef',buildRelief)}
+  safe('reljef',()=>{fit();draw();placeMarkers();ro.observe(cv);ro.observe($('drinaFig'))});
+  await dataP;if(!S.data){S.data=SNAP;S.live=false}
+  const eqP=within(loadEq().catch(()=>{}),9000);
   await within(loadSeasonal().catch(()=>{}),12000);if(!S.seas)S.seas=SEASNAP;
-  await within(loadEq().catch(()=>{}),9000);if(!S.eq)S.eq=EQSNAP;
+  await eqP;if(!S.eq)S.eq=EQSNAP;
   safe('zemljotresi uživo',()=>{eqBanner();eqLive();
     document.addEventListener('click',e=>{const b=e.target.closest('[data-eqpre],[data-eqx]');if(!b)return;if(b.dataset.eqx!=null)return eqBannerClose();const q=EQPRE[b.dataset.eqpre];Object.assign(EQS,{m:q.m,la:q.la,lo:q.lo,h:q.h,pre:b.dataset.eqpre});eqSimUI()});
     $('eqM').addEventListener('input',e=>{EQS.m=+e.target.value;eqSimUI()});$('eqH').addEventListener('input',e=>{EQS.h=+e.target.value;eqSimUI()});$('eqSimMap').addEventListener('click',eqSimTap)});
@@ -1835,10 +1869,10 @@ const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 }
 
 // dugmad običnim slovima: tekst pisan VELIKIM slovima pretvara u „Ovako“, vlastita imena ostaju
-(function(){const KEEP={tara:'Tara',drina:'Drina',drine:'Drine',drinu:'Drinu','bajina':'Bajina','bašta':'Bašta','baštu':'Baštu','bašte':'Bašte','perućca':'Perućca',rhmz:'RHMZ',nasa:'NASA',firms:'FIRMS',effis:'EFFIS',meteoalarm:'Meteoalarm',srbije:'Srbije',srbija:'Srbija',srbiju:'Srbiju',ljubovije:'Ljubovije',mionica:'Mionica','čačak':'Čačak',sokolac:'Sokolac',tari:'Tari',tare:'Tare',pm2:'PM2','pm10':'PM10',fwi:'FWI',mcs:'MCS',rse:'RSE',srna:'SRNA'};
+(function(){const KEEP={bajinoj:'Bajinoj','bašti':'Bašti',np:'NP',usgs:'USGS',emsc:'EMSC',glofas:'GloFAS',sms:'SMS',tara:'Tara',drina:'Drina',drine:'Drine',drinu:'Drinu','bajina':'Bajina','bašta':'Bašta','baštu':'Baštu','bašte':'Bašte','perućca':'Perućca',rhmz:'RHMZ',nasa:'NASA',firms:'FIRMS',effis:'EFFIS',meteoalarm:'Meteoalarm',srbije:'Srbije',srbija:'Srbija',srbiju:'Srbiju',ljubovije:'Ljubovije',mionica:'Mionica','čačak':'Čačak',sokolac:'Sokolac',tari:'Tari',tare:'Tare',pm2:'PM2','pm10':'PM10',fwi:'FWI',mcs:'MCS',rse:'RSE',srna:'SRNA'};
  const sc=t=>{if(!/[A-ZČĆŽŠĐ]{2}/.test(t)||/[a-zčćžšđ]/.test(t))return t;let s=t.toLowerCase().replace(/[a-zčćžšđ0-9.]+/g,w=>KEEP[w]||w);s=s.replace(/\b([a-z])(\d)/g,(m,a,d)=>a.toUpperCase()+d);return s.replace(/^([^A-Za-zČĆŽŠĐčćžšđ0-9]*)([a-zčćžšđ])/,(m,a,c)=>a+c.toUpperCase())};
- const fix=root=>{if(!root||!root.querySelectorAll)return;(root.querySelectorAll?root.querySelectorAll('.btn,.seg button,.seg a,.chips button,.tabbar a,.srb,button.mini,.playbtn'):[]).forEach(el=>{el.childNodes.forEach(n=>{if(n.nodeType===3){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})})};
- fix(document);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);if(n.matches&&n.matches('.btn,.seg button,.chips button'))fix(n.parentNode)}else if(n.nodeType===3&&n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.btn,.seg,.chips,.tabbar')){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}))).observe(document.body,{childList:true,subtree:true,characterData:false})})();
+ const fix=root=>{if(!root||!root.querySelectorAll)return;(root.querySelectorAll?root.querySelectorAll('.btn,.seg button,.seg a,.chips button,.tabbar a,.srb,button.mini,.playbtn,.k'):[]).forEach(el=>{el.childNodes.forEach(n=>{if(n.nodeType===3){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})})};
+ fix(document);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);if(n.matches&&n.matches('.btn,.seg button,.chips button,.k'))fix(n.parentNode)}else if(n.nodeType===3&&n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.btn,.seg,.chips,.tabbar')){const v=sc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}))).observe(document.body,{childList:true,subtree:true,characterData:false})})();
 </script>
 </body>
 </html>

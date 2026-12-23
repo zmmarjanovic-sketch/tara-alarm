@@ -417,7 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <h3 id="pName">Ceo kraj</h3>
     <p class="sub" id="pSub">Najviši nivo u svih 9 zona</p>
     <div class="days" id="days" role="group" aria-label="Dan"></div>
-    <button class="playbtn" id="playBtn" aria-pressed="false"><svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6 10 6l-7 4.4z"/></svg>PUSTI 7 DANA</button>
+    <button class="playbtn" id="playBtn" aria-pressed="false"><svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6 10 6l-7 4.4z"/></svg>Pusti 7 dana</button>
     <div id="zvan"></div>
     <div class="rows" id="pRows"><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div></div>
     <div id="okolina"></div>
@@ -1715,7 +1715,7 @@ async function share(){syncHash();const url=location.href,txt='Tara Alarm: rizik
   try{await navigator.clipboard.writeText(url);flash('Link je kopiran')}catch(e){flash('Kopiraj adresu iz pregledača')}}
 function flash(t){const b=$('shareBtn');const o=b.textContent;b.textContent=t.toUpperCase();setTimeout(()=>b.textContent=o,1800)}
 // ---------- animacija 7 dana ----------
-let playT=0;function play(on){clearInterval(playT);playT=0;$('playBtn').setAttribute('aria-pressed',!!on);$('playBtn').innerHTML=on?'<svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5h7v7h-7z"/></svg>ZAUSTAVI':'<svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6 10 6l-7 4.4z"/></svg>PUSTI 7 DANA';
+let playT=0;function play(on){clearInterval(playT);playT=0;$('playBtn').setAttribute('aria-pressed',!!on);$('playBtn').innerHTML=on?'<svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5h7v7h-7z"/></svg>Zaustavi':'<svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6 10 6l-7 4.4z"/></svg>Pusti 7 dana';
   if(!on)return;S.day=-1;const step=()=>{S.day=(S.day+1)%7;panel();render();youUI();if(S.day===6&&playT){clearInterval(playT);playT=0;setTimeout(()=>play(false),1400)}};step();playT=setInterval(step,1400)}
 // ---------- prijava ----------
 async function sendReport(e){e.preventDefault();const f=$('report'),n=$('rNote');if(!$('rVrsta').value){n.textContent='Izaberi šta vidiš.';return}

@@ -152,3 +152,9 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 ## Posebne stranice za gradove (od 22.12.2026.)
 - /srbija/<grad>/ za 14 gradova i opština (Beograd, Novi Sad, Niš, Kragujevac, Šabac, Loznica, Ljubovija, Mali Zvornik, Krupanj, Valjevo, Užice, Priboj, Prijepolje, Kraljevo). Ista mapa kao /srbija, ali odmah otvara tu opštinu, ima svoj naslov, opis, canonical i odeljak sa rekama, stanicama i susednim opštinama. Sve su u sitemap.xml.
 - Na Tari se reljef računa u pozadinskom procesu (Web Worker), pa se stranica brže pokreće; meni „Prikaz“ skuplja dugmad za službe, lokaciju i zum.
+
+## Zvanični izvori i tačnost (od 23.12.2026.)
+- `lib/srbija-izvori.mjs`, svakog sata, bez ključeva: upozorenja RHMZ (Meteoalarm, 11 regiona), izveštaj zimske službe Puteva Srbije, vatra sa satelita (NASA FIRMS, 24 h; fabrike iz spiska `IND` se ne računaju). Ako izvor padne, ostaje prethodni podatak: upozorenja i vatra 6 h, putevi 12 h.
+- Magla: `srFog` u `lib/srbija-calc.mjs`, vidljivost ispod 1 km bar 3 sata u danu. Ne ulazi u sloj „Sve“.
+- `lib/srbija-tacnost.mjs`: čuva prognozu za sutra i satna merenja RHMZ (Blobs `srbija-tac`, 60 dana). Rezultat se na sajtu vidi posle 7 celih dana.
+- Tara dobija upozorenja za Zapadnu Srbiju, vatru do 60 km i puteve u okolini kroz `/api/data` (polje `sr`).

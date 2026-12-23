@@ -353,6 +353,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
  body.sheet-open footer{padding-bottom:52vh}
 }
 @media (prefers-reduced-motion:reduce){.mk.hot i::after{animation:none;opacity:.6;transform:scale(1.6)}html{scroll-behavior:auto}}
+.upz{margin:0 0 12px;padding:12px 16px;border:1px solid rgba(255,255,255,.16);border-radius:10px}.upz h5{margin:12px 0 6px;font:500 12px var(--mono);color:var(--mut)}.upz h5:first-child{margin-top:0}.upz p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.82)}.upz p:last-child{margin:0}.upz p[style]{position:relative;padding-left:18px}.upz p[style]::before{content:"";position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:2px;background:var(--c)}.upz b{font-weight:500;color:#fff}.upz .zn{font:400 12px var(--mono);color:var(--mut)}
 </style>
 </head>
 <body>
@@ -413,7 +414,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <p class="sub" id="pSub">Najviši nivo u svih 9 zona</p>
     <div class="days" id="days" role="group" aria-label="Dan"></div>
     <button class="playbtn" id="playBtn" aria-pressed="false">▶ PUSTI 7 DANA</button>
+    <div id="zvan"></div>
     <div class="rows" id="pRows"><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div></div>
+    <div id="okolina"></div>
     <div id="todo"></div>
     <div id="simBox" hidden>
       <div class="pres" role="group" aria-label="Gotovi scenariji"><button data-pre="y2014">MAJ 2014</button><button data-pre="y1896">NOV 1896</button><button data-pre="ros">KIŠA NA SNEG</button><button data-pre="melt">OTAPANJE</button><button data-pre="storm">PLJUSAK</button></div>
@@ -644,7 +647,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <div class="tabbar" role="navigation" aria-label="Brze veze"><a href="#mapa">MAPA</a><a href="#prognoza">7 DANA</a><a href="#istorija">ISTORIJA</a><a href="#pomoc">POMOĆ</a><a class="sos" href="tel:112">112</a></div>
 <footer>
   <div class="wrap">
-    <div>TARA ALARM · Tara · Perućac · Bajina Bašta<br>Podaci: Open-Meteo, GloFAS / Copernicus EMS, RHMZ Srbije, BEWARE / GeolISS, EMSC, USGS, Republički seizmološki zavod, © OpenStreetMap saradnici<br><a href="/srbija/" style="color:inherit">Cela Srbija: opasnosti za svih 183 opštine ›</a></div>
+    <div>TARA ALARM · Tara · Perućac · Bajina Bašta<br>Podaci: Open-Meteo, GloFAS / Copernicus EMS, RHMZ Srbije, BEWARE / GeolISS, Meteoalarm, Putevi Srbije, NASA FIRMS, EMSC, USGS, Republički seizmološki zavod, © OpenStreetMap saradnici<br><a href="/srbija/" style="color:inherit">Cela Srbija: opasnosti za svih 183 opštine ›</a></div>
     <div id="fstat"><span class="dot"></span>Učitavam</div>
   </div>
 </footer>
@@ -1176,8 +1179,19 @@ function selCard(){const back='<button class="btn" data-unsel style="margin-top:
     row('ŠTETA',pill([1,2,3,4][b[6]],['Nema','Manja','Značajna','Totalna'][b[6]]),BWOBJ[b[6]][0].toUpperCase()+BWOBJ[b[6]].slice(1)+(b[5]?'. Procenjeno da ugrožava ljude.':'.'))+
     row('PREPORUKA','',pre[0].toUpperCase()+pre.slice(1))+(S.me?row('OD TEBE',kmTxt(dist(S.me,{lat:b[1],lon:b[0]})),''):'')+
     '</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+(b[8]?'<a class="btn" style="margin-top:10px;height:32px;font-size:10px" target="_blank" rel="noopener" href="https://geoliss.mre.gov.rs/beware/form/detalji_klizista.php?id='+b[8]+'">GEOLISS ›</a>':'')+back+'</div>'}
+// zvanična upozorenja RHMZ (region Zapadna Srbija), vatra sa satelita do 60 km i putevi u okolini
+const UPT={1:'Vetar',2:'Sneg i led',3:'Grmljavina',4:'Magla',5:'Vrućina',6:'Hladnoća',8:'Šumski požar',10:'Kiša',12:'Poplava',13:'Kiša i poplava'},UPL={2:['žuto','#f2c744'],3:['narandžasto','#f08a3e'],4:['crveno','#e5484d']};
+function zvanUI(){const el=$('zvan'),ok=$('okolina');if(!el||!ok)return;ok.innerHTML='';const Z=S.data&&S.data.sr,r=S.res,k=S.day;if(!Z||!r||r.hist||S.scen!=='real'||S.layer==='sim'||S.sel){el.innerHTML='';return}
+  const d=r.dates[k],up=(Z.upoz?Z.upoz.a:[]).filter(x=>UPT[x[1]]&&UPL[x[2]]&&x[3].slice(0,10)<=d&&x[4].slice(0,10)>=d);let h='';
+  if(up.length)h+='<h5>Upozorenje RHMZ · Zapadna Srbija</h5>'+up.map(x=>{const t=(Z.upoz.txt[x[5]]||'').replace(/^[A-ZČĆŽŠĐ ]{4,} - /,'');return '<p style="--c:'+UPL[x[2]][1]+'"><b>'+UPT[x[1]]+', '+UPL[x[2]][0]+'</b>'+(t?'<br>'+esc(t):'')+'</p>'}).join('');
+  el.innerHTML=h?'<div class="upz">'+h+'</div>':'';h='';
+  if(k===0){const P=Z.putevi,F=Z.pozari,KN={odron:'odron',magla:'magla',sneg:'sneg',kamion:'zabrana za šlepere i kamione sa prikolicom'};
+    if(F&&F.ev.length){const n=F.ev.length;h+='<h5>Vatra sa satelita</h5><p>U poslednja 24 sata do 60 km od Tare: '+n+(n%10===1&&n%100!==11?' mesto':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?' mesta':' mesta')+', najbliže na '+Math.min(...F.ev.map(e=>e[5]))+' km. Može biti i spaljivanje na njivi. Vatru prijavi na 193.</p>'}
+    if(P&&(P.r.length||P.nap.length)){const G=new Map();P.r.forEach(x=>{const g=x[1]+' '+x[2];(G.get(g)||G.set(g,[]).get(g)).push(KN[x[0]])});
+      h+='<h5>Putevi u okolini</h5>'+[...G].map(([g,n])=>'<p>'+esc(g.replace(/ - /g,' – '))+': <b>'+n.join(', ')+'</b></p>').join('')+P.nap.map(x=>'<p>'+esc(x.replace(/^Napomena za [^:]+:\s*/,''))+'</p>').join('')+'<p class="zn">Putevi Srbije, '+P.at.slice(8,10).replace(/^0/,'')+'. '+P.at.slice(5,7).replace(/^0/,'')+'. u '+P.at.slice(11,16)+'</p>'}}
+  ok.innerHTML=h?'<div class="upz" style="margin-top:12px">'+h+'</div>':''}
 function panel(){
-  if(!S.res&&S.layer!=='sim')return;
+  if(!S.res&&S.layer!=='sim')return;zvanUI();
   const sim=S.layer==='sim';$('simBox').hidden=!sim;$('days').hidden=sim;$('pRows').hidden=sim;$('playBtn').hidden=sim||!!S.sel;$('todo').hidden=sim||!!S.sel;
   legendUI();syncHash();$('scenBtn').textContent=(S.scen==='real'?'STVARNO':S.scen==='heat'?'PRIMER: SUŠA':S.scen==='rain'?'PRIMER: KIŠA':'ISTORIJA '+S.scen.slice(2,6))+' ▾';
   if(sim){$('pName').textContent='Simulacija poplave';$('pSub').textContent='Podesi kišu, sneg i Drinu. Mapa pokazuje šta bi se izlilo.';simUI();return}

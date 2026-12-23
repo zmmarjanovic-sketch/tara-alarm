@@ -159,3 +159,4 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - `lib/srbija-tacnost.mjs`: čuva prognozu za sutra i satna merenja RHMZ (Blobs `srbija-tac`, 60 dana). Rezultat se na sajtu vidi posle 7 celih dana.
 - Tara dobija upozorenja za Zapadnu Srbiju, vatru do 60 km i puteve u okolini kroz `/api/data` (polje `sr`).
 - Na telefonu su dugački odeljci skraćeni dugmetom (spisak `F` pri kraju skripte), ceo tekst ostaje u stranici. Odeljak „Ko vodi sajt“ (`#ko`) je na obe stranice.
+- Odroni i putevi na mapi: `lib/putevi-geo.mjs` od broja puta i imena mesta iz izveštaja pravi liniju duž puta, po mreži u `lib/putevi-mreza.mjs` (OpenStreetMap, ODbL, decembar 2026). Ako mesto fali, deonica ostaje samo u spisku; mesta se dodaju u `MES`. Lokalni putevi (oznaka OP) nisu u mreži.

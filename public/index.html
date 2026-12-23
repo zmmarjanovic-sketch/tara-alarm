@@ -1165,6 +1165,8 @@ function placeMarkers(){
     b.setAttribute('aria-pressed',S.zone===z.id?'true':'false')});
   // nazivi koji se preklapaju: prikaži samo prvi (izabrana zona uvek)
   const bs=[...el.querySelectorAll('.mk:not([hidden])')].sort((a,b)=>(b.getAttribute('aria-pressed')==='true')-(a.getAttribute('aria-pressed')==='true'));const got=[];
+  // ni preko naslova, dok je naslov na mapi
+  const h1=document.querySelector('.hero-copy h1');if(innerWidth>760&&h1&&!$('mapa').classList.contains('exploring')){const rg=document.createRange();rg.selectNodeContents(h1);got.push(...rg.getClientRects())}
   bs.forEach(b=>{b.classList.remove('nolab');const r=b.querySelector('span').getBoundingClientRect();if(got.some(q=>r.left<q.right+4&&r.right>q.left-4&&r.top<q.bottom+2&&r.bottom>q.top-2))b.classList.add('nolab');else got.push(r)});
 }
 

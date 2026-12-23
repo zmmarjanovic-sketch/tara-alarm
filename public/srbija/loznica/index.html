@@ -336,7 +336,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .helpgrid .card .d{font:500 13px var(--mono);color:#9cc8e6;float:right}
 .helpgrid .card .acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.helpgrid .card .acts .btn{height:32px;font-size:10px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
-.nums a{background:#050505;padding:16px;text-decoration:none;display:block}.nums a b{display:block;font:500 28px var(--mono)}.nums a span{font:500 11px var(--mono);color:var(--mut);letter-spacing:.05em}
+.nums a{background:#050505;padding:16px;text-decoration:none;display:block}.nums a b{display:block;font:500 28px var(--mono)}.nums a span{font:500 13px var(--sans);color:var(--mut);letter-spacing:0}
 .nums a:hover{background:#111}
 #youAre{margin-top:18px}
 @media (max-width:1000px){.helpgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -507,6 +507,7 @@ details.chtab>summary{min-height:44px;margin:0}
 .lnk2{display:inline-flex;align-items:center;min-height:44px;color:#fff;font:500 14px var(--sans);text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
 @media (max-width:760px){.pcols{grid-template-columns:1fr}}
 @media (min-width:1281px){.srh .layers2{max-width:780px}}
+@media (min-width:1101px){.srh .fog{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 24%,rgba(0,0,0,0) 40%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 12%,rgba(0,0,0,0) 95%,#000 100%)}}
 </style>
 </head>
 <body>
@@ -798,7 +799,7 @@ async function load(){
   try{const r=await fetchT('/api/srbija',15000);if(r.ok){const j=await r.json();if(j&&j.d&&j.d.length===OPST.length){S.res=j;S.src='server';S.eq=j.eq||null;S.reke=j.reke||null;return}}}catch(e){}
   try{S.res=await loadDirect();S.src='uživo'}catch(e){S.res=fromSnap(SNAP);S.src='snimak'}
 }
-async function loadGeo(){try{const r=await fetchT('/srbija/opstine.json',15000);if(!r.ok)return;const j=await r.json();if(j.g&&Object.keys(j.g).length>100){GEO=j;S.sh=j.sh||null;buildPaths();draw();ui()}}catch(e){}}
+async function loadGeo(){try{const r=await fetchT('/srbija/opstine.json',15000);if(!r.ok)return;const j=await r.json();if(j.g&&Object.keys(j.g).length>100){GEO=j;GEO.fine=1;S.sh=j.sh||null;buildPaths();draw();ui()}}catch(e){}}
 
 // ---------- mapa: isti izgled kao Tara (reljef, reke, zone rizika, magla van granice) ----------
 const K=Math.cos(44.2*Math.PI/180),VB=[0,0,Math.round((23.1-18.75)*K*100),Math.round((46.25-41.8)*100)];
@@ -822,7 +823,7 @@ function buildPaths(){
 function fitBox(){const r=cv.getBoundingClientRect(),W=r.width,H=r.height,mb=cv.parentNode;
   if(getComputedStyle(mb).position!=='absolute'){const L=document.querySelector('.srh .layers2'),lb=L?L.getBoundingClientRect().bottom-r.top:60;return [10,Math.max(40,lb+10),W-10,H-10]}
   const pa=document.querySelector('.hero .panel'),pr=pa.getBoundingClientRect().left-r.left-24;
-  const left=Math.min(Math.max(W*.3,380),pr-360);return [left,78,pr,H-18]}
+  const left=Math.min(Math.max(W*.3,380),pr-360);return [left,Math.min(132,H*.16),pr,H-22]}
 function fit(keep){const r=cv.getBoundingClientRect();V.dpr=Math.min(2,devicePixelRatio||1);V.W=r.width;V.H=r.height;
   cv.width=Math.round(V.W*V.dpr);cv.height=Math.round(V.H*V.dpr);if(!V.W||!V.H)return;
   const b=fitBox();V.box=b;V.s0=Math.max(.05,Math.min((b[2]-b[0])/VB[2],(b[3]-b[1])/VB[3]));
@@ -830,13 +831,34 @@ function fit(keep){const r=cv.getBoundingClientRect();V.dpr=Math.min(2,devicePix
   draw()}
 function clampV(){const m=80,x0=V.tx,x1=V.tx+VB[2]*V.s,y0=V.ty,y1=V.ty+VB[3]*V.s;
   if(x1<m)V.tx+=m-x1;if(x0>V.W-m)V.tx-=x0-(V.W-m);if(y1<m)V.ty+=m-y1;if(y0>V.H-m)V.ty-=y0-(V.H-m)}
-function zoomAt(f,cx,cy){const z=Math.max(1,Math.min(10,V.z*f));f=z/V.z;if(f===1)return;V.z=z;V.s*=f;V.tx=cx-(cx-V.tx)*f;V.ty=cy-(cy-V.ty)*f;if(z===1){fit();touchMode();return}clampV();draw();touchMode()}
+function zoomAt(f,cx,cy){const z=Math.max(1,Math.min(10,V.z*f));f=z/V.z;if(f===1)return;V.z=z;V.s*=f;V.tx=cx-(cx-V.tx)*f;V.ty=cy-(cy-V.ty)*f;if(z===1){fit();touchMode();return}clampV();draw();touchMode();reliefHD()}
 function touchMode(){cv.style.touchAction=V.z>1.02?'none':'pan-y';$('mapa').classList.toggle('exploring',V.z>1.02&&V.W>1100)}
 
-// reljef iz digitalnog modela terena (AWS Terrain Tiles, SRTM), isti kao na Tari, samo grublji
-async function loadRelief(){
-  const z=7,T=256,N=2**z,tx=lon=>(lon+180)/360*N,ty=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N};
-  const x0=Math.floor(tx(EXT.lon0)),x1=Math.floor(tx(EXT.lon1)),y0=Math.floor(ty(EXT.lat1)),y1=Math.floor(ty(EXT.lat0));
+// reljef iz digitalnog modela terena (AWS Terrain Tiles, SRTM): ravnice zelene, brda maslinasta, planine tople i svetle.
+// Računa se u pozadini (Web Worker). Na zumu se učita dvostruko oštriji, samo za Srbiju.
+function srRelief(P){const {mos,MW,MH,x0,y0,N,w,h,res,X0,Y0,K,rim}=P,T=256;
+  const tx=lon=>(lon+180)/360*N,ty=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N},e=new Float32Array(w*h);
+  for(let j=0;j<h;j++){const lat=46.25-(Y0+j*res)/100,py=ty(lat)*T-y0*T;for(let i=0;i<w;i++){const lon=18.75+(X0+i*res)/(K*100),px=tx(lon)*T-x0*T;
+    const ix=Math.max(0,Math.min(MW-2,px|0)),iy=Math.max(0,Math.min(MH-2,py|0)),fx=px-ix,fy=py-iy,q=iy*MW+ix;
+    e[j*w+i]=mos[q]*(1-fx)*(1-fy)+mos[q+1]*fx*(1-fy)+mos[q+MW]*(1-fx)*fy+mos[q+MW+1]*fx*fy}}
+  // prosečna visina okoline (oko 6 km): doline potamne, grebeni posvetle
+  const R=Math.max(2,Math.round(5.5/res)),A=new Float32Array(w*h),B=new Float32Array(w*h),n=2*R+1;
+  for(let y=0;y<h;y++){let s=0;for(let x=-R;x<=R;x++)s+=e[y*w+Math.max(0,Math.min(w-1,x))];for(let x=0;x<w;x++){A[y*w+x]=s/n;s+=e[y*w+Math.min(w-1,x+R+1)]-e[y*w+Math.max(0,x-R)]}}
+  for(let x=0;x<w;x++){let s=0;for(let y=-R;y<=R;y++)s+=A[Math.max(0,Math.min(h-1,y))*w+x];for(let y=0;y<h;y++){B[y*w+x]=s/n;s+=A[Math.min(h-1,y+R+1)*w+x]-A[Math.max(0,y-R)*w+x]}}
+  const S=[[0,24,42,38],[90,30,50,40],[220,42,60,42],[450,58,70,48],[800,78,80,58],[1200,100,97,78],[1700,124,119,104],[2300,152,147,134],[3000,176,172,162]],D=new Uint8ClampedArray(w*h*4),pm=res*1110,ex=5;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=y*w+x,v=e[q],xl=e[y*w+Math.max(0,x-1)],xr=e[y*w+Math.min(w-1,x+1)],yu=e[Math.max(0,y-1)*w+x],yd=e[Math.min(h-1,y+1)*w+x],o=q*4;
+    if(v<=1&&xl<=1&&xr<=1){D[o]=8;D[o+1]=17;D[o+2]=24;D[o+3]=255;continue}
+    const nx=-(xr-xl)/(2*pm)*ex,ny=-(yd-yu)/(2*pm)*ex,l=Math.hypot(nx,ny,1),s1=Math.max(0,(-.6*nx-.6*ny+.53)/l),s2=Math.max(0,(-.86*ny+.5)/l),loc=Math.max(-.32,Math.min(.32,(v-B[q])/700));
+    const sh=.42+(s1*.95+s2*.35)*.95+loc;let k=1;while(k<S.length-1&&v>S[k][0])k++;const a=S[k-1],b=S[k],f=Math.max(0,Math.min(1,(v-a[0])/(b[0]-a[0])));
+    D[o]=(a[1]+(b[1]-a[1])*f)*sh;D[o+1]=(a[2]+(b[2]-a[2])*f)*sh;D[o+2]=(a[3]+(b[3]-a[3])*f)*sh;D[o+3]=255}
+  // ivice slike se stope u crno
+  if(rim){const F=Math.round(70/res);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const m=Math.min(x,y,w-1-x,h-1-y);if(m<F)D[(y*w+x)*4+3]=255*(m/F)**1.5}}
+  return {e,D}}
+const RWK=(()=>{try{const w=new Worker(URL.createObjectURL(new Blob(['const f='+srRelief.toString()+';onmessage=e=>{const r=f(e.data);postMessage(r,[r.e.buffer,r.D.buffer])}'],{type:'text/javascript'})));return w}catch(e){return null}})();
+const reliefRun=(P)=>new Promise(res=>{if(!RWK)return res(srRelief(P));const t=setTimeout(()=>res(srRelief(P)),20000);RWK.onmessage=e=>{clearTimeout(t);res(e.data)};RWK.onerror=()=>{clearTimeout(t);res(srRelief(P))};RWK.postMessage(P)});
+async function reliefTiles(z,box,res,rim){
+  const T=256,N=2**z,tx=lon=>(lon+180)/360*N,ty=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N};
+  const x0=Math.floor(tx(box.lon0)),x1=Math.floor(tx(box.lon1)),y0=Math.floor(ty(box.lat1)),y1=Math.floor(ty(box.lat0));
   const MW=(x1-x0+1)*T,MH=(y1-y0+1)*T,mos=new Float32Array(MW*MH);
   const c2=document.createElement('canvas');c2.width=T;c2.height=T;const g2=c2.getContext('2d',{willReadFrequently:true});
   const jobs=[];for(let b=y0;b<=y1;b++)for(let a=x0;a<=x1;a++)jobs.push([a,b]);let k=0;
@@ -845,24 +867,21 @@ async function loadRelief(){
     const bm=await createImageBitmap(await r.blob());g2.drawImage(bm,0,0);const d=g2.getImageData(0,0,T,T).data,ox=(a-x0)*T,oy=(b-y0)*T;
     for(let j=0;j<T;j++)for(let i=0;i<T;i++){const o=(j*T+i)*4;mos[(oy+j)*MW+ox+i]=d[o]*256+d[o+1]+d[o+2]/256-32768}}};
   await Promise.all([worker(),worker(),worker(),worker()]);
-  const res=.55,[X0,Y0]=P(EXT.lat1,EXT.lon0),[X1,Y1]=P(EXT.lat0,EXT.lon1),w=Math.round((X1-X0)/res),h=Math.round((Y1-Y0)/res),e=new Float32Array(w*h);
-  for(let j=0;j<h;j++){const lat=46.25-(Y0+j*res)/100,py=ty(lat)*T-y0*T;for(let i=0;i<w;i++){const lon=18.75+(X0+i*res)/(K*100),px=tx(lon)*T-x0*T;
-    const ix=Math.max(0,Math.min(MW-2,px|0)),iy=Math.max(0,Math.min(MH-2,py|0)),fx=px-ix,fy=py-iy,q=iy*MW+ix;
-    e[j*w+i]=mos[q]*(1-fx)*(1-fy)+mos[q+1]*fx*(1-fy)+mos[q+MW]*(1-fx)*fy+mos[q+MW+1]*fx*fy}}
-  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),D=im.data,L=[-.6,-.6,.53],pm=res*1110,ex=4;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=e[y*w+x],xl=e[y*w+Math.max(0,x-1)],xr=e[y*w+Math.min(w-1,x+1)],yu=e[Math.max(0,y-1)*w+x],yd=e[Math.min(h-1,y+1)*w+x];
-    const o=(y*w+x)*4;if(v<=1&&xl<=1&&xr<=1){D[o]=8;D[o+1]=17;D[o+2]=24;D[o+3]=255;continue}
-    const nx=-(xr-xl)/(2*pm)*ex,ny=-(yd-yu)/(2*pm)*ex,sh=Math.max(0,(nx*L[0]+ny*L[1]+L[2])/Math.hypot(nx,ny,1));
-    const t=Math.max(0,Math.min(1,(v-40)/1500));let r=10+t*40,gg=14+t*44,b=13+t*34;const kk=.5+sh*1.25;r*=kk;gg*=kk;b*=kk;
-    const band=Math.floor(v/200),bl=Math.floor(xl/200),bu=Math.floor(yu/200);if(band!==bl||band!==bu){const a=band%5===0?14:5;r+=a;gg+=a;b+=a}
-    D[o]=r;D[o+1]=gg;D[o+2]=b;D[o+3]=255}
-  g.putImageData(im,0,0);
+  const [X0,Y0]=P(box.lat1,box.lon0),[X1,Y1]=P(box.lat0,box.lon1),w=Math.round((X1-X0)/res),h=Math.round((Y1-Y0)/res);
+  const r=await reliefRun({mos,MW,MH,x0,y0,N,w,h,res,X0,Y0,K,rim}),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').putImageData(new ImageData(r.D,w,h),0,0);
+  return {c,x:X0,y:Y0,w:X1-X0,h:Y1-Y0,e:r.e,pw:w,ph:h,res}}
+let RHD=null,RHDT=0;
+async function loadRelief(){
+  const r=await reliefTiles(7,EXT,.55,true),{e,pw:w,ph:h,res}=r,pm=res*1110;
   // padine sklone klizanju: strmije od 8%, smeđe, jače što je strmije
   // nagibi se računaju tek kad se otvori sloj Klizišta
   let SLC=null;const slope=()=>{if(SLC)return SLC;const sc=document.createElement('canvas');sc.width=w;sc.height=h;const sg=sc.getContext('2d'),si=sg.createImageData(w,h),SD=si.data;
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const q=y*w+x,sl=Math.hypot(e[q+1]-e[q-1],e[q+w]-e[q-w])/(2*pm)*100;if(sl<8||e[q]<=1)continue;const o=q*4;SD[o]=205;SD[o+1]=125;SD[o+2]=62;SD[o+3]=Math.min(235,60+(sl-8)*9)}
   sg.putImageData(si,0,0);return SLC=sc};
-  REL={c,x:X0,y:Y0,w:X1-X0,h:Y1-Y0,e,pw:w,ph:h,res,get slope(){return slope()}};draw();if(typeof floodTerrain==='function')floodTerrain()}
+  REL={...r,get slope(){return slope()}};draw();if(typeof floodTerrain==='function')floodTerrain();reliefHD()}
+// oštriji reljef za Srbiju, tek kad neko zumira (oko 20 pločica); na štednji podataka se preskače
+function reliefHD(){if(RHD||RHDT||!REL||V.z<1.7||(navigator.connection&&navigator.connection.saveData))return;RHDT=1;
+  reliefTiles(8,{lon0:18.7,lon1:23.1,lat0:41.8,lat1:46.25},.3,false).then(r=>{RHD=r;r.e=null;draw()}).catch(()=>{RHDT=0})}
 
 // temperatura: neprekidna skala od -20 (tamnoplavo) do +40 °C (tamnocrveno)
 const TST=[[-20,[40,62,160]],[-10,[58,112,214]],[0,[150,200,235]],[10,[236,226,150]],[20,[242,160,62]],[30,[224,70,46]],[40,[140,16,36]]];
@@ -880,18 +899,17 @@ const snowD=i=>{const v=S.res&&S.res.d[i]&&S.res.d[i][S.k];return v&&v[25]!=null
 function draw(){if(!PATHS||!(V.s>0)||!cv.width)return;const {s,tx,ty,dpr}=V,px=1/s;
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.setTransform(s*dpr,0,0,s*dpr,tx*dpr,ty*dpr);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  if(REL){ctx.drawImage(REL.c,REL.x,REL.y,REL.w,REL.h);
-    const F=70,fade=(x0,y0,x1,y1)=>{const gr=ctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(Math.min(x0,x1),Math.min(y0,y1),Math.abs(x1-x0)||REL.w,Math.abs(y1-y0)||REL.h)};
-    fade(REL.x,REL.y,REL.x+F,REL.y);fade(REL.x+REL.w,REL.y,REL.x+REL.w-F,REL.y);fade(REL.x,REL.y,REL.x,REL.y+F);fade(REL.x,REL.y+REL.h,REL.x,REL.y+REL.h-F)}
+  if(REL){ctx.drawImage(REL.c,REL.x,REL.y,REL.w,REL.h);if(RHD&&V.z>1.5){ctx.save();ctx.clip(ALLP);ctx.drawImage(RHD.c,RHD.x,RHD.y,RHD.w,RHD.h);ctx.restore()}}
   else{ctx.fillStyle='#121816';ctx.fill(ALLP)}
   // zone rizika: isto kao Tara (sjaj preko reljefa)
   if(S.l==='temp'&&S.res){OPST.forEach((_,i)=>{const c=tCol(tVal(i));if(!c)return;ctx.fillStyle=c;ctx.globalAlpha=.62;ctx.fill(PATHS[i])});ctx.globalAlpha=1;
     const fr=new Path2D();let nf=0;OPST.forEach((_,i)=>{const m=tMin(i);if(m!=null&&m<=0){fr.addPath(PATHS[i]);nf++}});
     if(nf){const pt=frostPat();if(pt.setTransform)pt.setTransform(new DOMMatrix().scale(1/s));ctx.fillStyle=pt;ctx.globalAlpha=S.tm==='min'?.55:.35;ctx.fill(fr);ctx.globalAlpha=1}}
   else if(S.res||S.l==='eq'){const by=[[],[],[],[],[],[]];OPST.forEach((_,i)=>{const l=lv(i,S.k,S.l);if(l>=1)by[l].push(i)});
-    const A=[0,.1,.26,.34,.42,.5];
+    const A=[0,.05,.34,.42,.5,.58];
     for(let l=1;l<=5;l++){if(!by[l].length)continue;const p=new Path2D();by[l].forEach(i=>p.addPath(PATHS[i]));ctx.fillStyle=COLH[l];
-      ctx.globalCompositeOperation='screen';ctx.globalAlpha=A[l];ctx.fill(p);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=A[l]*.8;ctx.fill(p);ctx.globalAlpha=1}}
+      ctx.globalCompositeOperation='screen';ctx.globalAlpha=A[l]*.6;ctx.fill(p);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=A[l];ctx.fill(p);
+      if(l>1){ctx.globalAlpha=.7;ctx.strokeStyle=COLH[l];ctx.lineWidth=1.1*px;ctx.stroke(p)}ctx.globalAlpha=1}}
   if(S.l==='slide'&&REL&&REL.slope&&S.res){ctx.save();ctx.globalAlpha=.42;ctx.drawImage(REL.slope,REL.x,REL.y,REL.w,REL.h);ctx.restore();
     [2,3,4,5].forEach(l=>{const p=new Path2D();let n=0;OPST.forEach((_,i)=>{if(lv(i,S.k,'slide')===l){p.addPath(PATHS[i]);n++}});if(!n)return;ctx.save();ctx.clip(p);ctx.globalAlpha=[0,0,.55,.7,.85,1][l];ctx.drawImage(REL.slope,REL.x,REL.y,REL.w,REL.h);ctx.restore()})}
   if((S.l==='snow'||S.l==='temp')&&S.res){const pt=snowPat();if(pt.setTransform)pt.setTransform(new DOMMatrix().scale(1/s));
@@ -899,7 +917,7 @@ function draw(){if(!PATHS||!(V.s>0)||!cv.width)return;const {s,tx,ty,dpr}=V,px=1
   if(S.l==='snow'&&S.res){const ip=icePat();if(ip.setTransform)ip.setTransform(new DOMMatrix().scale(1/s));OPST.forEach((_,i)=>{const v=S.res.d[i]&&S.res.d[i][S.k];if(!v||(v[23]||0)<2)return;ctx.globalAlpha=v[23]>=3?.9:.7;ctx.fillStyle=ip;ctx.fill(PATHS[i])});ctx.globalAlpha=1}
   // reke
   const wl=S.res&&(S.l==='rain'||S.l==='all')?Math.max(...OPST.map((_,i)=>lv(i,S.k,'rain'))):1;
-  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=wl>=3?'rgba(140,190,225,.85)':'rgba(120,174,208,.7)';
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=wl>=3?'rgba(150,205,240,.95)':'rgba(126,184,220,.85)';
   ctx.lineWidth=.9*px*Math.min(1.6,Math.sqrt(V.z));ctx.stroke(RP.m);ctx.lineWidth=2*px*Math.min(1.8,Math.sqrt(V.z));ctx.stroke(RP.b);
   // simulacija poplave: reke u oblasti kiše nabujaju (deblje i svetlije, više kiše = šire)
   if(S.l==='flood'&&typeof FL!=='undefined'){const f=Math.max(0,Math.min(1,(FL.mm*(FL.wet?1.3:.8)-40)/220)),zz=Math.min(1.8,Math.sqrt(V.z));
@@ -907,8 +925,10 @@ function draw(){if(!PATHS||!(V.s>0)||!cv.width)return;const {s,tx,ty,dpr}=V,px=1
     ctx.strokeStyle='rgba(120,180,240,.28)';ctx.lineWidth=(2+10*f)*px*zz;ctx.stroke(RP.b);ctx.lineWidth=(1+5*f)*px*zz;ctx.stroke(RP.m);
     ctx.strokeStyle='rgba(170,215,250,.95)';ctx.lineWidth=(2+4*f)*px*zz;ctx.stroke(RP.b);ctx.lineWidth=(1+2*f)*px*zz;ctx.stroke(RP.m);ctx.restore()}
   // van Srbije zatamnjeno, granice opština tačkasto
-  ctx.fillStyle='rgba(0,0,0,.58)';ctx.fill(OUTP,'evenodd');
-  ctx.strokeStyle='rgba(255,255,255,'+(V.z>1.5?.2:.13)+')';ctx.lineWidth=.8*px;ctx.setLineDash([2*px,3*px]);ctx.stroke(ALLP);ctx.setLineDash([]);
+  ctx.fillStyle='rgba(0,0,0,.66)';ctx.fill(OUTP,'evenodd');
+  // ivica Srbije: crta se samo spoljna polovina linije, pa unutrašnje granice ostaju tanke
+  if(GEO.fine){ctx.save();ctx.clip(OUTP,'evenodd');ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=16*px;ctx.stroke(ALLP);ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=8*px;ctx.stroke(ALLP);ctx.strokeStyle='rgba(236,240,232,.85)';ctx.lineWidth=2.4*px;ctx.stroke(ALLP);ctx.restore()}
+  ctx.strokeStyle='rgba(255,255,255,'+(V.z>1.5?.26:.16)+')';ctx.lineWidth=.8*px;ctx.setLineDash([2*px,3*px]);ctx.stroke(ALLP);ctx.setLineDash([]);
   if(HOV!=null&&HOV!==S.sel){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.2*px;ctx.stroke(PATHS[HOV])}
   if(S.sel!=null){ctx.strokeStyle='#fff';ctx.lineWidth=2.2*px;ctx.stroke(PATHS[S.sel])}
   drawExtra(px);
@@ -1481,11 +1501,11 @@ addEventListener('scroll',()=>$('nav').classList.toggle('solid',scrollY>20),{pas
 (async function init(){
   $('srList').innerHTML=OPST.map(o=>'<option value="'+esc(o[1])+'">').join('');
   {let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(rivChart,200)})}
-  readHash();if(PRE&&S.sel==null&&IDX[PRE]!=null)S.sel=IDX[PRE];buildPaths();fit();if(PRE&&S.sel!=null&&V.W){const o=OPST[S.sel],[x,y]=P(o[2],o[3]);zoomAt(2.6,V.tx+x*V.s,V.ty+y*V.s);centerOn(S.sel)}ui();loadRelief().catch(()=>{});
+  readHash();if(PRE&&S.sel==null&&IDX[PRE]!=null)S.sel=IDX[PRE];buildPaths();fit();if(PRE&&S.sel!=null&&V.W){const o=OPST[S.sel],[x,y]=P(o[2],o[3]);zoomAt(2.6,V.tx+x*V.s,V.ty+y*V.s);centerOn(S.sel)}ui();loadRelief().catch(()=>{});loadGeo();
   await load();if(!/[#&]d=/.test(location.hash)&&S.res){const t=S.res.dates.indexOf(belDay());if(t>0)S.k=t}
   if(!S.eq)S.eq=await loadEqDirect().catch(()=>null);
   if(S.l==='air'&&!airOK(S.k))S.k=0;ui();
-  loadGeo();if(S._hq)histLoad(S._hq);
+  if(S._hq)histLoad(S._hq);
 })();
 
 // telefon: dugački odeljci su skraćeni, ceo tekst je u stranici i otvara se dugmetom

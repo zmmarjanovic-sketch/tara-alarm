@@ -893,7 +893,7 @@ function reliefCompute(P){const {w,h,RS,MX0,MY0,HD,DEM}=P;
     const nx=-dzx*2.2,ny=-dzy*2.2,nz=1,nl=Math.hypot(nx,ny,nz);
     let sh=(nx*L[0]+ny*L[1]+nz*L[2])/nl;sh=Math.max(0,sh);
     const t=Math.max(0,Math.min(1,(e-200)/1350));
-    let r=10+t*40,gg=14+t*44,b=13+t*34;const k=.35+sh*1.15;r*=k;gg*=k;b*=k;
+    const SC=[[200,26,46,38],[450,42,60,42],[800,62,74,50],[1100,82,86,62],[1550,118,114,96]];let sk=1;while(sk<4&&e>SC[sk][0])sk++;const sa=SC[sk-1],sb=SC[sk],sf=Math.max(0,Math.min(1,(e-sa[0])/(sb[0]-sa[0])));let r=sa[1]+(sb[1]-sa[1])*sf,gg=sa[2]+(sb[2]-sa[2])*sf,b=sa[3]+(sb[3]-sa[3])*sf;const k=.35+sh*1.15;r*=k;gg*=k;b*=k;
     const band=Math.floor(e/100),bl=Math.floor(xl/100),bu=Math.floor(yu/100);
     if(band!==bl||band!==bu){const a=band%5===0?16:6;r+=a;gg+=a;b+=a}
     const o=(y*w+x)*4;D[o]=r;D[o+1]=gg;D[o+2]=b;D[o+3]=255}

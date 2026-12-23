@@ -68,6 +68,7 @@ nav.solid{background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop
 .fog{position:absolute;inset:0;pointer-events:none;background:
  linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.92) 88%,#000 100%),
  radial-gradient(120% 90% at 65% 40%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+.pbi{width:12px;height:12px;fill:currentColor;margin-right:8px;vertical-align:-1px}
 .markers{position:absolute;inset:0;pointer-events:none}
 .mk{position:absolute;transform:translate(-7px,-7px);pointer-events:auto;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:#fff}
 .mk i{width:14px;height:14px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 0 3px rgba(0,0,0,.55);position:relative;flex:none}
@@ -416,7 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <h3 id="pName">Ceo kraj</h3>
     <p class="sub" id="pSub">Najviši nivo u svih 9 zona</p>
     <div class="days" id="days" role="group" aria-label="Dan"></div>
-    <button class="playbtn" id="playBtn" aria-pressed="false">▶ PUSTI 7 DANA</button>
+    <button class="playbtn" id="playBtn" aria-pressed="false"><svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6 10 6l-7 4.4z"/></svg>PUSTI 7 DANA</button>
     <div id="zvan"></div>
     <div class="rows" id="pRows"><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div><div class="row"><span class="sk"></span></div></div>
     <div id="okolina"></div>
@@ -1714,7 +1715,7 @@ async function share(){syncHash();const url=location.href,txt='Tara Alarm: rizik
   try{await navigator.clipboard.writeText(url);flash('Link je kopiran')}catch(e){flash('Kopiraj adresu iz pregledača')}}
 function flash(t){const b=$('shareBtn');const o=b.textContent;b.textContent=t.toUpperCase();setTimeout(()=>b.textContent=o,1800)}
 // ---------- animacija 7 dana ----------
-let playT=0;function play(on){clearInterval(playT);playT=0;$('playBtn').setAttribute('aria-pressed',!!on);$('playBtn').textContent=on?'■ ZAUSTAVI':'▶ PUSTI 7 DANA';
+let playT=0;function play(on){clearInterval(playT);playT=0;$('playBtn').setAttribute('aria-pressed',!!on);$('playBtn').innerHTML=on?'<svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5h7v7h-7z"/></svg>ZAUSTAVI':'<svg class="pbi" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6 10 6l-7 4.4z"/></svg>PUSTI 7 DANA';
   if(!on)return;S.day=-1;const step=()=>{S.day=(S.day+1)%7;panel();render();youUI();if(S.day===6&&playT){clearInterval(playT);playT=0;setTimeout(()=>play(false),1400)}};step();playT=setInterval(step,1400)}
 // ---------- prijava ----------
 async function sendReport(e){e.preventDefault();const f=$('report'),n=$('rNote');if(!$('rVrsta').value){n.textContent='Izaberi šta vidiš.';return}

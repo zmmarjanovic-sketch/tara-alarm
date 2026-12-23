@@ -158,3 +158,4 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Magla: `srFog` u `lib/srbija-calc.mjs`, vidljivost ispod 1 km bar 3 sata u danu. Ne ulazi u sloj „Sve“.
 - `lib/srbija-tacnost.mjs`: čuva prognozu za sutra i satna merenja RHMZ (Blobs `srbija-tac`, 60 dana). Rezultat se na sajtu vidi posle 7 celih dana.
 - Tara dobija upozorenja za Zapadnu Srbiju, vatru do 60 km i puteve u okolini kroz `/api/data` (polje `sr`).
+- Na telefonu su dugački odeljci skraćeni dugmetom (spisak `F` pri kraju skripte), ceo tekst ostaje u stranici. Odeljak „Ko vodi sajt“ (`#ko`) je na obe stranice.

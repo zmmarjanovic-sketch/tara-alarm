@@ -160,3 +160,7 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Tara dobija upozorenja za Zapadnu Srbiju, vatru do 60 km i puteve u okolini kroz `/api/data` (polje `sr`).
 - Na telefonu su dugački odeljci skraćeni dugmetom (spisak `F` pri kraju skripte), ceo tekst ostaje u stranici. Odeljak „Ko vodi sajt“ (`#ko`) je na obe stranice.
 - Odroni i putevi na mapi: `lib/putevi-geo.mjs` od broja puta i imena mesta iz izveštaja pravi liniju duž puta, po mreži u `lib/putevi-mreza.mjs` (OpenStreetMap, ODbL, decembar 2026). Ako mesto fali, deonica ostaje samo u spisku; mesta se dodaju u `MES`. Lokalni putevi (oznaka OP) nisu u mreži.
+- Granice: `lib/granice.mjs` čita AMSS-ovu mapu prohodnosti svakog sata. Uslovi AMSS-a dozvoljavaju nekomercijalnu upotrebu; ako sajt dobije reklame, traži pisanu saglasnost.
+- Istorija odrona: `lib/odroni-istorija.mjs`, Blobs ključ `srbija-odroni`, čuva 400 dana. Spisak se prikazuje posle 7 dana. Ne briši ovaj ključ, stari dani se ne mogu nadoknaditi.
+- Poplavne zone: `public/srbija/plavne.png` (Copernicus GloFAS v2.1.2, dubina za povratni period 100 godina, CC BY 4.0, bez nasipa). Udeo opštine u zoni je u `plavne.json` izvora stranice.
+- Moja ruta: `public/srbija/mreza.json` je mreža puteva iz OpenStreetMapa (decembar 2026); put se računa u pregledaču.

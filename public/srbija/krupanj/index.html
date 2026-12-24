@@ -544,11 +544,29 @@ details.chtab>summary{min-height:44px;margin:0}
 .tmode button:focus-visible{outline:2px solid #fff;outline-offset:-4px}.tmode button[aria-pressed=true]:focus-visible{outline-color:#000}
 @media (max-width:760px){.srh .srleg:has(.tmode){width:268px;max-width:268px}}
 .gfold{margin:12px 0 0}.gfold>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:500 14px/1.4 var(--sans);cursor:pointer}
-.opf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:24px 0 8px;max-width:900px}.opf dt{font:400 13px/1.45 var(--sans);color:var(--mut)}.opf dd{margin:0 0 4px;font:500 22px/1.25 var(--sans);font-variant-numeric:tabular-nums}.opf div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .gfold>summary::-webkit-details-marker{display:none}.gfold>summary::after{content:"+";font:400 20px/1 var(--sans);color:var(--mut)}.gfold[open]>summary::after{content:"−"}
-#kraj .intro{margin-bottom:12px}#kraj .opf+.note{margin:20px 0 0;max-width:none}#kraj .scroll{margin-top:0}
+#kraj .intro{margin-bottom:12px}#kraj .scroll{margin-top:0}
 .oph a{color:#fff;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
-@media (max-width:760px){.opf{grid-template-columns:1fr;gap:16px}}
+/* tabele: mirno je tiho, povišeno se vidi */
+.dot.lo{width:6px;height:6px;opacity:.4}
+#srReke th:nth-child(2),#srReke td:nth-child(2){text-align:left}
+.band h2{max-width:none}.band .note{max-width:62ch;font-size:13px;line-height:1.5}.band .btn+.scroll{margin-top:24px}#srMore{margin-top:16px}
+/* ključ karte: jedan red po sloju, sa istom oznakom kao na mapi */
+.kljuc{margin:24px 0 20px;border-top:1px solid var(--line)}.kljuc>div{display:grid;grid-template-columns:44px 180px minmax(0,1fr) max-content;gap:0 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.kljuc h3{font:500 17px/1.4 var(--sans);margin:0}.kljuc p{margin:0;max-width:68ch;font-size:15px;line-height:1.55;color:var(--mut)}.kljuc .lnk{color:#fff;font:500 14px var(--sans);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+.kljuc i{display:block;width:44px;height:24px;margin:0;border-radius:3px;align-self:start}
+.kljuc .kv{height:4px;margin-top:10px;background:#6fb3dc}.kljuc .kp{background:#e98b3a}.kljuc .kk{background:linear-gradient(90deg,#d9c26a 50%,#e98b3a 50%)}.kljuc .km{border-radius:12px;background:#b4c0c3}
+.kljuc .kw{background:repeating-linear-gradient(0deg,rgba(255,255,255,.8) 0 1.5px,transparent 1.5px 8px)}.kljuc .ka{background:#e5484d}.kljuc .kz{width:24px;border-radius:50%;margin-left:10px;border:2px solid #fff}
+/* granice nivoa */
+.prag{border-collapse:collapse;width:100%;max-width:900px;font-variant-numeric:tabular-nums}.prag th,.prag td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);text-align:left;font:400 15px/1.4 var(--sans);white-space:nowrap}.prag thead th{font:500 13px var(--sans);color:var(--mut)}.prag thead i{display:block;width:44px;height:6px;border-radius:2px;background:var(--c);margin-bottom:8px}.prag small{color:var(--mut);font-size:13px;margin-left:6px}
+.mtx{max-width:900px;margin-top:28px}.mtx>p{max-width:62ch;margin:0 0 16px;color:rgba(255,255,255,.86)}.mtx .gfold{margin:0;border-top:1px solid var(--line)}.mtx .gfold p{margin:0 0 20px;max-width:68ch;font-size:15px;line-height:1.6;color:var(--mut)}
+.opr{border-collapse:collapse;margin:24px 0 8px;max-width:900px;width:100%}.opr th,.opr td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline;font:400 15px/1.45 var(--sans)}.opr th{width:240px;color:var(--mut)}
+@media (max-width:1000px){.kljuc>div{grid-template-columns:44px minmax(0,1fr) max-content;gap:6px 16px}.kljuc p{grid-column:2/-1;grid-row:2}}
+@media (max-width:760px){.kljuc .lnk{min-height:44px;display:inline-flex;align-items:center;font-size:0}.kljuc .lnk::before{content:"Na mapi";font-size:14px}.kljuc>div{align-items:center;padding:8px 0 16px}.prag th,.prag td{font-size:14px;padding-right:12px}.prag tbody th{white-space:normal;min-width:112px}.prag small{display:block;margin:0}.prag thead i{width:28px}.opr th,.opr td{display:block;width:auto}.opr th{border:0;padding:12px 0 0;font-size:13px}.opr td{padding:2px 0 12px}}
+.olist a,.oppages a,.olist a:hover,.oppages a:hover{border:0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}.olist a:hover,.oppages a:hover{text-decoration-color:#fff}
+.prag thead th{vertical-align:bottom}
+.srtab .lom{opacity:.5}
+@media (max-width:760px){.kljuc i{align-self:center}.kljuc .kv{margin-top:0}.prag thead th{white-space:normal;font-size:12px;line-height:1.25}.prag th,.prag td{padding-right:8px}.prag tbody th{min-width:96px}}
 </style>
 </head>
 <body>
@@ -558,7 +576,7 @@ details.chtab>summary{min-height:44px;margin:0}
     TARA ALARM <span class="srtag">SRBIJA</span>
   </a>
   <div class="seg navlinks" role="navigation" aria-label="Sekcije">
-    <a href="#mapa">Mapa</a><a href="#kraj">Krupanj</a><a href="#opstine">Opštine</a><a href="#reke">Reke</a><a href="#putevi">Putevi</a><a href="#zemljotresi">Zemljotresi</a><a href="#model">Kako radi</a><a href="/">Tara i Bajina Bašta ›</a>
+    <a href="#mapa">Mapa</a><a href="#kraj">Krupanj</a><a href="#opstine">Opštine</a><a href="#reke">Reke</a><a href="#putevi">Putevi</a><a href="#zemljotresi">Zemljotresi</a><a href="#model">Kako radi</a><a href="/">Tara i Bajina Bašta</a>
   </div>
 </nav>
 
@@ -586,7 +604,7 @@ details.chtab>summary{min-height:44px;margin:0}
     <p class="lede" id="srLede"></p>
 
     <div class="you srsearch"><input id="srQ" list="srList" placeholder="Nađi grad ili opštinu…" autocomplete="off" aria-label="Pretraga opština"><datalist id="srList"></datalist><button class="btn" id="srLoc" type="button">MOJA LOKACIJA</button></div>
-    <div class="btn-pair"><a class="btn w" href="#opstine">SVE OPŠTINE ›</a><button class="btn" type="button" data-gol="ruta">MOJA RUTA ›</button></div>
+    <div class="btn-pair"><a class="btn w" href="#opstine">SVE OPŠTINE</a><button class="btn" type="button" data-gol="ruta">MOJA RUTA</button></div>
     <div class="stamp" id="srStamp"></div>
   </div>
   <aside class="panel" aria-live="polite">
@@ -600,12 +618,12 @@ details.chtab>summary{min-height:44px;margin:0}
     <h2>Na šta u Krupnju treba paziti</h2>
     <p class="intro">Varoš je u kotlini u koju se slivaju Likodra, Brštica i Bogoštica. Jaka kiša tu odjednom diže i vodu i klizišta.</p>
     <p class="intro oph">U maju 2014. u opštini je krenulo više od 200 klizišta, a uništeno je 25 mostova. <a href="https://www.danas.rs/bbc-news-serbian/majske-poplave-u-srbiji-2014-dani-kad-se-voda-spojila-sa-sivilom-neba-a-obrenovac-postao-mocvara/" rel="noopener">Izvor: BBC na srpskom</a></p>
-    <dl class="opf">
-      <div><dt>opštine su padine strmije od 8%, više nego u 115 od 183 opštine u Srbiji</dt><dd>32%</dd></div>
-      <div><dt>opštine je u zoni velike rečne poplave. Karta ne vidi bujice i manje potoke</dt><dd>manje od 1%</dd></div>
-      <div><dt>vazdušnom linijom do graničnog prelaza Ljubovija (BiH), najbližeg središtu opštine</dt><dd>20 km</dd></div>
-    </dl>
-    <p class="note">Upozorenja RHMZ za Krupanj važe za region: Zapadna Srbija.</p>
+    <table class="opr"><tbody>
+      <tr><th scope="row">Strme padine, preko 8%</th><td>32% opštine, više nego u 115 od 183 opštine u Srbiji</td></tr>
+      <tr><th scope="row">Zona velike poplave</th><td>Manje od 1% opštine. Karta ne vidi bujice i manje potoke</td></tr>
+      <tr><th scope="row">Najbliži granični prelaz</th><td>Ljubovija (BiH), 20 km vazdušnom linijom</td></tr>
+      <tr><th scope="row">Region za upozorenja RHMZ</th><td>Zapadna Srbija</td></tr>
+    </tbody></table>
     <h3 class="op3">Reke i merne stanice</h3>
     <p class="intro">U krugu od 30 km od središta opštine RHMZ meri vodostaj na 2 stanice. Tabela pokazuje na kom vodostaju počinju redovna i vanredna odbrana od poplava, a trenutni nivo je u tabeli „Vodostaji reka“ niže.</p>
     <div class="scroll"><table class="srtab opst"><thead><tr><th>Reka</th><th>Stanica</th><th>Udaljenost</th><th>Redovna</th><th>Vanredna</th></tr></thead><tbody>
@@ -626,7 +644,7 @@ details.chtab>summary{min-height:44px;margin:0}
     <p class="intro">Najugroženije opštine su na vrhu. Klikni opštinu da je vidiš na mapi i dobiješ prognozu za 7 dana.</p>
     <div class="srfilter"><input id="srF" placeholder="Filtriraj po imenu…" aria-label="Filtriraj opštine"><span class="note" id="srFn"></span></div>
     <div class="scroll"><table class="srtab" id="srTab"></table></div>
-    <button class="btn" id="srMore" type="button" style="margin-top:14px">PRIKAŽI SVE</button>
+    <button class="btn" id="srMore" type="button">PRIKAŽI SVE</button>
     <p class="note oppages">Posebne stranice: <a href="/srbija/beograd/">Beograd</a>, <a href="/srbija/novi-sad/">Novi Sad</a>, <a href="/srbija/nis/">Niš</a>, <a href="/srbija/kragujevac/">Kragujevac</a>, <a href="/srbija/sabac/">Šabac</a>, <a href="/srbija/loznica/">Loznica</a>, <a href="/srbija/ljubovija/">Ljubovija</a>, <a href="/srbija/mali-zvornik/">Mali Zvornik</a>, <a href="/srbija/krupanj/">Krupanj</a>, <a href="/srbija/valjevo/">Valjevo</a>, <a href="/srbija/uzice/">Užice</a>, <a href="/srbija/priboj/">Priboj</a>, <a href="/srbija/prijepolje/">Prijepolje</a>, <a href="/srbija/kraljevo/">Kraljevo</a></p>
     
   </div>
@@ -638,7 +656,7 @@ details.chtab>summary{min-height:44px;margin:0}
     <p class="intro">Merenja Republičkog hidrometeorološkog zavoda sa izveštajnih stanica, poređena sa granicama redovne i vanredne odbrane od poplava. RHMZ ih objavljuje jednom dnevno, u 10 časova. Odluke o odbrani donose nadležni štabovi.</p>
     <div id="srRiv"></div>
     <p class="note rgz">Da li je tvoja parcela u poplavnoj zoni, proveri na zvaničnoj karti u <a href="https://drr.geosrbija.rs/drr/map" rel="noopener">Registru rizika od katastrofa</a> Republičkog geodetskog zavoda.</p>
-    <button class="btn w" data-gol="flood">Simuliraj poplavu na mapi ›</button>
+    <button class="btn w" data-gol="flood">Simuliraj poplavu na mapi</button>
     <div class="scroll"><table class="srtab" id="srReke"></table></div>
     <p class="note" id="srRAt"></p>
     <button class="btn" id="srRMore" hidden>PRIKAŽI SVE STANICE</button>
@@ -654,7 +672,7 @@ details.chtab>summary{min-height:44px;margin:0}
     <div id="srPutS"></div>
     <div id="srPut"></div>
     <div id="srOdi"></div>
-    <a class="lnk2" href="https://www.putevi-srbije.rs/index.php/sr/stanje-na-državnim-putevima" rel="noopener">Putevi Srbije: radovi i zatvoreni putevi ›</a>
+    <a class="lnk2" href="https://www.putevi-srbije.rs/index.php/sr/stanje-na-državnim-putevima" rel="noopener">Putevi Srbije: radovi i zatvoreni putevi</a>
   </div>
 </section>
 
@@ -662,12 +680,12 @@ details.chtab>summary{min-height:44px;margin:0}
   <div class="wrap">
     <h2>Zemljotresi u poslednjih 30 dana</h2>
     <p class="intro">Zemljotresi se ne mogu predvideti. Ovde su potresi jačine 2 i više iz poslednjih 30 dana. U sloju „Potresi“ na mapi, opštine su obojene po zvaničnoj karti: koliko jako može da se zatrese jednom u 475 godina.</p>
-    <button class="btn w" data-gol="sim">Simuliraj zemljotres na mapi ›</button>
+    <button class="btn w" data-gol="sim">Simuliraj zemljotres na mapi</button>
     <div class="scroll"><table class="stack" id="srEq"></table></div>
   </div>
 </section>
 
-<section class="band" id="tacnost">
+<section class="band" id="tacnost" hidden>
   <div class="wrap">
     <h2>Koliko često pogađamo</h2>
     <p class="intro">Svake večeri sačuvamo prognozu za sutra i posle je poredimo sa satnim merenjima stanica RHMZ.</p>
@@ -679,7 +697,7 @@ details.chtab>summary{min-height:44px;margin:0}
   <div class="wrap">
     <h2>Kako sajt računa rizik</h2>
     <p class="intro">Za Krupanj računamo jednu tačku u središtu opštine, pa na rubovima i na većoj visini vreme može biti drugačije. Boje su naša procena, a zvanična su samo upozorenja RHMZ.</p>
-    <a class="lnk2" href="/srbija/#model">Izvori i pravila za svaku opasnost ›</a>
+    <a class="lnk2" href="/srbija/#model">Izvori i pravila za svaku opasnost</a>
   </div>
 </section>
 
@@ -801,7 +819,7 @@ const TNC=['','Normalno','Umeren mraz','Jak mraz','Vrlo jak mraz','Ekstremni mra
 function tInfo(i,k,l){const v=S.res&&S.res.d[i]&&S.res.d[i][k];if(!v||!l)return [COLH[l||0],LV[l||0]];const T=v[8],N=v[11],hl=T==null?1:T>=40?5:T>=38?4:T>=35?3:T>=32?2:1,cl=N==null?1:N<=-20?5:N<=-15?4:N<=-10?3:N<=-5?2:1;
   if(l<=1)return [COLH[1],'Normalno'];return cl>hl?[COLC[l],TNC[l]]:[COLW[l],TNW[l]]}
 const tPill=(i,k,l)=>{const [c,n]=tInfo(i,k,l);return pill(l,n,c)};
-const tDot=(i,k,l)=>{if(!l)return '–';const [c,n]=tInfo(i,k,l);return '<span class="dot" style="--c:'+c+'" title="'+n+'"></span>'};
+const tDot=(i,k,l)=>{if(!l)return '–';const [c,n]=tInfo(i,k,l);return '<span class="dot'+(l<2?' lo':'')+'" style="--c:'+c+'" title="'+n+'"></span>'};
 const row=(k,v,t)=>'<div class="row"><span class="k">'+k+'</span><span class="v">'+v+'</span>'+(t?'<span class="t">'+esc(t)+'</span>':'')+'</div>';
 const BDF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Belgrade'});let BDC=[0,''];
 // današnji datum u Beogradu; formatter se pravi jednom, a rezultat važi minut (dLab ga zove stotine puta)
@@ -1052,8 +1070,8 @@ function panel(){const el=$('srPanel');if(S.l==='sim'){el.innerHTML='<button cla
     if(S.l!=='all'&&S.l!=='eq'){const tc=(S.l==='air'&&!airOK(k))?'':layerTop(S.l,k);if(tc){h+=tc;hs.length=0}}hs.forEach(z=>{const L=topList(z,k,6);if(S.l==='all'&&(z==='snow'||z==='slide')&&!L.length)return;h+='<div class="srtop"><h5>'+HZ[z][0]+(L.length?'':' · nigde povišeno')+'</h5>'+L.map(([i,l,v])=>'<button data-sel="'+i+'"><span>'+esc(OPST[i][1])+'</span>'+(z==='temp'?tPill(i,k,l):pill(l,nameL(z,l)))+'</button>').join('')+'</div>'});
     if(S.l==='temp'){h+='<p class="note" style="margin:10px 0">Boja na mapi je temperatura ('+(S.tm==='min'?'najniža noću':'najviša danju')+'). Plave kose linije preko boje znače mraz: noću 0 °C ili niže, pa su mogući inje i poledica.</p>'}
     if(S.l==='fog')h+=fogObs()+putBlock(['magla']);if(S.l==='snow')h+=putBlock(['sneg','kamion']);if(S.l==='slide'||S.l==='rain')h+=putBlock(['odron']);
-    if(S.l==='rain')h+='<button class="btn w simgo" data-gol="flood">Simuliraj poplavu ›</button>';
-    if(S.l==='eq')h+='<button class="btn w simgo" data-gol="sim">Simuliraj zemljotres ›</button>';
+    if(S.l==='rain')h+='<button class="btn w simgo" data-gol="flood">Simuliraj poplavu</button>';
+    if(S.l==='eq')h+='<button class="btn w simgo" data-gol="sim">Simuliraj zemljotres</button>';
     if(S.l==='eq'){const E=(S.eq&&S.eq.ev||[]).slice().sort((a,b)=>b[4]-a[4]).slice(0,6);h+='<div class="srtop"><h5>Najjači potresi, 30 dana</h5>'+(E.length?E.map(q=>'<button data-sel="'+nearest(q[1],q[2])[0]+'"><span>'+esc(eqPlace(q[1],q[2]))+'</span><span class="mono">M'+q[4].toFixed(1).replace('.',',')+'</span></button>').join(''):'<p class="sub">Nema podataka.</p>')+'</div>'}
     if(!S.hist)h+=histChips();
     el.innerHTML=h;return}
@@ -1064,7 +1082,7 @@ function panel(){const el=$('srPanel');if(S.l==='sim'){el.innerHTML='<button cla
   h+='</div>'+(['all','rain','reke'].includes(S.l)?zoneOp(i):'')+putOp(i);
   const act=['fire','rain','slide','snow','fog','wind','temp','air','pu'].filter(z=>lv(i,k,z)>=3);if(act.length)h+='<h5>Šta da radiš</h5><div class="rows">'+act.map(z=>row(HZ[z][0].toUpperCase(),'',z==='temp'?(v[8]>=32?ADV.heat:ADV.cold):ADV[z])).join('')+'</div>';
   h+='<h5>Narednih 7 dana</h5>'+opCharts(i)+'<h5>Nivoi opasnosti po danima</h5><table class="srweek"><thead><tr><th>Dan</th><th>Požar</th><th>Kiša</th><th>Vetar</th><th>Temp.</th><th>Sneg</th><th>Vazduh</th></tr></thead><tbody>'+S.res.dates.map((_,kk)=>'<tr class="'+(kk===k?'on':'')+'"><td>'+dLab(kk)+'</td>'+['fire','rain','wind','temp','snow','air'].map(z=>{const l=lv(i,kk,z);return '<td>'+(z==='temp'?tDot(i,kk,l):l?'<span class="dot" style="--c:'+COLH[l]+'" title="'+nameL(z,l)+'"></span>':'–')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
-  if(['bajina-basta'].includes(o[0]))h+='<a class="btn w" href="/" style="margin-top:14px">DETALJNO: TARA I BAJINA BAŠTA ›</a>';
+  if(['bajina-basta'].includes(o[0]))h+='<a class="btn w" href="/" style="margin-top:14px">DETALJNO: TARA I BAJINA BAŠTA</a>';
   el.innerHTML=h}
 function heroText(){if(S.l==='flood'||S.l==='sim'){$('srH1').firstChild.nodeValue='Srbija, vežba. ';$('srTail').textContent=S.l==='flood'?'Simulacija poplave.':'Simulacija zemljotresa.';$('srLede').textContent=S.l==='flood'?'Zamišljena kiša koju sam zadaješ, nije prognoza. Pokazuje koje bi opštine bile najugroženije od izlivanja reka i bujica.':'Zamišljen zemljotres koji sam zadaješ, nije prognoza. Pokazuje koliko bi se osetio u svakoj opštini.';return}if(!S.res)return;const k=S.k,cnt=z=>OPST.filter((_,i)=>lv(i,k,z)>=3).length;
   const f=cnt('fire'),r=cnt('rain'),w=cnt('wind'),tC=OPST.filter((_,i)=>lv(i,k,'temp')>=3&&(S.res.d[i][k][8]||0)<32).length,tH=OPST.filter((_,i)=>lv(i,k,'temp')>=3&&(S.res.d[i][k][8]||0)>=32).length,a=S.res.air?cnt('air'):0,worst=Math.max(...OPST.map((_,i)=>lv(i,k,'all')));
@@ -1087,8 +1105,8 @@ function table(){if(!S.res)return;const k=S.k,q=($('srF').value||'').trim().toLo
   let L=OPST.map((o,i)=>({i,o,f:lv(i,k,'fire'),r:lv(i,k,'rain'),w:lv(i,k,'wind'),t:lv(i,k,'temp'),s:lv(i,k,'snow'),a:lv(i,k,'air'),m:lv(i,k,'all')}));
   if(q)L=L.filter(x=>x.o[1].toLowerCase().includes(q)||x.o[0].includes(q));L.sort((a,b)=>b.m-a.m||b.a-a.a||a.o[1].localeCompare(b.o[1],'sr'));
   const show=S.more||q?L:L.slice(0,25);$('srMore').hidden=!!(S.more||q||L.length<=25);$('srFn').textContent=q?L.length+' od '+OPST.length:'';
-  const c=(l,h)=>'<td>'+(l?'<span class="dot" style="--c:'+COLH[l]+'" title="'+nameL(h,l)+'"></span>':'–')+'</td>';
-  $('srTab').innerHTML='<thead><tr><th>Opština</th><th>Požar</th><th>Kiša</th><th>Vetar</th><th>Temp.</th><th>Sneg</th><th>Vazduh</th><th class="hide-m">Najviše</th></tr></thead><tbody>'+show.map(x=>'<tr data-sel="'+x.i+'"><td>'+esc(x.o[1])+'</td>'+c(x.f,'fire')+c(x.r,'rain')+c(x.w,'wind')+'<td>'+tDot(x.i,k,x.t)+'</td>'+c(x.s,'snow')+c(x.a,'air')+'<td class="hide-m">'+pill(x.m,LV[x.m])+'</td></tr>').join('')+'</tbody>'}
+  const c=(l,h)=>'<td>'+(l?'<span class="dot'+(l<2?' lo':'')+'" style="--c:'+COLH[l]+'" title="'+nameL(h,l)+'"></span>':'–')+'</td>';
+  $('srTab').innerHTML='<thead><tr><th>Opština</th><th>Požar</th><th>Kiša</th><th>Vetar</th><th>Temp.</th><th>Sneg</th><th>Vazduh</th><th class="hide-m">Ukupno, bez vazduha</th></tr></thead><tbody>'+show.map(x=>'<tr data-sel="'+x.i+'"><td>'+esc(x.o[1])+'</td>'+c(x.f,'fire')+c(x.r,'rain')+c(x.w,'wind')+'<td>'+tDot(x.i,k,x.t)+'</td>'+c(x.s,'snow')+c(x.a,'air')+'<td class="hide-m'+(x.m<2?' lom':'')+'">'+pill(x.m,LV[x.m])+'</td></tr>').join('')+'</tbody>'}
 function nearest(la,lo){return OPST.map((o,i)=>[i,km(la,lo,o[2],o[3])]).sort((a,b)=>a[1]-b[1])[0]}
 function eqPlace(la,lo){const [i,d]=nearest(la,lo);return d<8?OPST[i][1]:Math.round(d)+' km od: '+OPST[i][1]}
 function eqTable(){const E=(S.eq&&S.eq.ev||[]).filter(q=>q[4]>=2.5).sort((a,b)=>b[0]-a[0]);
@@ -1215,7 +1233,7 @@ async function histLoad(key){const H=HIST[key];if(!H)return;
   if(!S.hist)S.live=S.res;if(PLAY){clearInterval(PLAY);PLAY=null}
   S.res=HC[key];S.hist=key;S.k=H.k;S.l=H.l;S.sel=null;ui();hash()}
 function histExit(){if(!S.hist)return;S.res=S.live;S.hist=null;S.k=Math.max(0,S.res?S.res.dates.indexOf(belDay()):0);ui();hash()}
-function histBanner(){const H=HIST[S.hist];return '<div class="histb"><b>Istorijska nedelja · '+esc(H.n)+'</b><p>'+esc(H.t)+'</p><p class="note">Ovo je ono što bi sajt tada pokazao, izračunato istim pravilima iz stvarnog vremena tih dana (ERA5, Copernicus). Nema podataka o vazduhu ni rekama.</p><button class="btn w" data-histx>Nazad na danas ›</button></div>'}
+function histBanner(){const H=HIST[S.hist];return '<div class="histb"><b>Istorijska nedelja · '+esc(H.n)+'</b><p>'+esc(H.t)+'</p><p class="note">Ovo je ono što bi sajt tada pokazao, izračunato istim pravilima iz stvarnog vremena tih dana (ERA5, Copernicus). Nema podataka o vazduhu ni rekama.</p><button class="btn w" data-histx>Nazad na danas</button></div>'}
 function histChips(){return '<h5>Šta bi sajt pokazao ranije</h5><div class="chips simpre">'+Object.entries(HIST).map(([k,h])=>'<button data-hist="'+k+'" aria-pressed="'+(S.hist===k)+'">'+esc(h.n)+'</button>').join('')+'</div>'}
 
 // vetar: pokretne linije preko mape (pravac i jačina po opštinama, za izabrani dan)
@@ -1462,7 +1480,7 @@ const UPL={2:['žuto','#f2c744'],3:['narandžasto','#f08a3e'],4:['crveno','#e548
 const upDay=k=>{const U=S.res&&!S.hist&&S.res.upoz,d=S.res&&S.res.dates[k];return U&&d?U.a.filter(x=>UPT[x[1]]&&UPL[x[2]]&&x[3].slice(0,10)<=d&&x[4].slice(0,10)>=d):[]};
 const upWhen=(x,d)=>{const a=x[3].slice(0,10)<d?'00:00':x[3].slice(11,16),b=x[4].slice(0,10)>d?'23:59':x[4].slice(11,16),h=t=>String(+t.slice(0,2))+(t.slice(3)==='00'?'':'.'+t.slice(3));return a==='00:00'&&b==='23:59'?'ceo dan':a==='00:00'?'do '+h(b)+' h':b==='23:59'?'od '+h(a)+' h':'od '+h(a)+' do '+h(b)+' h'};
 const upTxt=j=>{const t=j>=0&&S.res.upoz.txt[j]||'';return t.replace(/^[A-ZČĆŽŠĐ ]{4,} - /,'')};
-const upNote='<p class="chn">Izdaje RHMZ, po regionima. <a href="https://www.meteoalarm.rs/latin/meteo_alarm.php" rel="noopener">Sva upozorenja RHMZ ›</a></p>';
+const upNote='<p class="chn">Izdaje RHMZ, po regionima. <a href="https://www.meteoalarm.rs/latin/meteo_alarm.php" rel="noopener">Sva upozorenja RHMZ</a></p>';
 // cela Srbija: grupisano po pojavi i nivou; z = sloj, ili 'all'
 function upBlock(z,k){if(S.hist||!S.res||!S.res.upoz)return '';const L=upDay(k).filter(x=>z==='all'||UPT[x[1]][2]===z),d=S.res.dates[k];if(!L.length)return z==='all'&&k<2?'<div class="upz none"><p>RHMZ nema upozorenja za '+(k?'sutra':'danas')+'.</p></div>':'';
   const G=new Map();L.forEach(x=>{const g=x[1]+'|'+x[2]+'|'+upWhen(x,d);(G.get(g)||G.set(g,[]).get(g)).push(x)});
@@ -1484,7 +1502,7 @@ const PK={odron:['Odroni na putu','odron'],magla:['Magla na putu','magla'],sneg:
 const putAt=()=>{const P=S.res.putevi,d=P.at.slice(0,10);return (d===belDay()?'danas':(+d.slice(8))+'. '+MES[+d.slice(5,7)-1])+' u '+P.at.slice(11,16)};
 const putRow=r=>'<li><span class="mono">'+esc(r[0])+'</span> '+esc(r[1].replace(/ - /g,' – '))+'</li>';
 function putBlock(ks){const P=S.res&&S.res.putevi;if(!P||S.k!==0||S.hist)return '';const h=ks.filter(k=>P[k].length).map(k=>'<h5>'+PK[k][0]+' · '+P[k].length+'</h5><ul class="putl">'+P[k].slice(0,6).map(putRow).join('')+'</ul>').join('');
-  return h?'<div class="obsl">'+h+'<p class="chn">Putevi Srbije, '+putAt()+'. <button class="lnkb" data-pk="'+ks.find(k=>P[k].length)+'">Prikaži na mapi ›</button></p></div>':''}
+  return h?'<div class="obsl">'+h+'<p class="chn">Putevi Srbije, '+putAt()+'. <button class="lnkb" data-pk="'+ks.find(k=>P[k].length)+'">Prikaži na mapi</button></p></div>':''}
 function putOp(i){const P=S.res&&S.res.putevi;if(!P||S.k!==0||S.hist)return '';const re=new RegExp('(^|[^\\p{L}])'+OPST[i][1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^\\p{L}])','iu');
   const L=Object.keys(PK).flatMap(k=>P[k].filter(r=>re.test(r[1])).map(r=>[PK[k][1],r]));if(!L.length)return '';
   const G=new Map();L.forEach(([n,r])=>{const g=r.join('|');(G.get(g)||G.set(g,[r,[]]).get(g))[1].push(n)});
@@ -1492,7 +1510,7 @@ function putOp(i){const P=S.res&&S.res.putevi;if(!P||S.k!==0||S.hist)return '';c
 function putSec(){const el=$('srPut');if(!el)return;const P=S.live?S.live.putevi:S.res&&S.res.putevi;if(!P){el.innerHTML='<p class="note">Izveštaj trenutno nije dostupan.</p>';return}
   if(el._at===P.at)return;el._at=P.at;const n=k=>P[k].length<=11?11:8,d=P.at.slice(0,10);
   $('srPutAt').textContent='Izveštaj zimske službe: '+(+d.slice(8))+'. '+MES[+d.slice(5,7)-1]+' u '+P.at.slice(11,16);
-  $('srPutS').innerHTML='<p class="psum">'+P.sum.map(esc).join(' ')+' Prijavljeno: odroni '+P.odron.length+', sneg '+P.sneg.length+', magla '+P.magla.length+', zabrane za kamione '+P.kamion.length+' deonica.</p><button class="btn w" data-pk="odron" data-go>Prikaži odrone na mapi ›</button> <button class="btn" data-gol="ruta">Moja ruta ›</button> <button class="btn" data-pk="gran" data-go>Granice ›</button>';el.innerHTML='<div class="pcols">'+['odron','sneg','magla','kamion'].map(k=>'<div><h3>'+PK[k][0]+'</h3>'+(P[k].length?'<ul class="putl">'+P[k].slice(0,n(k)).map(putRow).join('')+'</ul>'+(P[k].length>n(k)?'<details><summary>Još '+(P[k].length-n(k))+'</summary><ul class="putl">'+P[k].slice(n(k)).map(putRow).join('')+'</ul></details>':''):'<p class="note">Nema prijavljenih deonica.</p>')+'</div>').join('')+'</div>'+(P.nap.length?'<h3>Napomene</h3>'+P.nap.map(x=>'<p class="pnap">'+esc(x.replace(/^Napomena za ([^:]+):\s*/,'$1: '))+'</p>').join(''):'')}
+  $('srPutS').innerHTML='<p class="psum">'+P.sum.map(esc).join(' ')+' Prijavljeno: odroni '+P.odron.length+', sneg '+P.sneg.length+', magla '+P.magla.length+', zabrane za kamione '+P.kamion.length+' deonica.</p><button class="btn w" data-pk="odron" data-go>Prikaži odrone na mapi</button> <button class="btn" data-gol="ruta">Moja ruta</button> <button class="btn" data-pk="gran" data-go>Granice</button>';el.innerHTML='<div class="pcols">'+['odron','sneg','magla','kamion'].map(k=>'<div><h3>'+PK[k][0]+'</h3>'+(P[k].length?'<ul class="putl">'+P[k].slice(0,n(k)).map(putRow).join('')+'</ul>'+(P[k].length>n(k)?'<details><summary>Još '+(P[k].length-n(k))+'</summary><ul class="putl">'+P[k].slice(n(k)).map(putRow).join('')+'</ul></details>':''):'<p class="note">Nema prijavljenih deonica.</p>')+'</div>').join('')+'</div>'+(P.nap.length?'<h3>Napomene</h3>'+P.nap.map(x=>'<p class="pnap">'+esc(x.replace(/^Napomena za ([^:]+):\s*/,'$1: '))+'</p>').join(''):'')}
 
 // ---- vatra koju je video satelit ----
 let FRC=null;
@@ -1507,7 +1525,7 @@ function drawFires(px){if((S.l!=='fire'&&S.l!=='dry')||S.k!==0)return;const L=fi
   L.forEach(([i,e])=>{const [x,y]=P(e[0],e[1]);ctx.globalAlpha=i==null?.45:1;ctx.beginPath();ctx.arc(x,y,5.5*px,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.arc(x,y,3.6*px,0,7);ctx.fillStyle='#e5341d';ctx.fill()});ctx.globalAlpha=1}
 
 // ---- koliko pogađamo ----
-function tacSec(){const el=$('srTac');if(!el)return;const T=S.live?S.live.tac:S.res&&S.res.tac,dm=d=>(+d.slice(8))+'. '+MES[+d.slice(5,7)-1];
+function tacSec(){const el=$('srTac');if(!el)return;const T=S.live?S.live.tac:S.res&&S.res.tac;$('tacnost').hidden=!T||T.n<7;const dm=d=>(+d.slice(8))+'. '+MES[+d.slice(5,7)-1];
   if(!T){el.innerHTML='<p class="note">Rezultati trenutno nisu dostupni.</p>';return}
   if(T.n<7){el.innerHTML='<p class="intro">Merenje je počelo '+dm(T.od)+'. Prve brojke objavljujemo kad se skupi sedam dana'+(T.n?', za sada ih je '+T.n:'')+'.</p>';return}
   const r=(n,a)=>{const w=a[0]+a[1];return '<tr><td>'+n+'</td><td>'+w+'</td><td>'+(w?a[0]:'–')+'</td><td>'+a[2]+'</td></tr>'},c=x=>x==null?'–':String(x).replace('.',',')+' °C';
@@ -1542,7 +1560,7 @@ function roadZoom(i){const g=putG(S.pk).find(x=>x.i===i);if(!g||!V.W)return;cons
 function roadPick(i,zoom){S.rs=S.rs===i&&!zoom?null:i;S.sel=null;if(zoom)roadZoom(i);ui();hash();const b=document.querySelector('.rdl button[aria-pressed=true]');if(b&&innerWidth>760){const p=$('srPanel').parentNode,r=b.getBoundingClientRect(),q=p.getBoundingClientRect();if(r.bottom>q.bottom||r.top<q.top)p.scrollTop+=r.top-q.top-120}}
 const putModes=()=>{const P0=putP();return '<div class="tmode t5" role="group" aria-label="Šta je prijavljeno na putu">'+Object.keys(PKS).map(k=>'<button data-pk="'+k+'" aria-pressed="'+(S.pk===k)+'">'+PKS[k]+'</button>').join('')+'</div>'};
 const lineKey=(k,t)=>'<div class="t tf"><i class="rdk" style="--c:'+PKC[k]+'"></i>'+t+'</div>';
-const rutaBtn='<button class="btn w simgo" data-gol="ruta">Moja ruta: šta je na putu ›</button>';
+const rutaBtn='<button class="btn w simgo" data-gol="ruta">Moja ruta: šta je na putu</button>';
 function putPanel(){if(S.pk==='gran')return granPanel();const P0=putP(),k=S.pk;if(!P0)return '<h3>Stanje na putevima</h3><p class="sub">'+(S.hist?'Izveštaj postoji samo za danas.':'Izveštaj Puteva Srbije trenutno nije dostupan.')+'</p>';
   const L=P0[k],on=new Set(putG(k).map(g=>g.i)),off=L.length-on.size,nr=P0.nap.filter(x=>(k==='odron'?/odron/i:k==='kamion'?/zabranjen|tona/i:k==='magla'?/magl/i:/sneg/i).test(x));
   const n=L.length,de=n%10===1&&n%100!==11?'deonica':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'deonice':'deonica';
@@ -1604,7 +1622,7 @@ const rzModes=()=>'<div class="tmode" role="group" aria-label="Reke"><button dat
 const rzLeg=()=>rzModes()+'<b>Dubina vode, jednom u 100 godina</b><div class="bar"><span style="--c:#78aed0"></span><span style="--c:#5d9be0"></span><span style="--c:#3b6fd1"></span></div><div class="bl"><span>do 1 m</span><span>1–3 m</span><span>preko 3 m</span></div><div class="t tf">Kao da nema nasipa.</div>';
 function rzPanel(){const T=PLZ.map((p,i)=>[i,p]).filter(x=>x[1]>=5).sort((a,b)=>b[1]-a[1]).slice(0,10);
   return '<h3>Poplavne zone</h3><p class="sub">Dokle bi voda došla kod poplave kakva se u proseku javi jednom u 100 godina. Model ne računa nasipe, pa su u Vojvodini zone veće nego u stvarnosti. Pokazuje koje je zemljište nisko i zavisi od odbrane.</p><div class="srtop"><h5>Najveći deo opštine u zoni</h5>'+T.map(([i,p])=>'<button data-sel="'+i+'"><span>'+esc(OPST[i][1])+'</span><span class="mono">'+p+'%</span></button>').join('')+'</div><h5>Za svoju kuću ili parcelu</h5><p class="sub">Ova karta je gruba, jedna tačka je oko 180 m, i ne vidi bujice i manje potoke. Za odluku o kući gledaj zvaničnu: <a href="https://drr.geosrbija.rs/drr/map" rel="noopener">Registar rizika od katastrofa</a> ili <a href="https://www.srbijavode.rs/karte-ugrozenosti-i-karte-rizika-od-poplava.html" rel="noopener">karte JVP Srbijavode</a>.</p><p class="chn">Izvor: Copernicus GloFAS v2.1, Evropska unija, CC BY 4.0.</p>'}
-const zoneOp=i=>PLZ[i]>=5?'<p class="chn">Oko '+PLZ[i]+'% opštine je u zoni velike poplave, one koja se javi jednom u 100 godina. <button class="lnkb" data-rz="1">Vidi na mapi ›</button></p>':'';
+const zoneOp=i=>PLZ[i]>=5?'<p class="chn">Oko '+PLZ[i]+'% opštine je u zoni velike poplave, one koja se javi jednom u 100 godina. <button class="lnkb" data-rz="1">Vidi na mapi</button></p>':'';
 
 // ---------- moja ruta: put se računa u pregledaču, lokacija se nikome ne šalje ----------
 const GRD=[[19665,46100],[19115,45773],[19608,44969],[20640,44871],[20465,45830],[20391,45380],[19845,45255],[19695,44757],[19224,44531],[21898,42554],[21946,42995],[21326,43583],[20687,43723],[20518,43141],[21896,43321],[22279,43903],[21261,43979],[20927,44665],[21185,44620],[20920,44013],[20349,43891],[19886,44271],[19840,43856],[20457,44818],[22531,44227],[22099,44078],[22610,44611],[21936,44422],[22412,43068],[22311,43218],[22778,43016],[22587,43155],[21959,43830],[22256,43568],[21371,43934],[21437,44095],[21410,43864],[21196,44234],[21214,44357],[21785,44198],[21631,44653],[21669,44478],[21291,44560],[21417,44378],[19812,43460],[19526,43583],[19649,43389],[20058,46066],[20090,45931],[19630,45812],[20133,45797],[20093,46045],[21767,42460],[21647,42310],[19480,44834],[19967,44909],[19819,45008],[20081,45048],[19861,45100],[20159,44985],[18982,45671],[19226,45128],[20967,45080],[21423,44900],[20620,45112],[20978,44741],[20425,45052],[21123,45230],[21299,45120],[20140,45941],[19666,45707],[20607,45668],[20133,45596],[20772,45366],[20552,45483],[19530,45610],[19260,45506],[19231,45392],[20049,45615],[19383,45250],[19591,45360],[19722,45208],[19791,45545],[19934,45203],[19888,45407],[20306,45204],[19640,45572],[20063,45373],[19785,44616],[19820,44468],[19363,44366],[19376,44188],[22171,42691],[22473,42500],[22083,42364],[22059,42707],[22299,42810],[22128,42965],[21721,43013],[21737,42918],[21585,42843],[21711,43189],[21287,43296],[21272,43138],[21588,43234],[21047,43459],[21031,43384],[21441,43720],[20998,43620],[21368,43725],[20614,43287],[20337,42990],[20893,43622],[21709,43541],[21833,43198],[22032,43224],[21720,43283],[21549,43672],[22123,43414],[21873,43644],[21095,43863],[20958,44366],[21076,44332],[20558,44307],[21080,44155],[20720,43927],[20980,44227],[20680,44254],[20460,44024],[20230,43582],[20137,43860],[20166,44370],[20240,44225],[20083,44253],[19601,44373],[20074,44456],[20100,43751],[19566,43971],[19717,43750],[19907,43997],[20036,43846],[19999,43273],[19107,44374],[21105,44185],[21516,44763],[21477,42404],[20679,42016],[20607,42410],[21017,42236],[21608,42626],[21041,42620],[21416,42588],[20498,42780],[20722,42210],[21284,42699],[21269,42146],[20847,42895],[21394,42345],[21148,42375],[20882,42618],[20246,42564],[20926,42939],[21191,42921],[20863,42357],[21231,42238],[21608,42507],[20740,42501],[20274,42682],[20651,42931],[20212,42508],[21373,42328],[20399,42402],[20793,42971],[20597,42616],[21463,42447],[20809,43124],[21151,42574],[20723,42329],[20990,42812],[21123,42522],[20754,42742],[21061,42703],[21016,42438]],RT={a:'',b:'',net:null,p:null,err:'',busy:false};

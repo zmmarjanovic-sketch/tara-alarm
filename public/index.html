@@ -369,7 +369,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   <div class="seg navlinks" role="navigation" aria-label="Sekcije">
     <a href="#prognoza">7 dana</a><a href="#pozar">Požar</a><a href="#reke">Drina</a><a href="#zemljotresi">Zemljotresi</a><a href="#vazduh">Vazduh</a><a href="#pomoc">Hitni brojevi</a>
   </div>
-  <a class="srb" href="/srbija/">Cela Srbija ›</a>
+  <a class="srb" href="/srbija/">Cela Srbija</a>
 </nav>
 
 <div class="eqalert" id="eqAlert" role="alert" hidden><i></i><span id="eqAlertT"></span><span class="eqa-b"><a class="btn w" href="#zemljotresi">ŠTA DA RADIM</a><button class="btn" data-eqx aria-label="Zatvori upozorenje">×</button></span><span class="eqa-t">Ako se ponovo zatrese: spusti se, zaštiti glavu i drži se.</span></div>
@@ -388,7 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
           <button data-scen="real" aria-pressed="true" role="menuitem">Stvarna prognoza</button>
           <button data-scen="heat" aria-pressed="false" role="menuitem">Primer: suša i vrućina</button>
           <button data-scen="rain" aria-pressed="false" role="menuitem">Primer: obilna kiša</button>
-          <a href="#istorija" role="menuitem">Istorijske nedelje ›</a>
+          <a href="#istorija" role="menuitem">Istorijske nedelje</a>
         </div>
         <div class="note" id="scenNote" hidden>Izmišljen scenario za prikaz kako mapa reaguje. Nije prognoza.</div>
         <div class="legend2 mini" id="legend"></div>
@@ -407,8 +407,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <p class="lede" id="lede"><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></p>
     <div class="you" id="you"></div>
     <div class="btn-pair">
-      <a class="btn w" href="#prognoza">PROGNOZA 7 DANA ›</a>
-      <a class="btn" href="#model">KAKO RADI ›</a>
+      <a class="btn w" href="#prognoza">PROGNOZA 7 DANA</a>
+      <a class="btn" href="#model">KAKO RADI</a>
     </div>
     <div class="stamp" id="stamp"></div>
   </div>
@@ -638,10 +638,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <div>
         <p><b>Ovo nije zvanično upozorenje.</b> Tara Alarm je procena iz javnih modela. Zvanična upozorenja izdaju Republički hidrometeorološki zavod i Sektor za vanredne situacije. Ako vidiš dim, vatru ili vodu koja nadolazi, odmah pozovi 112 (požar i 193, policija 192, hitna pomoć 194).</p>
         <div class="links">
-          <a class="btn" href="https://www.hidmet.gov.rs" target="_blank" rel="noopener">RHMZ SRBIJE ›</a>
-          <a class="btn" href="https://meteoalarm.org/en/live/region/RS" target="_blank" rel="noopener">METEOALARM ›</a>
-          <a class="btn" href="https://firms.modaps.eosdis.nasa.gov/map/#d:24hrs;@19.45,43.93,11.0z" target="_blank" rel="noopener">NASA FIRMS POŽARI ›</a>
-          <a class="btn" href="https://forest-fire.emergency.copernicus.eu/" target="_blank" rel="noopener">EFFIS ›</a>
+          <a class="btn" href="https://www.hidmet.gov.rs" target="_blank" rel="noopener">RHMZ SRBIJE</a>
+          <a class="btn" href="https://meteoalarm.org/en/live/region/RS" target="_blank" rel="noopener">METEOALARM</a>
+          <a class="btn" href="https://firms.modaps.eosdis.nasa.gov/map/#d:24hrs;@19.45,43.93,11.0z" target="_blank" rel="noopener">NASA FIRMS POŽARI</a>
+          <a class="btn" href="https://forest-fire.emergency.copernicus.eu/" target="_blank" rel="noopener">EFFIS</a>
         </div>
       </div>
     </div>
@@ -659,7 +659,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <div class="tabbar" role="navigation" aria-label="Brze veze"><a href="#mapa">MAPA</a><a href="#prognoza">7 DANA</a><a href="#istorija">ISTORIJA</a><a href="#pomoc">POMOĆ</a><a class="sos" href="tel:112">112</a></div>
 <footer>
   <div class="wrap">
-    <div>TARA ALARM · Tara · Perućac · Bajina Bašta<br>Podaci: Open-Meteo, GloFAS / Copernicus EMS, RHMZ Srbije, BEWARE / GeolISS, Meteoalarm, Putevi Srbije, NASA FIRMS, EMSC, USGS, Republički seizmološki zavod, © OpenStreetMap saradnici<br><a href="/srbija/" style="color:inherit">Cela Srbija: opasnosti za svih 183 opštine ›</a></div>
+    <div>TARA ALARM · Tara · Perućac · Bajina Bašta<br>Podaci: Open-Meteo, GloFAS / Copernicus EMS, RHMZ Srbije, BEWARE / GeolISS, Meteoalarm, Putevi Srbije, NASA FIRMS, EMSC, USGS, Republički seizmološki zavod, © OpenStreetMap saradnici<br><a href="/srbija/" style="color:inherit">Cela Srbija: opasnosti za svih 183 opštine</a></div>
     <div><a href="#ko" style="color:inherit">Ko vodi sajt i kontakt</a></div>
     <div id="fstat"><span class="dot"></span>Učitavam</div>
   </div>
@@ -1185,7 +1185,7 @@ function selCard(){const back='<button class="btn" data-unsel style="margin-top:
   if(S.sel.t==='poi'){const q=POIS[S.sel.i],T=PT[q[0]]||['Služba'];$('pName').textContent=toLat(q[1])||T[0];$('pSub').textContent=T[0]+(q[4]?' · '+toLat(q[4]):'');
     let h=(q[5]?row('TELEFON','<a href="tel:'+esc(q[5].replace(/\s/g,''))+'" style="color:#9cc8e6">'+esc(telF(q[5]))+'</a>','Iz OpenStreetMap-a. U hitnom slučaju zovi 112.'):'')+(q[6]?row('RADNO VREME','',q[6]):'');
     if(S.me)h+=row('UDALJENOST',kmTxt(dist(S.me,{lat:q[3],lon:q[2]})),'Vazdušnom linijom');
-    return '<div class="rows selcard">'+h+'</div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn w" style="margin-top:10px;height:32px;font-size:10px" target="_blank" rel="noopener" href="'+gmap(q[3],q[2])+'">PUT DO ›</a>'+back+'</div>'}
+    return '<div class="rows selcard">'+h+'</div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn w" style="margin-top:10px;height:32px;font-size:10px" target="_blank" rel="noopener" href="'+gmap(q[3],q[2])+'">PUT DO</a>'+back+'</div>'}
   if(S.sel.t==='eq'||S.sel.t==='eqh')return eqCard(back);
   if(S.sel.t==='air')return airCard(back);
   const b=BWL[S.sel.i];$('pName').textContent='Klizište'+(b[2]?': '+toLat(b[2]).trim():'');$('pSub').textContent='Registar BEWARE, popisano 2015–2016.';
@@ -1193,7 +1193,7 @@ function selCard(){const back='<button class="btn" data-unsel style="margin-top:
   return '<div class="rows selcard">'+row('VRSTA','',tip[0].toUpperCase()+tip.slice(1))+(b[4]?row('POKRENUTO',MONN[+b[4].slice(5,7)-1]+' '+b[4].slice(0,4),''):'')+
     row('ŠTETA',pill([1,2,3,4][b[6]],['Nema','Manja','Značajna','Totalna'][b[6]]),BWOBJ[b[6]][0].toUpperCase()+BWOBJ[b[6]].slice(1)+(b[5]?'. Procenjeno da ugrožava ljude.':'.'))+
     row('PREPORUKA','',pre[0].toUpperCase()+pre.slice(1))+(S.me?row('OD TEBE',kmTxt(dist(S.me,{lat:b[1],lon:b[0]})),''):'')+
-    '</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+(b[8]?'<a class="btn" style="margin-top:10px;height:32px;font-size:10px" target="_blank" rel="noopener" href="https://geoliss.mre.gov.rs/beware/form/detalji_klizista.php?id='+b[8]+'">GEOLISS ›</a>':'')+back+'</div>'}
+    '</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+(b[8]?'<a class="btn" style="margin-top:10px;height:32px;font-size:10px" target="_blank" rel="noopener" href="https://geoliss.mre.gov.rs/beware/form/detalji_klizista.php?id='+b[8]+'">GEOLISS</a>':'')+back+'</div>'}
 // zvanična upozorenja RHMZ (region Zapadna Srbija), vatra sa satelita do 60 km i putevi u okolini
 const UPT={1:'Vetar',2:'Sneg i led',3:'Grmljavina',4:'Magla',5:'Vrućina',6:'Hladnoća',8:'Šumski požar',10:'Kiša',12:'Poplava',13:'Kiša i poplava'},UPL={2:['žuto','#f2c744'],3:['narandžasto','#f08a3e'],4:['crveno','#e5484d']};
 function zvanUI(){const el=$('zvan'),ok=$('okolina');if(!el||!ok)return;ok.innerHTML='';const Z=S.data&&S.data.sr,r=S.res,k=S.day;if(!Z||!r||r.hist||S.scen!=='real'||S.layer==='sim'||S.sel){el.innerHTML='';return}
@@ -1381,7 +1381,7 @@ function seasonUI(){
      '<div class="kv"><span>NOVI SNEG</span><b>'+Math.round(r.sf)+' cm</b><small>'+(r.sn>=1?'prosek '+Math.round(r.sn)+' cm':'obično bez snega')+'</small></div>'+
      '<div class="kv"><span>TEMPERATURA</span><b>'+(r.ta>0?'+':'')+fmt1(r.ta)+' °C</b><small>od proseka · srednja '+fmt1(r.tm)+' °C</small></div>'+
      '<div class="kv"><span>RIZIK OD POPLAVE</span><div style="margin-top:3px">'+pill(r.fl,LV[r.fl])+'</div><small>'+(r.drina&&r.nd?'Drina do '+fmt(r.p75)+' m³/s, najgori '+fmt(r.mx):r.drina?'bez prognoze Drine':'bujice, po višku padavina')+'</small></div>'+
-     '<button class="btn" data-seasim="'+R.indexOf(r)+'">SIMULIRAJ MESEC ›</button></div>'}).join('');
+     '<button class="btn" data-seasim="'+R.indexOf(r)+'">SIMULIRAJ MESEC</button></div>'}).join('');
   const W=Q.areas[ar==='sve'?'tara':ar].w;$('seWeeks').innerHTML=W.time.map((t,i)=>{const p=W.precipitation_anomaly_gt0[i],c=p>=60?'var(--water)':p<=35?'var(--l2)':'var(--l1)',d=new Date(t+'T12:00:00Z');const e=new Date(d);e.setUTCDate(e.getUTCDate()+6);
     return '<div class="wk"><span>'+d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'. – '+e.getUTCDate()+'.'+(e.getUTCMonth()+1)+'.</span><div class="bar"><i style="width:'+p+'%;--c:'+c+'"></i><u></u></div><b>'+p+'%</b></div>'}).join('')+
     '<p class="note" style="max-width:none">Bela crta je 50%. Iznad nje: kišovitije od proseka je verovatnije od suvljeg. '+(W.time.length?'Prva nedelja: oko '+Math.round(W.precipitation_mean[0])+' mm, sneg '+Math.round(W.snowfall_mean[0])+' cm.':'')+'</p>';
@@ -1488,7 +1488,7 @@ function eqHit(mx,my,bd){let best=null;if(S.layer!=='eq')return [best,bd];
   eqList().forEach((e,i)=>{const [x,y]=proj(e.la,e.lo),d=(x-mx)**2+(y-my)**2;if(d<=bd){bd=d;best={t:'eq',i}}});return [best,bd]}
 function eqCard(back){const s=S.sel,e=s.t==='eq'?eqList()[s.i]:eqEv(EQHIST[s.i]),H=s.t==='eqh'?EQHIST[s.i]:null;
   $('pName').textContent='Zemljotres M'+fmtM(e.m);$('pSub').textContent=(H?new Date(e.t).toLocaleDateString('sr-Latn-RS',{timeZone:'Europe/Belgrade'})+' · katalog USGS':eqWhen(e.t)+' · '+(S.eq.src||'EMSC'));
-  return '<div class="rows selcard">'+row('MESTO','',eqPlace(e.la,e.lo,H&&H[5]))+row('DUBINA','',Math.round(e.h)+' km')+row('U OPŠTINI',pill(e.l,eqRom(e.I)+' stepen'),'Procena: '+eqFelt(e.I))+(H&&H[6]?row('ZAPISANO','',H[6]):'')+'</div>'+(!H&&S.eq.ev[s.i]&&S.eq.ev[s.i][5]?'<a class="btn w" style="margin-top:10px;height:32px;font-size:10px;margin-right:6px" target="_blank" rel="noopener" href="https://www.seismicportal.eu/eventdetails.html?unid='+encodeURIComponent(S.eq.ev[s.i][5])+'">DETALJI EMSC ›</a>':'')+back}
+  return '<div class="rows selcard">'+row('MESTO','',eqPlace(e.la,e.lo,H&&H[5]))+row('DUBINA','',Math.round(e.h)+' km')+row('U OPŠTINI',pill(e.l,eqRom(e.I)+' stepen'),'Procena: '+eqFelt(e.I))+(H&&H[6]?row('ZAPISANO','',H[6]):'')+'</div>'+(!H&&S.eq.ev[s.i]&&S.eq.ev[s.i][5]?'<a class="btn w" style="margin-top:10px;height:32px;font-size:10px;margin-right:6px" target="_blank" rel="noopener" href="https://www.seismicportal.eu/eventdetails.html?unid='+encodeURIComponent(S.eq.ev[s.i][5])+'">DETALJI EMSC</a>':'')+back}
 // sekcija
 function eqUI(){if(!$('eqMap'))return;const N=eqNow(),L=N.L.filter(e=>e.km0<=170);
   const W=600,C=300,K=280/115,P=(la,lo)=>[C+(lo-EQ0.lon)*80.1*K,C-(la-EQ0.lat)*111.2*K];
@@ -1753,7 +1753,7 @@ function histRes(key){const H=HIST[key];const dates=Array.from({length:7},(_,k)=
 function histSum(key){const r=histRes(key),mx=f=>Math.max(...r.zones.map(Z=>Math.max(...Z.days.map(f))));
   const o={fire:mx(x=>x.fc),fwi:mx(x=>x.n),rain:mx(x=>x.rl),p3:mx(x=>x.p72),slide:mx(x=>x.ll),dr:Math.max(...r.drina.map(d=>d.l)),q:Math.max(...r.drina.map(d=>d.q||0)),ul:Math.max(...r.drina.map(d=>d.ul)),u:Math.max(...r.drina.map(d=>d.u||0))};return o}
 function replay(key){const e=HEV.find(x=>x.d===key);S.scen='h:'+key;S.day=2;S.zone=null;S.sel=null;document.querySelectorAll('[data-scen]').forEach(x=>x.setAttribute('aria-pressed','false'));
-  $('scenNote').hidden=false;$('scenNote').innerHTML='Istorijska nedelja: '+esc(e.n)+' ('+esc(e.y)+'). Ovako bi Tara Alarm izgledao tih dana. <button class="lnk" data-scen="real" style="background:none;border:0;color:#9cc8e6;cursor:pointer;font:inherit;padding:0">NAZAD NA DANAS ›</button>';
+  $('scenNote').hidden=false;$('scenNote').innerHTML='Istorijska nedelja: '+esc(e.n)+' ('+esc(e.y)+'). Ovako bi Tara Alarm izgledao tih dana. <button class="lnk" data-scen="real" style="background:none;border:0;color:#9cc8e6;cursor:pointer;font:inherit;padding:0">NAZAD NA DANAS</button>';
   if(S.layer==='sim'){S.layer='all';document.querySelectorAll('[data-layer]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.layer==='all'));simMode(false)}
   updateAll();scrollTo({top:0,behavior:'smooth'});explore(true);flyTo(fitAll())}
 const VER=[['Promašaj',4],['Delimično',2],['Pogodak',1]];
@@ -1762,8 +1762,8 @@ function histUI(){if(!$('timeline')||$('timeline').dataset.done)return;$('timeli
   const lv=(l,t)=>pill(l,t);
   $('timeline').innerHTML=HEV.slice().reverse().map(e=>{let ch='';if(e.h&&HIST[e.d]){const o=histSum(e.d);
       ch='<div class="chips2">'+(o.q&&o.dr>=2?'<span>Drina '+lv(o.dr,fmt(o.q)+' m³/s')+'</span><span>vrh na brani ~'+fmt(Math.round(o.q*REALF/10)*10)+'</span>':'')+'<span>kiša 3 dana '+lv(o.rain,Math.round(o.p3)+' mm')+'</span><span>klizišta '+lv(o.slide,LV[o.slide])+'</span>'+(o.fire>=3?'<span>požar '+lv(o.fire,'FWI '+Math.round(o.fwi))+'</span>':'')+'</div>'}
-    return '<div class="ev'+(e.h?'':' text')+'"><div class="yr">'+e.d.slice(0,4)+'<small>'+esc(e.y)+'</small></div><div><h4>'+esc(e.n)+'</h4><p>'+esc(e.t)+'</p>'+ch+(e.src.length?'<div class="src">'+e.src.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+esc(n)+' ›</a>').join('')+'</div>':'')+'</div>'+
-      '<div class="act">'+(e.h&&HIST[e.d]?'<button class="btn" data-replay="'+e.d+'">PUSTI NA MAPI ›</button>':e.sim?'<button class="btn" data-presim="'+e.sim+'">SIMULIRAJ ›</button>':'')+'</div></div>'}).join('');
+    return '<div class="ev'+(e.h?'':' text')+'"><div class="yr">'+e.d.slice(0,4)+'<small>'+esc(e.y)+'</small></div><div><h4>'+esc(e.n)+'</h4><p>'+esc(e.t)+'</p>'+ch+(e.src.length?'<div class="src">'+e.src.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+esc(n)+'</a>').join('')+'</div>':'')+'</div>'+
+      '<div class="act">'+(e.h&&HIST[e.d]?'<button class="btn" data-replay="'+e.d+'">PUSTI NA MAPI</button>':e.sim?'<button class="btn" data-presim="'+e.sim+'">SIMULIRAJ</button>':'')+'</div></div>'}).join('');
   $('btBody').innerHTML=HEV.filter(e=>e.v!=null&&HIST[e.d]).map(e=>{const o=histSum(e.d),parts=[];
       if(o.q&&o.dr>=2)parts.push('Drina „'+LV[o.dr]+'“ ('+fmt(o.q)+' m³/s, na brani ~'+fmt(Math.round(o.q*REALF/10)*10)+')');if(o.ul>=2)parts.push('talas uzvodno „'+LV[o.ul]+'“');
       parts.push('bujice „'+LV[o.rain]+'“ ('+Math.round(o.p3)+' mm za 3 dana)');parts.push('klizišta „'+LV[o.slide]+'“');if(o.fire>=2)parts.push('požar „'+FIRE[o.fire]+'“ (FWI '+Math.round(o.fwi)+')');
@@ -1793,7 +1793,7 @@ function rhUI(){const R=rhData();if(!R){$('rhFacts').innerHTML='<div><span>Podac
 const nearZone=(la,lo)=>ZONES.reduce((a,z)=>dist({lat:la,lon:lo},{lat:z.ll[0],lon:z.ll[1]})<dist({lat:la,lon:lo},{lat:a.ll[0],lon:a.ll[1]})?z:a).n;
 function helpUI(){const me=S.me;let L=POIS.map((q,i)=>({q,i,d:me?dist(me,{lat:q[3],lon:q[2]}):null}));if(me)L.sort((a,b)=>a.d-b.d);else{const o='vhpoaxzg';L.sort((a,b)=>o.indexOf(a.q[0])-o.indexOf(b.q[0]))}
   $('helpGrid').innerHTML=L.map(({q,i,d})=>'<div class="card"><span class="k">'+esc((PT[q[0]]||['Služba'])[0].toUpperCase())+'</span>'+(d!=null?'<span class="d">'+kmTxt(d)+'</span>':'')+'<h4 style="margin-top:6px">'+esc(toLat(q[1])||'Bez naziva')+'</h4><p class="meta" style="margin:0">'+esc(toLat(q[4])||nearZone(q[3],q[2]))+(q[6]?' · '+esc(q[6]):'')+'</p>'+
-    '<div class="acts"><a class="btn w" target="_blank" rel="noopener" href="'+gmap(q[3],q[2])+'">PUT DO ›</a>'+(q[5]?'<a class="btn" href="tel:'+esc(q[5].replace(/\s/g,''))+'">'+esc(telF(q[5]))+'</a>':'')+'<button class="btn" data-goto="'+q[3]+','+q[2]+'" data-i="'+i+'">NA MAPI</button></div></div>').join('');
+    '<div class="acts"><a class="btn w" target="_blank" rel="noopener" href="'+gmap(q[3],q[2])+'">PUT DO</a>'+(q[5]?'<a class="btn" href="tel:'+esc(q[5].replace(/\s/g,''))+'">'+esc(telF(q[5]))+'</a>':'')+'<button class="btn" data-goto="'+q[3]+','+q[2]+'" data-i="'+i+'">NA MAPI</button></div></div>').join('');
   if(!me){$('youAre').innerHTML='';return}
   let zb=null,zd=1e9;ZONES.forEach(z=>{const d=dist(me,{lat:z.ll[0],lon:z.ll[1]});if(d<zd){zd=d;zb=z}});
   const Z=S.res&&S.res.zones.find(q=>q.z.id===zb.id),x=Z&&Z.days[0];let bw=null,bd=1e9;BWL.forEach(b=>{const d=dist(me,{lat:b[1],lon:b[0]});if(d<bd){bd=d;bw=b}});
@@ -1842,7 +1842,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.area){S.area=b.dataset.area;seasonUI()}
   else if(b.dataset.seasim!=null){simMonth(+b.dataset.seasim)}
   else if(b.dataset.pre){const p=PRE[b.dataset.pre];Object.assign(SIM.p,p);delete SIM.p.t;document.querySelectorAll('.pres button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('preNote').textContent=p.t;simUI();simGo()}
-  else if(b.dataset.scen){S.scen=b.dataset.scen;S.day=0;$('scenMenu').hidden=true;$('scenBtn').setAttribute('aria-expanded','false');document.querySelectorAll('#scenMenu [data-scen]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.scen===S.scen));$('scenNote').innerHTML='Izmišljen scenario za prikaz kako mapa reaguje. Nije prognoza. <button class="lnk" data-scen="real" style="background:none;border:0;color:#9cc8e6;cursor:pointer;font:inherit;padding:0">NAZAD NA DANAS ›</button>';$('scenNote').hidden=S.scen==='real';updateAll()}
+  else if(b.dataset.scen){S.scen=b.dataset.scen;S.day=0;$('scenMenu').hidden=true;$('scenBtn').setAttribute('aria-expanded','false');document.querySelectorAll('#scenMenu [data-scen]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.scen===S.scen));$('scenNote').innerHTML='Izmišljen scenario za prikaz kako mapa reaguje. Nije prognoza. <button class="lnk" data-scen="real" style="background:none;border:0;color:#9cc8e6;cursor:pointer;font:inherit;padding:0">NAZAD NA DANAS</button>';$('scenNote').hidden=S.scen==='real';updateAll()}
   else if(b.dataset.replay){replay(b.dataset.replay)}
   else if(b.dataset.presim){if(S.scen!=='real'){S.scen='real';document.querySelectorAll('[data-scen]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.scen==='real'));$('scenNote').hidden=true;updateAll()}if(S.layer!=='sim')document.querySelector('[data-layer=sim]').click();const pb=document.querySelector('[data-pre='+b.dataset.presim+']');if(pb)pb.click();scrollTo({top:0,behavior:'smooth'})}
 });

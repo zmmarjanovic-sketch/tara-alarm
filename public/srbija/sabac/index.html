@@ -19,7 +19,7 @@ window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('Pr
 <meta property="og:title" content="Šabac, prognoza opasnosti: poplave, kiša, vetar i sneg">
 <meta property="og:description" content="Prognoza opasnosti u Šapcu za 7 dana: poplave, kiša, vetar i sneg, vodostaji: Sava, Drina i Jadar. Osvežava se svakog sata.">
 <meta property="og:url" content="https://tara-alarm.com/srbija/sabac/">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:image" content="https://tara-alarm.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mapa Srbije sa opštinama obojenim po nivou opasnosti">
@@ -1756,6 +1756,7 @@ function satiTxt(i,k){const q=satiSeg(i,k);if(!q)return '';const n=k===0?satNow(
     if(z.id==='vt'){let m=0;for(let x=n;x<24;x++)m=Math.max(m,h.wind_gusts_10m[q.t0+x+1]||0);s+=', udari do '+Math.round(m)+' km/h'}
     if(z.id==='mg'&&L.some(([a,b])=>{for(let x=Math.max(a,n);x<b;x++)if(h.visibility[q.t0+x]<200)return true}))s+=', ponegde gusta';
     out.push(z.n+' '+s+'.')});
+  const dv=S.res.d[i][k];if(dv&&dv[23]&&!q.r.some(z=>z.id==='ld'))out.unshift((dv[26]&2)?'Poledica, javlja RHMZ.':'Moguća poledica.');
   return out.length?out.join(' ').replace(/(\d) (h|mm|cm|km)/g,'$1\u00a0$2'):k===0?'Do ponoći bez kiše, snega, magle i jakog vetra.':'Bez kiše, snega, magle i jakog vetra.'}
 function satiBox(i,k){if(S.hist)return '';const q=satiSeg(i,k),e=HR[i];if(!q){if(e&&e.w||!e)return '<div class="sati"><h5>'+dLab(k)+' po satima</h5><p class="sub">Učitavam…</p></div>';return '<div class="sati"><h5>'+dLab(k)+' po satima</h5><p class="sub">Prognoza po satima trenutno nije dostupna.</p></div>'}
   const n=k===0?satNow():-1,T=q.h.temperature_2m;

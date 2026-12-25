@@ -253,7 +253,7 @@ function siteMeta() {
   const site = (process.env.URL || '').replace(/\/$/, '');
   if (!site) return;
   try {
-    for (const [f, path] of [['public/index.html', '/'], ['public/srbija/index.html', '/srbija/']]) {
+    for (const [f, path] of [['public/index.html', '/'], ['public/tara/index.html', '/tara/']]) {
       let h; try { h = readFileSync(f, 'utf8'); } catch (e) { continue; }
       h = h.replace(/(property="og:(?:url|image)" content=")\//g, `$1${site}/`);
       if (!h.includes('rel="canonical"')) h = h.replace('<meta property="og:url"', `<link rel="canonical" href="${site}${path}">\n<meta property="og:url"`);

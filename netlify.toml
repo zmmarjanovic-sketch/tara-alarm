@@ -3,3 +3,14 @@
   functions = "netlify/functions"
   # pre izgradnje: detaljne reke i vegetacija iz OpenStreetMap-a (ako ne uspe, sajt koristi ugrađene podatke)
   command = "node scripts/build-data.mjs || echo 'OSM podaci preskočeni'"
+
+# mapa Srbije je od 25. 12. 2026. početna strana
+[[redirects]]
+  from = "/srbija"
+  to = "/"
+  status = 301
+[[headers]]
+  for = "/prijave/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"

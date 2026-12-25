@@ -6,7 +6,9 @@ foldera. Zato sajt ide preko GitHub-a. Sve se radi u pregledaču, bez instaliran
 
 ## Šta je u folderu
 
-- `public/index.html` — sajt
+- `public/index.html` — početna, mapa Srbije
+- `public/tara/index.html` — Tara i Bajina Bašta
+- `public/prijave/index.html` — pregled prijava posetilaca (tara-alarm.com/prijave)
 - `netlify/functions/refresh.mjs` — radi svakog sata: povuče prognozu i sačuva je
 - `netlify/functions/data.mjs` — adresa `/api/data` sa koje sajt čita sačuvanu prognozu
 - `lib/core.mjs` — preuzimanje podataka i model rizika
@@ -164,3 +166,15 @@ Na GitHub-u otvoriš fajl, klikneš olovku, izmeniš i **Commit**. Netlify sam p
 - Istorija odrona: `lib/odroni-istorija.mjs`, Blobs ključ `srbija-odroni`, čuva 400 dana. Spisak se prikazuje posle 7 dana. Ne briši ovaj ključ, stari dani se ne mogu nadoknaditi.
 - Poplavne zone: `public/srbija/plavne.png` (Copernicus GloFAS v2.1.2, dubina za povratni period 100 godina, CC BY 4.0, bez nasipa). Udeo opštine u zoni je u `plavne.json` izvora stranice.
 - Moja ruta: `public/srbija/mreza.json` je mreža puteva iz OpenStreetMapa (decembar 2026); put se računa u pregledaču.
+
+## Prijave posetilaca
+
+Dugme „Prijavi opasnost“ se pojavljuje tek kad na Netlify-ju postoji ključ.
+
+1. app.netlify.com → projekat `tara-alarm` → Project configuration → Environment variables → Add a variable.
+2. Ime `PRIJAVE_KLJUC`, vrednost: dugačka lozinka koju sam smisliš, bar 16 znakova.
+3. Ključ počinje da važi od sledećeg postavljanja sajta, zato ga je najbolje uneti pre objave.
+4. Prijave pregledaš na `tara-alarm.com/prijave`, uz isti ključ. Na mapu ide samo ono što objaviš.
+
+Objavljena prijava stoji na mapi 48 sati, a sve prijave i slike se brišu posle 7 dana.
+Kod: `lib/prijave.mjs`, funkcije `prijavi`, `prijave` i `prijave-pregled`.
